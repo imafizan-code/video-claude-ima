@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: visible; background: transparent; }
+    
+      .f { font-family: 'Montserrat', sans-serif; }
+      .abs { position: absolute; }
+      .in { position: absolute; inset: 0; }
+      .stk { position: absolute; background: #fff; padding: 8px; border-radius: 22px;
+              box-shadow: 0 0 0 4px #FFD200, 0 10px 30px rgba(0,0,0,.35); overflow: hidden; }
+      .stk img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+      .chip { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 28px;
+               letter-spacing: .06em; color: #0B5E35; background: #FFD200; padding: 6px 16px; border-radius: 999px;
+               white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+      .big { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; color: #fff;
+              line-height: .98; letter-spacing: -.01em; -webkit-text-stroke: 3px #0B5E35; paint-order: stroke fill;
+              text-shadow: 0 6px 0 #0B5E35, 0 10px 24px rgba(0,0,0,.45); }
+      .big .y { color: #FFD200; }
+      .card { position: absolute; background: rgba(255,255,255,.94); border-radius: 30px;
+               box-shadow: 0 0 0 4px #FFD200, 0 14px 40px rgba(0,0,0,.35); }
+      .ttl { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; color: #0B5E35;
+              line-height: 1.04; font-size: 34px; }
+      .bul { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 700; color: #10261A;
+              font-size: 29px; line-height: 1.15; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+      .bul svg { flex: none; }
+      .spk { position: absolute; width: 46px; height: 46px; }
+    
+    
+  </style>
+  <div id="root" data-composition-id="serum" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="sr-vc" class="clip abs " data-start="0.05" data-duration="2.15" data-track-index="1" style="left:120px;top:300px;width:840px;height:230px;z-index:20"><div class="in"><div class="abs ico" data-layout-ignore style="left:0;top:10px;width:200px;height:200px"><svg viewBox="0 0 200 200" width="100%" height="100%">
+  <circle cx="100" cy="100" r="92" fill="#FF9F1C" stroke="#fff" stroke-width="8"/>
+  <circle cx="100" cy="100" r="74" fill="#FFD166"/>
+  <g stroke="#FFF4D6" stroke-width="7" stroke-linecap="round">
+    <line x1="100" y1="100" x2="174.0" y2="100.0"/><line x1="100" y1="100" x2="152.3" y2="152.3"/><line x1="100" y1="100" x2="100.0" y2="174.0"/><line x1="100" y1="100" x2="47.7" y2="152.3"/><line x1="100" y1="100" x2="26.0" y2="100.0"/><line x1="100" y1="100" x2="47.7" y2="47.7"/><line x1="100" y1="100" x2="100.0" y2="26.0"/><line x1="100" y1="100" x2="152.3" y2="47.7"/>
+  </g>
+  <circle cx="100" cy="100" r="12" fill="#FFF4D6"/>
+  <path d="M150 30 q22 -24 40 -6 q-18 22 -40 6z" fill="#00A859"/>
+</svg></div><div class="chip" style="left:222px;top:6px">ACTIVE 01 · VITAMIN C</div><div class="big" style="left:222px;top:62px;width:640px;font-size:80px"><span class="y">30X</span><br>VITAMIN C</div></div></div>
+    <div id="sr-vc-sp" class="clip abs " data-start="0.2" data-duration="2.0" data-track-index="1" style="left:0;top:0;width:1080px;height:1920px;z-index:30"><div class="spk s0" style="left:120px;top:290px;width:38px;height:38px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div><div class="spk s1" style="left:330px;top:500px;width:30px;height:30px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div><div class="spk s2" style="left:920px;top:330px;width:40px;height:40px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div></div>
+    <div id="sr-tx" class="clip abs " data-start="2.2" data-duration="2.2" data-track-index="1" style="left:120px;top:300px;width:840px;height:230px;z-index:20"><div class="in"><div class="abs ico" data-layout-ignore style="left:0;top:10px;width:200px;height:200px"><svg viewBox="0 0 200 200" width="100%" height="100%">
+  <circle cx="100" cy="100" r="94" fill="#E6F7EE" stroke="#00A859" stroke-width="6"/>
+  <g fill="none" stroke="#0B5E35" stroke-width="7" stroke-linejoin="round">
+    <polygon points="78,60 112,60 129,90 112,120 78,120 61,90"/>
+    <line x1="129" y1="90" x2="160" y2="90"/><line x1="61" y1="90" x2="38" y2="128"/>
+    <line x1="112" y1="120" x2="128" y2="150"/>
+  </g>
+  <circle cx="166" cy="90" r="12" fill="#E53935"/><circle cx="34" cy="134" r="12" fill="#1E88E5"/>
+  <circle cx="132" cy="156" r="11" fill="#E53935"/>
+  <text x="100" y="186" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" fill="#0B5E35">TXA</text>
+</svg></div><div class="chip" style="left:222px;top:6px">ACTIVE 02 · TRANEXAMIC ACID</div><div class="big" style="left:222px;top:62px;width:640px;font-size:64px">HELPS TARGET<br><span class="y">DARK SPOTS</span></div></div></div>
+    <div id="sr-ni" class="clip abs " data-start="4.4" data-duration="2.1" data-track-index="1" style="left:120px;top:300px;width:840px;height:230px;z-index:20"><div class="in"><div class="abs ico" data-layout-ignore style="left:0;top:10px;width:200px;height:200px"><svg viewBox="0 0 200 200" width="100%" height="100%">
+  <circle cx="100" cy="100" r="94" fill="#FFF8D6" stroke="#FFD200" stroke-width="8"/>
+  <path d="M100 26 C80 60 56 82 56 112 a44 44 0 0 0 88 0 c0-30-24-52-44-86z" fill="#FFE57A" stroke="#E0A800" stroke-width="5"/>
+  <text x="100" y="128" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="46" fill="#0B5E35">B3</text>
+  <path d="M78 98 q-6 14 4 26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg></div><div class="chip" style="left:222px;top:6px">ACTIVE 03 · NIACINAMIDE</div><div class="big" style="left:222px;top:62px;width:640px;font-size:60px">MAINTAINS SKIN<br><span class="y">BRIGHTNESS</span></div></div></div>
+    <div id="sr-ni-sp" class="clip abs " data-start="4.6" data-duration="1.9" data-track-index="1" style="left:0;top:0;width:1080px;height:1920px;z-index:30"><div class="spk s0" style="left:140px;top:300px;width:34px;height:34px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div><div class="spk s1" style="left:900px;top:470px;width:36px;height:36px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div></div>
+    <div id="sr-name" class="clip abs " data-start="8.05" data-duration="3.15" data-track-index="1" style="left:120px;top:960px;width:660px;height:170px;z-index:20"><div class="in"><div class="stk" style="left:0px;top:0px;width:112px;height:165px;transform:rotate(-5deg);"><img src="assets/img/serum_bottle.jpg" alt=""></div><div class="abs" style="left:132px;top:22px;width:530px"><div class="chip" style="position:relative;display:inline-block;font-size:28px">GARNIER</div><div class="ttl" style="position:relative;margin-top:8px;color:#fff;font-size:36px;-webkit-text-stroke:2px #0B5E35;paint-order:stroke fill;text-shadow:0 4px 0 #0B5E35,0 8px 18px rgba(0,0,0,.4)">BRIGHT COMPLETE<br>CLINICAL SERUM</div></div></div></div>
+    <div id="sr-name-sp" class="clip abs " data-start="8.2" data-duration="3.0" data-track-index="1" style="left:0;top:0;width:1080px;height:1920px;z-index:30"><div class="spk s0" style="left:110px;top:935px;width:34px;height:34px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div><div class="spk s1" style="left:250px;top:1110px;width:28px;height:28px"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#FFD200" stroke="#fff" stroke-width="1.5"/></svg></div></div>
+  </div>
+  <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sr-vc > .in",{scale:0.2,opacity:0,y:40},{scale:1,opacity:1,y:0,duration:0.45,ease:"back.out(2.4)"},0.05);
+      tl.to("#sr-vc > .in",{y:-10,duration:0.35,ease:"sine.inOut",yoyo:true,repeat:1},0.5);
+      tl.to("#sr-vc > .in",{scale:0.85,opacity:0,duration:0.2,ease:"power2.in",overwrite:false},1.98);
+      tl.fromTo("#sr-vc .ico",{filter:"drop-shadow(0 0 0px rgba(255,190,0,0))"},{filter:"drop-shadow(0 0 26px rgba(255,190,0,1))",duration:0.45,yoyo:true,repeat:3,ease:"sine.inOut"},0.4);
+      tl.fromTo("#sr-vc .big .y",{textShadow:"0 6px 0 #0B5E35, 0 0 0px rgba(255,210,0,0)"},{textShadow:"0 6px 0 #0B5E35, 0 0 30px rgba(255,210,0,1)",duration:0.45,yoyo:true,repeat:3,ease:"sine.inOut"},0.4);
+      tl.fromTo("#sr-vc .ico",{rotation:-20},{rotation:15,duration:2,ease:"sine.inOut"},0.15);
+      tl.fromTo("#sr-vc-sp .s0",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},0.2);
+      tl.to("#sr-vc-sp .s0",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:2},0.55);
+      tl.fromTo("#sr-vc-sp .s1",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},0.28);
+      tl.to("#sr-vc-sp .s1",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:2},0.63);
+      tl.fromTo("#sr-vc-sp .s2",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},0.36);
+      tl.to("#sr-vc-sp .s2",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:2},0.71);
+      tl.fromTo("#sr-tx > .in",{x:-760,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},2.2);
+      tl.to("#sr-tx > .in",{y:-10,duration:0.35,ease:"sine.inOut",yoyo:true,repeat:1},2.6500000000000004);
+      tl.to("#sr-tx > .in",{scale:0.85,opacity:0,duration:0.2,ease:"power2.in",overwrite:false},4.18);
+      tl.fromTo("#sr-ni > .in",{y:120,opacity:0,scale:0.9},{y:0,opacity:1,scale:1,duration:0.6,ease:"power2.out"},4.4);
+      tl.to("#sr-ni > .in",{y:-14,duration:0.7,ease:"sine.inOut",yoyo:true,repeat:1},5.0);
+      tl.to("#sr-ni > .in",{scale:0.85,opacity:0,duration:0.2,ease:"power2.in",overwrite:false},6.28);
+      tl.fromTo("#sr-ni-sp .s0",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},4.6);
+      tl.to("#sr-ni-sp .s0",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:2},4.95);
+      tl.fromTo("#sr-ni-sp .s1",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},4.68);
+      tl.to("#sr-ni-sp .s1",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:2},5.03);
+      tl.fromTo("#sr-name > .in",{scale:0.2,opacity:0,y:40},{scale:1,opacity:1,y:0,duration:0.45,ease:"back.out(2.4)"},8.05);
+      tl.to("#sr-name > .in",{y:-10,duration:0.35,ease:"sine.inOut",yoyo:true,repeat:5},8.5);
+      tl.to("#sr-name > .in",{scale:0.85,opacity:0,duration:0.2,ease:"power2.in",overwrite:false},10.98);
+      tl.fromTo("#sr-name .stk",{boxShadow:"0 0 0 4px #FFD200, 0 0 0 0 rgba(255,210,0,0)"},{boxShadow:"0 0 0 5px #FFD200, 0 0 32px 10px rgba(255,210,0,.8)",duration:0.5,yoyo:true,repeat:3},8.4);
+      tl.fromTo("#sr-name-sp .s0",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},8.2);
+      tl.to("#sr-name-sp .s0",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:4},8.55);
+      tl.fromTo("#sr-name-sp .s1",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:0.35,ease:"back.out(3)"},8.28);
+      tl.to("#sr-name-sp .s1",{scale:0.55,opacity:0.7,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:4},8.63);
+      window.__timelines["serum"] = tl;
+  </script>
+</template>
