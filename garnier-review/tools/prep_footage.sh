@@ -12,7 +12,7 @@ SRC=${1:?source dir}; TMP=${2:?scratch dir}
 OUT="$(cd "$(dirname "$0")/.." && pwd)/assets/video"
 mkdir -p "$OUT" "$TMP"
 
-TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,eq=saturation=0.92"
+TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,eq=saturation=0.95:gamma=0.95"
 ENC=(-c:v libx264 -preset medium -crf 18 -g 30 -keyint_min 30 -sc_threshold 0 -r 30
      -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 
@@ -42,6 +42,6 @@ reframe() { # id D
 
 for id in 1775 1777 1780 1781 1803 1805 1806 1807; do base $id & done; wait
 cp "$TMP/1777.mp4" "$TMP/1780.mp4" "$TMP/1803.mp4" "$OUT/"
-reframe 1775 420 & reframe 1780 340 & reframe 1781 440 & reframe 1805 240 & wait
-reframe 1806 150 & reframe 1807 260 & wait
+reframe 1775 420 & reframe 1780 340 & reframe 1781 440 & reframe 1805 330 & wait
+reframe 1806 230 & reframe 1807 300 & wait
 ls -la "$OUT"

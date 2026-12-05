@@ -71,21 +71,21 @@ SFX = [
 # --------------------------------------------------------- captions ----
 # (start, end, top_y, [words], [highlight word indices])  — her real speech only
 CAPTIONS = [
-    (12.85, 13.95, 1135, ["Serum", "dia"], []),
-    (14.10, 16.00, 1135, ["lembut", "✨"], [0]),
-    (18.10, 19.67, 520, ["Ada", "3", "mask,"], [1, 2]),
-    (19.67, 20.63, 520, ["korang", "rasa"], []),
-    (20.63, 22.35, 520, ["aku", "nak", "cuba", "yang", "mana?"], [4]),
-    (27.60, 28.80, 520, ["Saya", "nak", "cuba", "yang", "ini,"], [4]),
-    (29.00, 30.28, 520, ["sebab", "teksturnya"], [1]),
-    (31.80, 32.33, 520, ["Korang,"], []),
-    (32.33, 33.72, 520, ["fresh", "gila!"], [0, 1]),
-    (33.72, 34.89, 520, ["Kalau", "muka", "korang"], []),
-    (34.89, 36.45, 520, ["kulit", "kering", "ke,"], [0, 1]),
-    (36.45, 38.70, 520, ["I", "sangat", "recommend", "sangat."], [2]),
-    (38.90, 40.11, 520, ["Tengok", "this", "one,"], []),
-    (40.11, 41.15, 520, ["texture", "dia."], [0]),
-    (41.30, 42.50, 520, ["Refreshing", "gila!"], [0]),
+    (12.85, 13.95, 1170, ["Serum", "dia"], []),
+    (14.10, 16.00, 1170, ["lembut", "✨"], [0]),
+    (18.10, 19.67, 600, ["Ada", "3", "mask,"], [1, 2]),
+    (19.67, 20.63, 600, ["korang", "rasa"], []),
+    (20.63, 22.35, 600, ["aku", "nak", "cuba", "yang", "mana?"], [4]),
+    (27.60, 28.80, 600, ["Saya", "nak", "cuba", "yang", "ini,"], [4]),
+    (29.00, 30.28, 600, ["sebab", "teksturnya"], [1]),
+    (31.80, 32.33, 600, ["Korang,"], []),
+    (32.33, 33.72, 600, ["fresh", "gila!"], [0, 1]),
+    (33.72, 34.89, 600, ["Kalau", "muka", "korang"], []),
+    (34.89, 36.45, 600, ["kulit", "kering", "ke,"], [0, 1]),
+    (36.45, 38.70, 600, ["I", "sangat", "recommend", "sangat."], [2]),
+    (38.90, 40.11, 600, ["Tengok", "this", "one,"], []),
+    (40.11, 41.15, 600, ["texture", "dia."], [0]),
+    (41.30, 42.50, 600, ["Refreshing", "gila!"], [0]),
 ]
 
 
@@ -301,27 +301,27 @@ def build_serum():
                     'MAINTAINS SKIN<br><span class="y">BRIGHTNESS</span>', 60, "float")
     s.sparkles("sr-ni-sp", 9.4, 11.3, [(140, 300, 34), (900, 470, 36)])
     # product name when she says "Serum dia ..." on the texture shot (face at top of this shot -> card goes low)
-    s.clip("sr-name", 12.85, 16.00, "left:120px;top:960px;width:660px;height:170px",
-           '<div class="in">' + sticker("serum_bottle.jpg", 0, 0, 112, 165, -5) +
-           '<div class="abs" style="left:132px;top:22px;width:530px">'
-           '<div class="chip" style="position:relative;display:inline-block;font-size:28px">GARNIER</div>'
-           f'<div class="ttl" style="position:relative;margin-top:8px;color:#fff;font-size:36px;-webkit-text-stroke:2px {DGRN};paint-order:stroke fill;text-shadow:0 4px 0 {DGRN},0 8px 18px rgba(0,0,0,.4)">BRIGHT COMPLETE<br>CLINICAL SERUM</div>'
+    s.clip("sr-name", 12.85, 16.00, "left:120px;top:900px;width:660px;height:262px",
+           '<div class="in">' + sticker("serum_bottle.jpg", 0, 0, 175, 258, -5) +
+           '<div class="abs" style="left:200px;top:40px;width:460px">'
+           '<div class="chip" style="position:relative;display:inline-block;font-size:30px">GARNIER</div>'
+           f'<div class="ttl" style="position:relative;margin-top:10px;color:#fff;font-size:42px;-webkit-text-stroke:2px {DGRN};paint-order:stroke fill;text-shadow:0 4px 0 {DGRN},0 8px 18px rgba(0,0,0,.4)">BRIGHT COMPLETE<br>CLINICAL SERUM</div>'
            '</div></div>', z=20)
     s.pop("sr-name", 12.85, 16.00)
     s.tw(f'tl.fromTo("#sr-name .stk",{{boxShadow:"0 0 0 4px #FFD200, 0 0 0 0 rgba(255,210,0,0)"}},{{boxShadow:"0 0 0 5px #FFD200, 0 0 32px 10px rgba(255,210,0,.8)",duration:0.5,yoyo:true,repeat:3}},{s.L(13.2)});')
-    s.sparkles("sr-name-sp", 13.0, 16.0, [(110, 935, 34), (250, 1110, 28)])
+    s.sparkles("sr-name-sp", 13.0, 16.0, [(100, 880, 38), (290, 1120, 30)])
     return s
 
 
 # ============================================================ MASKS ======
 def spotlight(s, eid, t0, t1, img, title, bullets, kind="pop"):
-    bl = "".join(f'<div class="bul" style="left:198px;top:{112 + i * 48}px">{ICONS[ic]}<span>{tx}</span></div>'
+    bl = "".join(f'<div class="bul" style="left:296px;top:{128 + i * 52}px">{ICONS[ic]}<span>{tx}</span></div>'
                  for i, (ic, tx) in enumerate(bullets))
     inner = ('<div class="in">'
-             '<div class="card" style="left:0;top:0;width:840px;height:220px"></div>'
-             + sticker(img, 18, 14, 160, 192, -4) +
-             f'<div class="ttl" style="left:198px;top:20px;width:620px">{title}</div>' + bl + '</div>')
-    s.clip(eid, t0, t1, "left:120px;top:300px;width:840px;height:220px", inner, z=20)
+             '<div class="card" style="left:0;top:0;width:840px;height:286px"></div>'
+             + sticker(img, 14, 14, 266, 258, -3) +
+             f'<div class="ttl" style="left:296px;top:22px;width:530px;font-size:33px">{title}</div>' + bl + '</div>')
+    s.clip(eid, t0, t1, "left:120px;top:300px;width:840px;height:286px", inner, z=20)
     s.pop(eid, t0, t1, kind, bounce=False)
     s.tw(f'tl.fromTo("#{eid} .stk",{{y:0}},{{y:-8,duration:0.5,yoyo:true,repeat:{max(1, int((t1 - t0 - 0.7) / 0.5))},ease:"sine.inOut"}},{s.L(t0 + 0.5)});')
 
@@ -339,30 +339,30 @@ def benefit(s, eid, t0, t1, icon, text, sub=None):
 
 def build_masks():
     s = Scene("masks", 18.00, 42.65)
-    # "Ada 3 mask" — three real packs pop in above the head, in sync with "3 mask"
-    for i, (img, x, rot) in enumerate([("mask_cryo.jpg", 165, -7), ("mask_barrier.jpg", 455, 0), ("mask_glass.jpg", 745, 7)]):
-        t0 = 18.75 + 0.22 * i
-        s.clip(f"mk-t{i}", t0, 22.35, f"left:{x}px;top:300px;width:170px;height:205px",
-               '<div class="in">' + sticker(img, 0, 0, 170, 205, rot) + '</div>', z=20)
-        s.pop(f"mk-t{i}", t0, 22.35)
-    s.sparkles("mk-t-sp", 18.9, 22.3, [(140, 290, 34), (420, 480, 26), (905, 300, 38)])
-    # spotlight 1: Hyaluron+ Barrier Repair Serum Mask
-    spotlight(s, "mk-br", 22.45, 24.30, "mask_barrier.jpg", "GARNIER HYALURON+<br>BARRIER REPAIR SERUM MASK",
+    # "Ada 3 mask" — the real photo of all three packs (nothing cut off), above the head
+    s.clip("mk-trio", 18.75, 22.35, "left:362px;top:296px;width:356px;height:290px",
+           '<div class="in">' + sticker("mask_trio.jpg", 0, 0, 316, 290, -3) + '</div>', z=20)
+    s.pop("mk-trio", 18.75, 22.35)
+    s.tw(f'tl.fromTo("#mk-trio .stk",{{boxShadow:"0 0 0 4px #FFD200, 0 0 0 0 rgba(255,210,0,0)"}},{{boxShadow:"0 0 0 5px #FFD200, 0 0 36px 12px rgba(255,210,0,.85)",duration:0.45,yoyo:true,repeat:3}},{s.L(19.0)});')
+    s.clip("mk-3", 18.85, 22.35, "left:700px;top:330px;width:200px;height:120px",
+           f'<div class="in"><div class="big" style="left:0;top:0;font-size:96px"><span class="y">x3</span></div></div>', z=21)
+    s.pop("mk-3", 18.85, 22.35)
+    s.sparkles("mk-t-sp", 18.9, 22.3, [(300, 290, 38), (690, 520, 30), (905, 300, 40)])
+    spotlight(s, "mk-br", 22.45, 24.30, "mask_trio_barrier.jpg", "GARNIER HYALURON+<br>BARRIER REPAIR<br>SERUM MASK",
               [("drop", "Hydrates &amp; repairs skin barrier"), ("shield", "Suitable for sensitive skin")], "slide")
-    # spotlight 2: Hyaluron Glass Skin Jelly Sheet Mask
-    spotlight(s, "mk-gl", 24.30, 27.35, "mask_glass.jpg", "GARNIER HYALURON<br>GLASS SKIN JELLY SHEET MASK",
-              [("glow", "Glass-like glow in 15 minutes"), ("snow", "Hydration &amp; cooling sensation")], "slide")
+    spotlight(s, "mk-gl", 24.30, 27.35, "mask_trio_glass.jpg", "GARNIER HYALURON<br>GLASS SKIN<br>JELLY SHEET MASK",
+              [("glow", "Glass-like glow in 15 min"), ("snow", "Hydration &amp; cooling")], "slide")
     # CryoJelly chosen — "Saya nak cuba yang ini"
-    s.clip("mk-cj", 27.95, 30.15, "left:120px;top:300px;width:840px;height:205px",
-           '<div class="in">' + sticker("mask_cryo.jpg", 60, 0, 150, 200, -6) +
-           f'<div class="ttl" style="left:240px;top:28px;width:600px;color:#fff;font-size:44px;-webkit-text-stroke:2px {DGRN};paint-order:stroke fill;text-shadow:0 4px 0 {DGRN},0 8px 18px rgba(0,0,0,.4)">HYALURONIC<br><span style="color:{YEL}">CRYOJELLY</span> MASK</div>'
-           '<div class="chip" style="left:240px;top:142px">ANTI-FATIGUE JELLY SHEET MASK</div>'
-           f'<div class="abs arw" style="left:0;top:120px;width:48px;height:76px">{ARROW}</div>'
+    s.clip("mk-cj", 27.95, 30.15, "left:120px;top:296px;width:840px;height:294px",
+           '<div class="in">' + sticker("mask_cryo_full.jpg", 70, 0, 194, 290, -5) +
+           f'<div class="ttl" style="left:296px;top:52px;width:540px;color:#fff;font-size:50px;-webkit-text-stroke:2px {DGRN};paint-order:stroke fill;text-shadow:0 4px 0 {DGRN},0 8px 18px rgba(0,0,0,.4)">HYALURONIC<br><span style="color:{YEL}">CRYOJELLY</span> MASK</div>'
+           '<div class="chip" style="left:268px;top:186px">ANTI-FATIGUE JELLY SHEET MASK</div>'
+           f'<div class="abs arw" style="left:0;top:190px;width:52px;height:82px">{ARROW}</div>'
            '</div>', z=20)
     s.pop("mk-cj", 27.95, 30.15)
     s.tw(f'tl.fromTo("#mk-cj .stk",{{boxShadow:"0 0 0 4px #FFD200, 0 0 0 0 rgba(255,210,0,0)"}},{{boxShadow:"0 0 0 5px #FFD200, 0 0 34px 12px rgba(255,210,0,.85)",duration:0.45,yoyo:true,repeat:3}},{s.L(28.3)});')
     s.tw(f'tl.fromTo("#mk-cj .arw",{{y:-10,opacity:0}},{{y:6,opacity:1,duration:0.4,yoyo:true,repeat:3,ease:"sine.inOut"}},{s.L(28.2)});')
-    s.sparkles("mk-cj-sp", 28.0, 30.1, [(150, 285, 36), (940, 300, 32), (380, 470, 26)])
+    s.sparkles("mk-cj-sp", 28.0, 30.1, [(160, 285, 36), (940, 300, 32), (400, 560, 26)])
     # packaging close-up: -7°C
     s.clip("mk-7c", 30.20, 31.72, "left:120px;top:300px;width:840px;height:260px",
            '<div class="in">'
@@ -377,10 +377,10 @@ def build_masks():
     benefit(s, "mk-b2", 36.40, 38.85, ICONS["drop"].replace('width="38" height="38"', 'width="70" height="70"'),
             "DRY SKIN?", "HIGHLY RECOMMENDED")
     # product pop-up when she says "this one"
-    s.clip("mk-cj2", 38.92, 41.15, "left:120px;top:300px;width:840px;height:205px",
-           '<div class="in">' + sticker("mask_cryo.jpg", 90, 0, 150, 200, 5) +
-           f'<div class="ttl" style="left:270px;top:30px;width:560px;color:#fff;font-size:44px;-webkit-text-stroke:2px {DGRN};paint-order:stroke fill;text-shadow:0 4px 0 {DGRN},0 8px 18px rgba(0,0,0,.4)">HYALURONIC<br><span style="color:{YEL}">CRYOJELLY</span></div>'
-           '<div class="chip" style="left:270px;top:142px">JELLY TEXTURE</div>'
+    s.clip("mk-cj2", 38.92, 41.15, "left:120px;top:296px;width:840px;height:294px",
+           '<div class="in">' + sticker("mask_cryo_full.jpg", 90, 0, 194, 290, 5) +
+           f'<div class="ttl" style="left:316px;top:60px;width:520px;color:#fff;font-size:50px;-webkit-text-stroke:2px {DGRN};paint-order:stroke fill;text-shadow:0 4px 0 {DGRN},0 8px 18px rgba(0,0,0,.4)">HYALURONIC<br><span style="color:{YEL}">CRYOJELLY</span></div>'
+           '<div class="chip" style="left:316px;top:190px">JELLY TEXTURE</div>'
            '</div>', z=20)
     s.pop("mk-cj2", 38.92, 41.15)
     s.sparkles("mk-cj2-sp", 39.0, 41.1, [(160, 290, 34), (930, 330, 34)])
@@ -393,10 +393,10 @@ def build_masks():
 EXTRA_CSS["promo"] = f"""
   .bg {{ position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 18%, #FFF6C2 0%, #FFE45C 38%, {YEL} 62%, #9BD77A 100%); }}
   .dot {{ position:absolute; border-radius:50%; background: rgba(255,255,255,.55); }}
-  .deal {{ position:absolute; left:120px; width:660px; height:156px; background:#fff; border-radius:28px;
+  .deal {{ position:absolute; left:120px; width:660px; height:206px; background:#fff; border-radius:28px;
            box-shadow: 0 0 0 4px {GRN}, 0 14px 30px rgba(11,94,53,.25); }}
-  .deal .k {{ position:absolute; left:150px; top:18px; font-family:Montserrat; font-weight:900; font-size:30px; color:{GRN}; letter-spacing:.04em; }}
-  .deal .v {{ position:absolute; left:150px; top:56px; width:500px; font-family:Montserrat; font-weight:900; font-size:40px; color:{INK}; line-height:1.05; }}
+  .deal .k {{ position:absolute; left:206px; top:34px; font-family:Montserrat; font-weight:900; font-size:30px; color:{GRN}; letter-spacing:.04em; }}
+  .deal .v {{ position:absolute; left:206px; top:76px; width:440px; font-family:Montserrat; font-weight:900; font-size:40px; color:{INK}; line-height:1.05; }}
 """
 
 
@@ -407,36 +407,36 @@ def build_promo():
     s.html.append(f'<div class="bg"></div>{dots}')
     for i in range(6):
         s.tw(f'tl.fromTo("#root .d{i}",{{y:0}},{{y:{-60 - i * 10},duration:8,ease:"sine.inOut"}},0);')
-    s.clip("pr-title", 42.70, 50.65, "left:120px;top:290px;width:840px;height:360px",
+    s.clip("pr-title", 42.70, 50.65, "left:120px;top:286px;width:840px;height:300px",
            '<div class="in">'
-           f'<div class="big" style="left:0;width:840px;top:0;text-align:center;font-size:76px">GARNIER</div>'
-           f'<div class="big pr-1212" style="left:0;width:840px;top:78px;text-align:center;font-size:200px;color:{GRN};-webkit-text-stroke:5px #fff;text-shadow:0 10px 0 {DGRN},0 18px 40px rgba(0,0,0,.25)">12.12</div>'
-           f'<div class="big" style="left:0;width:840px;top:270px;text-align:center;font-size:84px">SALE!</div>'
+           f'<div class="big" style="left:0;width:840px;top:0;text-align:center;font-size:62px">GARNIER</div>'
+           f'<div class="big pr-1212" style="left:0;width:840px;top:62px;text-align:center;font-size:164px;color:{GRN};-webkit-text-stroke:5px #fff;text-shadow:0 10px 0 {DGRN},0 18px 40px rgba(0,0,0,.25)">12.12</div>'
+           f'<div class="big" style="left:0;width:840px;top:222px;text-align:center;font-size:70px">SALE!</div>'
            '</div>', z=20)
     s.tw(f'tl.fromTo("#pr-title > .in",{{scale:2.4,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:"back.out(1.6)"}},{s.L(42.7)});')
     s.tw(f'tl.fromTo("#pr-title .pr-1212",{{scale:1}},{{scale:1.06,duration:0.5,yoyo:true,repeat:6,ease:"sine.inOut"}},{s.L(43.2)});')
-    s.clip("pr-date", 43.30, 50.65, "left:120px;top:676px;width:840px;height:150px",
+    s.clip("pr-date", 43.30, 50.65, "left:120px;top:600px;width:840px;height:130px",
            '<div class="in" style="text-align:center">'
            f'<div style="display:inline-block;margin-top:0;background:{DGRN};color:{YEL};font-family:Montserrat;font-weight:900;font-size:48px;padding:8px 34px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)">1 – 12 DECEMBER</div>'
            f'<div style="margin-top:14px;font-family:Montserrat;font-weight:900;font-size:40px;color:{DGRN};letter-spacing:.05em">EXCLUSIVE BUNDLE DEALS</div>'
            '</div>', z=20)
     s.tw(f'tl.fromTo("#pr-date > .in",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:"power3.out"}},{s.L(43.3)});')
-    s.clip("pr-d1", 44.10, 50.65, "left:0;top:850px;width:1080px;height:160px",
+    s.clip("pr-d1", 44.10, 50.65, "left:0;top:744px;width:1080px;height:210px",
            '<div class="in"><div class="deal" style="top:0">'
-           + sticker("serum_box.jpg", 16, 12, 104, 132, -4) +
+           + sticker("serum_box.jpg", 16, 10, 168, 186, -4) +
            '<div class="k">SERUM BUNDLE</div><div class="v">Buy 2, Free 3x<br>7.5ml Mochi</div></div></div>', z=20)
     s.tw(f'tl.fromTo("#pr-d1 > .in",{{x:-700,opacity:0}},{{x:0,opacity:1,duration:0.5,ease:"power3.out"}},{s.L(44.1)});')
-    s.clip("pr-d2", 45.30, 50.65, "left:0;top:1022px;width:1080px;height:160px",
+    s.clip("pr-d2", 45.30, 50.65, "left:0;top:966px;width:1080px;height:210px",
            '<div class="in"><div class="deal" style="top:0">'
-           + sticker("mask_trio.jpg", 16, 12, 118, 132, 4) +
+           + sticker("mask_trio.jpg", 12, 10, 184, 186, 4) +
            '<div class="k">SHEET MASK DEALS</div><div class="v">Buy 10,<br>Free 10</div></div></div>', z=20)
     s.tw(f'tl.fromTo("#pr-d2 > .in",{{x:700,opacity:0}},{{x:0,opacity:1,duration:0.5,ease:"power3.out"}},{s.L(45.3)});')
-    s.clip("pr-store", 46.50, 50.65, "left:120px;top:1190px;width:660px;height:70px",
+    s.clip("pr-store", 46.50, 50.65, "left:120px;top:1186px;width:660px;height:72px",
            f'<div class="in" style="text-align:center;font-family:Montserrat;font-weight:800;font-size:28px;line-height:1.2;color:{INK}">'
            'Available at Garnier Official<br>Shopee &amp; Lazada Stores.</div>', z=20)
     s.tw(f'tl.fromTo("#pr-store > .in",{{y:20,opacity:0}},{{y:0,opacity:1,duration:0.35,ease:"power2.out"}},{s.L(46.5)});')
     # animated shopping icons (decoration, in the side margin)
-    for i, (svg, x, y, t) in enumerate([(CART, 820, 880, 44.3), (BAG, 840, 1030, 45.5), (TAG, 810, 1180, 46.6)]):
+    for i, (svg, x, y, t) in enumerate([(CART, 820, 780, 44.3), (BAG, 840, 1000, 45.5), (TAG, 810, 1180, 46.6)]):
         s.clip(f"pr-ic{i}", t, 50.65, f"left:{x}px;top:{y}px;width:110px;height:110px",
                f'<div class="in" data-layout-ignore>{svg}</div>', z=21)
         s.tw(f'tl.fromTo("#pr-ic{i} > .in",{{scale:0,rotation:-30}},{{scale:1,rotation:0,duration:0.4,ease:"back.out(3)"}},{s.L(t)});')
@@ -465,9 +465,8 @@ def build_cta():
            '</div>', z=20)
     s.tw(f'tl.fromTo("#ct-t1 > .in",{{scale:1.8,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:"back.out(1.7)"}},{s.L(50.75)});')
     # final product showcase: every Garnier product in the video
-    prods = [("serum_box.jpg", 160, 585, 190, 245, -6, 51.20), ("serum_bottle.jpg", 445, 572, 190, 262, 0, 51.35),
-             ("mask_cryo.jpg", 730, 585, 190, 245, 6, 51.50),
-             ("mask_barrier.jpg", 215, 870, 180, 230, -4, 51.95), ("mask_glass.jpg", 505, 870, 180, 230, 4, 52.10)]
+    prods = [("serum_box.jpg", 236, 556, 236, 276, -5, 51.20), ("serum_bottle.jpg", 600, 552, 206, 282, 4, 51.35),
+             ("mask_cryo_full.jpg", 236, 846, 178, 268, -4, 51.55), ("mask_trio.jpg", 452, 848, 300, 268, 3, 51.70)]
     for i, (img, x, y, w, h, r, t) in enumerate(prods):
         s.clip(f"ct-p{i}", t, TOTAL, f"left:{x}px;top:{y}px;width:{w}px;height:{h}px",
                '<div class="in">' + sticker(img, 0, 0, w, h, r) + '</div>', z=20 + i)
