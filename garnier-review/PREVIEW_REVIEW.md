@@ -1,9 +1,9 @@
 # Preview: Garnier Bright Complete Clinical Serum, TikTok review
 
-**Status: DRAF PREVIEW v3 (cahaya muka dikurangkan lagi, pilihan C, gambar produk penuh & lebih besar). Belum final. Tunggu kelulusan sebelum final render.**
+**Status: DRAF PREVIEW v4 (cahaya muka dikurangkan lagi + kontras sedikit, gambar produk penuh & lebih besar). Belum final. Tunggu kelulusan sebelum final render.**
 
 - Format: 1080×1920 (9:16), 30 fps, **56.15 s**
-- Fail preview: `renders/PREVIEW_v3_garnier_review_draft.mp4` (kualiti draf)
+- Fail preview: `renders/PREVIEW_v4_garnier_review_draft.mp4` (kualiti draf)
 - Dibina dengan HyperFrames 0.10.15: `index.html` + `compositions/*.html`, dijana oleh `tools/build.py`
 
 ## 1. Penemuan transkripsi (penting)

@@ -12,7 +12,7 @@ SRC=${1:?source dir}; TMP=${2:?scratch dir}
 OUT="$(cd "$(dirname "$0")/.." && pwd)/assets/video"
 mkdir -p "$OUT" "$TMP"
 
-TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,eq=saturation=0.97:gamma=0.82:brightness=-0.03"
+TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,eq=saturation=1.0:gamma=0.70:brightness=-0.05:contrast=1.06"
 ENC=(-c:v libx264 -preset medium -crf 18 -g 30 -keyint_min 30 -sc_threshold 0 -r 30
      -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 
