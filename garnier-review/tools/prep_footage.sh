@@ -12,13 +12,19 @@ SRC=${1:?source dir}; TMP=${2:?scratch dir}
 OUT="$(cd "$(dirname "$0")/.." && pwd)/assets/video"
 mkdir -p "$OUT" "$TMP"
 
-TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,eq=saturation=1.0:gamma=0.70:brightness=-0.05:contrast=1.06"
+TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv"
+# per-clip grade: default keeps the natural (v2) brightness; the hook clip
+# IMG_1781 ("No dark spot...", bright mall lighting) is darkened on request.
+grade() { case $1 in
+  1781) echo "eq=saturation=1.0:gamma=0.60:brightness=-0.07:contrast=1.08" ;;
+  *)    echo "eq=saturation=0.95:gamma=0.95" ;;
+esac; }
 ENC=(-c:v libx264 -preset medium -crf 18 -g 30 -keyint_min 30 -sc_threshold 0 -r 30
      -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 
 base() { # IMG id
   ffmpeg -v error -y -i "$SRC/IMG_$1.MOV" -map 0:v:0 -map 0:a:0 \
-    -vf "$TM,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p" \
+    -vf "$TM,$(grade $1),scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p" \
     -af "highpass=f=80,afftdn=nf=-25,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 160k \
     "${ENC[@]}" "$TMP/$1.mp4"
 }
