@@ -246,7 +246,8 @@ OVL = [
     (T("s2b_2"), TE("s2b"), "big", ("Lebih Flexible!", "Bayaran lebih fleksibel. Atur ikut cara anda.")),
     (T("s3a_1", 0.0), TE("s3b"), "banner", "banner_money.jpg"),
     (T("s3c"), TE("s3c"), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
-    (T("s5_1", 1.73), TE("s5"), "cta", None),
+    (T("s4"), TE("s4"), "benefits", 2.45),
+    (T("s5_1", 1.73), TE("s5"), "spaylogo", None),
 ]
 
 # ------------------------------------------------------------------ pass 1: base video
@@ -454,7 +455,11 @@ def sfx_boing():
 
 # overlay pops / whooshes
 for (o0, o1, kind, pl) in OVL:
-    if kind in ("banner", "cta", "title"):
+    if kind == "benefits":
+        for k in range(3):
+            add(sfx, o0 + pl + k * 0.2, sfx_pop(), 0.3)
+        add(sfx, o0 + pl + 0.45, sfx_sparkle(), 0.3)
+    if kind in ("banner", "cta", "title", "spaylogo"):
         add(sfx, o0 - 0.15, sfx_whoosh(0.35), 0.35)
     add(sfx, o0, sfx_pop(), 0.35)
 def sfx_soft_swish(d=0.9):
@@ -650,6 +655,11 @@ def draw_overlay(frame, t, o):
             return card
         im = panel(("banner", p), mk)
         paste_scaled(frame, im, W / 2, 140 + im.height / 2, back(lt / 0.45) * out_k)
+    elif kind == "benefits":
+        draw_benefits(frame, t, t1, lt, p)
+    elif kind == "spaylogo":
+        pil = panel(("spaypill_big",), lambda: logo_pill(340))
+        paste_scaled(frame, pil, W / 2, 320 + 6 * np.sin(lt * 4), back(lt / 0.5) * out_k)
     elif kind == "cta":
         def mk():
             cw = 940
@@ -666,6 +676,71 @@ def draw_overlay(frame, t, o):
             return card
         im = panel(("cta",), mk)
         paste_scaled(frame, im, W / 2, 420, back(lt / 0.5) * out_k)
+
+
+BENEFITS = ["Lebih Ganjaran", "Lebih Flexible", "Lebih Senang"]
+
+
+def logo_pill(w=280):
+    lg = LOGO_SPAY_H.resize((w, int(w * LOGO_SPAY_H.height / LOGO_SPAY_H.width)), Image.LANCZOS)
+    pw, ph = lg.width + 90, lg.height + 56
+    pil = Image.new("RGBA", (pw + 12, ph + 14), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pil)
+    d.rounded_rectangle([6, 12, pw + 6, ph + 12], ph // 2, fill=(0, 0, 0, 80))
+    d.rounded_rectangle([0, 0, pw, ph], ph // 2, fill=WHITE, outline=ORANGE, width=6)
+    pil.alpha_composite(lg, (45, 28))
+    return pil
+
+
+def chip(txt, bg, fg):
+    f = font(40)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    tw = d0.textlength(txt, font=f)
+    cw, ch = int(tw + 70 + 50), 80
+    im = Image.new("RGBA", (cw + 10, ch + 12), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 10, cw + 4, ch + 10], ch // 2, fill=(0, 0, 0, 90))
+    d.rounded_rectangle([0, 0, cw, ch], ch // 2, fill=bg, outline=WHITE, width=4)
+    d.ellipse([14, 14, 70, 70], fill=WHITE)
+    d.text((42, 43), "\u2713", font=font(40), fill=bg, anchor="mm")
+    d.text((84 + tw / 2, ch / 2 + 1), txt, font=f, fill=fg, anchor="mm")
+    return im
+
+
+def star(d, cx, cy, r, col):
+    pts = []
+    for k in range(8):
+        a = k * np.pi / 4
+        rr = r if k % 2 == 0 else r * 0.28
+        pts.append((cx + rr * np.cos(a), cy + rr * np.sin(a)))
+    d.polygon(pts, fill=col)
+
+
+def draw_benefits(frame, t, t1, lt, t_chips):
+    out_k = ease((t1 - t) / 0.2)
+    bob = 6 * np.sin(lt * 4)
+    pil = panel(("spaypill",), logo_pill)
+    paste_scaled(frame, pil, W / 2, 265 + bob, back(lt / 0.45) * out_k)
+    cl = lt - t_chips
+    if cl < 0:
+        return
+    cols = [(ORANGE, WHITE), (YELLOW, INK), (ORANGE, WHITE)]
+    pos = [(W / 2 - 250, 415), (W / 2 + 250, 415), (W / 2, 510)]
+    for k, (txt, (bg, fg), (x, y)) in enumerate(zip(BENEFITS, cols, pos)):
+        a = back((cl - k * 0.2) / 0.4) * out_k
+        if a <= 0:
+            continue
+        im = panel(("chip", txt), lambda: chip(txt, bg, fg))
+        if k < 2 and im.width > 480:            # keep the top row inside the frame
+            a *= 480 / im.width
+        paste_scaled(frame, im, x, y + 5 * np.sin(lt * 5 + k * 2), a)
+    # twinkling sparkles around the chips
+    d = ImageDraw.Draw(frame)
+    for k, (x, y, ph) in enumerate([(60, 360, 0), (1020, 350, 1.3), (190, 520, 2.1), (890, 520, 0.7),
+                                     (360, 220, 1.7), (720, 215, 2.6)]):
+        tw = max(0.0, np.sin(cl * 6 + ph))
+        if tw > 0.05:
+            star(d, x, y, 10 + 18 * tw, (255, 230, 90, int(255 * tw * out_k)))
 
 
 def draw_image_seg(frame, s, lt):
@@ -715,8 +790,8 @@ def draw_sub(frame, t):
     txt = cur[-1][2]
     d = ImageDraw.Draw(frame)
     f = font(56)
-    lines = wrap(d, txt, f, 940)
-    y = 1530 - (len(lines) - 1) * 34
+    lines = wrap(d, txt, f, 840)                # clear of the right-hand like/comment icons
+    y = 1420 - (len(lines) - 1) * 34            # above the caption area at the bottom
     for ln in lines:
         d.text((W / 2, y), ln, font=f, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0))
         y += 70
@@ -850,7 +925,10 @@ dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "concat", "-safe",
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav_path,
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
+                        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                        "-ar", "48000", "-ac", "2",
                         "-af", "volume=0.8,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
                        stdin=subprocess.PIPE)
 fsz = W * H * 3
