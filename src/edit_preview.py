@@ -457,9 +457,27 @@ for (o0, o1, kind, pl) in OVL:
     if kind in ("banner", "cta", "title"):
         add(sfx, o0 - 0.15, sfx_whoosh(0.35), 0.35)
     add(sfx, o0, sfx_pop(), 0.35)
+def sfx_soft_swish(d=0.9):
+    """slower, darker swish with a gentle chime: sits under the voice"""
+    tt = tvec(d)
+    n = rng.standard_normal(len(tt))
+    out = np.zeros_like(n)
+    y = 0.0
+    for i in range(len(n)):
+        a = 0.01 + 0.06 * np.sin(np.pi * i / len(n))
+        y += a * (n[i] - y)
+        out[i] = y
+    out = out * np.sin(np.pi * tt / d) ** 2 * 2.0
+    add(out, d * 0.5, sfx_bell(84, 0.8) * 0.25, 1.0)
+    return out
+
+
 for sg in SEGS:                              # whoosh into every full-screen banner
     if sg["v"][0] == "image":
-        add(sfx, sg["t0"] - 0.2, sfx_whoosh(0.4), 0.45)
+        if sg["id"] == "s2b_1":              # SPayLater banner: softer, slower, under the voice
+            add(sfx, sg["t0"] - 0.45, sfx_soft_swish(0.9), 0.16)
+        else:
+            add(sfx, sg["t0"] - 0.2, sfx_whoosh(0.4), 0.45)
 add(sfx, 0.25, sfx_boing(), 0.3)            # "hmm?" on the hook
 # the 20K surprise
 add(sfx, T20K - 0.6, sfx_riser(0.6), 0.25)
