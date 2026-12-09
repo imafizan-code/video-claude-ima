@@ -783,6 +783,9 @@ def draw_end(frame, lt):
     d.text((W / 2, 1380), "@shopeepay.my  |  Link in bio", font=font(36), fill=(90, 90, 90), anchor="mm")
 
 
+SUB_TOP = ["s2b_0"]                          # clips where the phone fills the lower frame
+
+
 def draw_sub(frame, t):
     cur = [s for s in SUBS if s[0] <= t < s[1]]
     if not cur:
@@ -792,6 +795,8 @@ def draw_sub(frame, t):
     f = font(56)
     lines = wrap(d, txt, f, 840)                # clear of the right-hand like/comment icons
     y = 1420 - (len(lines) - 1) * 34            # above the caption area at the bottom
+    if any(T(sid) <= t < TE(sid) for sid in SUB_TOP):
+        y = 300                                  # phone screen below: move subs up, under the top UI bar
     for ln in lines:
         d.text((W / 2, y), ln, font=f, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0))
         y += 70
