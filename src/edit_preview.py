@@ -179,7 +179,7 @@ for B in BLOCKS:
     parts = [fade(full[int(a * SR):int(b * SR)].copy()) for a, b in wins]
     alen = sum(b - a for a, b in wins)
     bdur = round((alen + B.get("tail", GAP)) * FPS) / FPS
-    B["t0"], B["d"] = t, bdur
+    B["t0"], B["d"], B["wins"] = t, bdur, wins
     pos = t
     for x in parts:
         PIECES.append((pos, x))
@@ -283,34 +283,202 @@ for at, x in PIECES:
     x = x[:N - i0]
     voice[i0:i0 + len(x)] += x
 
-# soft music bed (placeholder: KOL can swap with a TikTok sound)
+# ------------------------------------------------------------------ music + sound effects
+rng = np.random.default_rng(7)
+T20K = BID["s1b"]["t0"] + remap(BID["s1b"]["wins"], 4.55)   # "...up to 20K coins"
+DROP = T("s1a")                                              # drums come in on "Berbaloiii!"
+
+
+def mtof(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+def add(buf, at, x, gain=1.0):
+    i0 = int(at * SR)
+    if i0 >= len(buf) or i0 + len(x) <= 0:
+        return
+    if i0 < 0:
+        x, i0 = x[-i0:], 0
+    e = min(len(x), len(buf) - i0)
+    buf[i0:i0 + e] += x[:e] * gain
+
+
+def tvec(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def kick():
+    tt = tvec(0.32)
+    f = 45 + 110 * np.exp(-tt * 28)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9)
+
+
+def clap():
+    tt = tvec(0.2)
+    n = rng.standard_normal(len(tt))
+    n = np.diff(n, prepend=0)
+    env = np.exp(-tt * 22) + 0.6 * np.exp(-((tt - 0.012) * 300) ** 2)
+    return n * env * 0.5
+
+
+def hat(open_=False):
+    tt = tvec(0.18 if open_ else 0.05)
+    n = np.diff(rng.standard_normal(len(tt)), prepend=0)
+    return n * np.exp(-tt * (14 if open_ else 70)) * 0.35
+
+
+def pluck(m, d=0.45, bright=1.0):
+    tt = tvec(d)
+    f = mtof(m)
+    x = sum(np.sin(2 * np.pi * f * k * tt) * (bright / k) * np.exp(-tt * (5 + 3 * k)) for k in range(1, 6))
+    return x * np.minimum(1, tt * 400)
+
+
+def bass(m, d):
+    tt = tvec(d)
+    f = mtof(m)
+    x = np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt) + 0.15 * np.sign(np.sin(2 * np.pi * f * tt))
+    env = np.minimum(1, tt * 300) * np.minimum(1, (d - tt) * 60) * np.exp(-tt * 1.5)
+    return x * env
+
+
+BPM = 112
+beat = 60 / BPM
+bar = beat * 4
+prog = [(48, [60, 64, 67, 72]), (43, [59, 62, 67, 71]), (45, [57, 60, 64, 69]), (41, [57, 60, 65, 69])]
 music = np.zeros(N, np.float32)
-beat = 60 / 108
-chords = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]
-for b in range(int(TOTAL / beat) + 1):
-    ch = chords[(b // 4) % 4]
-    st = int(b * beat * SR)
-    L = int(0.9 * SR)
-    tt = np.arange(L) / SR
-    for m in (ch if b % 2 == 0 else ch[1:]):
-        f = 440 * 2 ** ((m - 69) / 12)
-        note = (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(4 * np.pi * f * tt)) * np.exp(-tt * 4)
-        e = min(L, N - st)
-        if e > 0:
-            music[st:st + e] += note[:e] * 0.035
-    if b % 2 == 1:  # soft hat
-        L2 = int(0.05 * SR)
-        e = min(L2, N - st)
-        if e > 0:
-            music[st:st + e] += np.random.randn(e) * np.exp(-np.arange(e) / SR * 80) * 0.02
+nbars = int(TOTAL / bar) + 1
+for b in range(nbars):
+    root, ch = prog[b % 4]
+    b0 = b * bar
+    for k in range(8):                       # 8th-note plucky arpeggio
+        tt0 = b0 + k * beat / 2
+        add(music, tt0, pluck(ch[[0, 2, 1, 3, 2, 1, 3, 2][k]] + 12, 0.35, 0.8), 0.05)
+    for k in (0, 1.5, 2.5):                  # chord stabs
+        for m in ch[:3]:
+            add(music, b0 + k * beat, pluck(m, 0.5, 1.0), 0.035)
+    for k in range(4):
+        tb = b0 + k * beat
+        stop = T20K - 0.55 <= tb < T20K       # break right before the surprise
+        if tb >= DROP - 0.01 and not stop:
+            add(music, tb, kick(), 0.5)
+            add(music, tb + beat / 2, hat(), 0.18)
+            add(music, tb, hat(), 0.1)
+            if k in (1, 3):
+                add(music, tb, clap(), 0.32)
+            add(music, tb + beat / 2, bass(root, beat / 2 * 0.9), 0.16)
+            add(music, tb, bass(root, beat / 2 * 0.9), 0.16)
+        elif not stop:
+            add(music, tb + beat / 2, hat(), 0.08)
+
+# ---- sound effects
+sfx = np.zeros(N, np.float32)
+
+
+def sfx_pop():
+    tt = tvec(0.09)
+    f = 500 + 1400 * tt / 0.09
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 35)
+
+
+def sfx_whoosh(d=0.4):
+    tt = tvec(d)
+    n = rng.standard_normal(len(tt))
+    # sweep a simple one-pole lowpass
+    out = np.zeros_like(n)
+    y = 0.0
+    for i in range(len(n)):
+        a = 0.02 + 0.25 * np.sin(np.pi * i / len(n))
+        y += a * (n[i] - y)
+        out[i] = y
+    return out * np.sin(np.pi * tt / d) ** 2 * 1.6
+
+
+def sfx_bell(m=88, d=1.0):
+    tt = tvec(d)
+    f = mtof(m)
+    return (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 6)
+            + 0.3 * np.sin(2 * np.pi * f * 5.4 * tt) * np.exp(-tt * 12)) * np.exp(-tt * 3.5)
+
+
+def sfx_coins(d=1.4, n=26):
+    out = np.zeros(int((d + 0.2) * SR), np.float32)
+    for k in range(n):
+        at = (k / n) ** 1.3 * d + rng.uniform(0, 0.04)
+        tt = tvec(0.12)
+        f = rng.uniform(2600, 5200)
+        tink = (np.sin(2 * np.pi * f * tt) + 0.6 * np.sin(2 * np.pi * f * 1.48 * tt)) * np.exp(-tt * 45)
+        add(out, at, tink, rng.uniform(0.25, 0.5) * (1 - 0.5 * k / n))
+    return out
+
+
+def sfx_chaching():
+    out = np.zeros(int(1.2 * SR), np.float32)
+    for at in (0.0, 0.09):
+        tt = tvec(0.08)
+        add(out, at, np.diff(rng.standard_normal(len(tt)), prepend=0) * np.exp(-tt * 60), 0.5)
+    add(out, 0.16, sfx_bell(91, 1.0), 0.45)
+    add(out, 0.16, sfx_bell(96, 0.8), 0.25)
+    return out
+
+
+def sfx_riser(d=0.6):
+    tt = tvec(d)
+    f = 300 + 1500 * (tt / d) ** 2
+    n = rng.standard_normal(len(tt)) * 0.3
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + n) * (tt / d) ** 2
+
+
+def sfx_impact():
+    tt = tvec(0.7)
+    f = 30 + 90 * np.exp(-tt * 12)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 5)
+    crack = rng.standard_normal(len(tt)) * np.exp(-tt * 30) * 0.4
+    return boom + crack
+
+
+def sfx_sparkle():
+    out = np.zeros(int(1.2 * SR), np.float32)
+    for k, m in enumerate([84, 88, 91, 96, 100]):
+        add(out, k * 0.07, sfx_bell(m, 0.7), 0.25)
+    return out
+
+
+def sfx_boing():
+    tt = tvec(0.35)
+    f = 260 + 120 * np.sin(2 * np.pi * 9 * tt) * np.exp(-tt * 6) + 200 * tt
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 7)
+
+
+# overlay pops / whooshes
+for (o0, o1, kind, pl) in OVL:
+    if kind in ("banner", "cta", "title"):
+        add(sfx, o0 - 0.15, sfx_whoosh(0.35), 0.35)
+    add(sfx, o0, sfx_pop(), 0.35)
+for sg in SEGS:                              # whoosh into every full-screen banner
+    if sg["v"][0] == "image":
+        add(sfx, sg["t0"] - 0.2, sfx_whoosh(0.4), 0.45)
+add(sfx, 0.25, sfx_boing(), 0.3)            # "hmm?" on the hook
+# the 20K surprise
+add(sfx, T20K - 0.6, sfx_riser(0.6), 0.25)
+add(sfx, T20K, sfx_impact(), 0.55)
+add(sfx, T20K, sfx_coins(1.6, 34), 0.6)
+add(sfx, T20K + 0.05, sfx_bell(96, 1.2), 0.25)
+# payment-success moments
+add(sfx, T("s1b_2", 0.15), sfx_chaching(), 0.6)   # 200 Coins popup
+add(sfx, T("s1c_0", 0.2), sfx_coins(0.6, 8), 0.35)
+add(sfx, T("s2b_3", 0.1), sfx_chaching(), 0.45)   # smile with phone
+add(sfx, T("end"), sfx_sparkle(), 0.6)
+
 env = np.convolve(np.abs(voice), np.ones(4800) / 4800, mode="same")
 duck = 1 - 0.6 * np.clip(env * 10, 0, 1)
-mix = voice + music * duck
+mix = voice + music * duck * 0.9 + sfx * (1 - 0.35 * np.clip(env * 10, 0, 1))
 end_i = int(TOTAL * SR)
 mix = mix[:end_i]
-fo = int(0.6 * SR)
+fo = int(0.8 * SR)
 mix[-fo:] *= np.linspace(1, 0, fo)
-mix = np.clip(mix, -0.98, 0.98)
+mix = mix * (0.85 / max(0.85, np.percentile(np.abs(mix), 99.95)))
+mix = np.tanh(mix * 1.2) / np.tanh(1.2) * 0.85
 wav_path = os.path.join(TMP, "mix.wav")
 with wave.open(wav_path, "w") as f:
     f.setnchannels(1)
@@ -466,8 +634,8 @@ def draw_overlay(frame, t, o):
             card.alpha_composite(lg, (int(cw / 2 - 150), 40))
             d.text((cw / 2, 220), "Lebih Berbaloi untuk Semua.", font=font(52), fill=ORANGE, anchor="mm")
             d.rounded_rectangle([60, 280, cw - 60, 380], 50, fill=ORANGE)
-            d.text((cw / 2, 330), "Muat Turun ShopeePay App sekarang!",
-                   font=fit_font("Muat Turun ShopeePay App sekarang!", cw - 180, 40), fill=WHITE, anchor="mm")
+            d.text((cw / 2, 330), "Download ShopeePay App sekarang!",
+                   font=fit_font("Download ShopeePay App sekarang!", cw - 180, 40), fill=WHITE, anchor="mm")
             return card
         im = panel(("cta",), mk)
         paste_scaled(frame, im, W / 2, 420, back(lt / 0.5) * out_k)
@@ -508,8 +676,8 @@ def draw_end(frame, lt):
     d.text((W / 2, 1010), "Lebih Berbaloi untuk Semua", font=font(62), fill=ORANGE, anchor="mm")
     d.text((W / 2, 1090), "More Value In Every Way", font=font(44), fill=INK, anchor="mm")
     d.rounded_rectangle([60, 1170, W - 60, 1290], 60, fill=ORANGE)
-    d.text((W / 2, 1230), "Muat Turun ShopeePay App sekarang!",
-           font=fit_font("Muat Turun ShopeePay App sekarang!", W - 200, 46), fill=WHITE, anchor="mm")
+    d.text((W / 2, 1230), "Download ShopeePay App sekarang!",
+           font=fit_font("Download ShopeePay App sekarang!", W - 200, 46), fill=WHITE, anchor="mm")
     d.text((W / 2, 1380), "@shopeepay.my  |  Link in bio", font=font(36), fill=(90, 90, 90), anchor="mm")
 
 
@@ -527,6 +695,67 @@ def draw_sub(frame, t):
         y += 70
 
 
+COIN = None
+
+
+def coin_sprite(r=46):
+    im = Image.new("RGBA", (r * 2 + 8, r * 2 + 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([4, 8, r * 2 + 4, r * 2 + 8], fill=(190, 120, 0, 255))
+    d.ellipse([4, 4, r * 2 + 4, r * 2 + 4], fill=(255, 200, 30, 255), outline=(220, 150, 0, 255), width=5)
+    d.ellipse([18, 18, r * 2 - 10, r * 2 - 10], outline=(255, 235, 140, 255), width=4)
+    d.text((r + 4, r + 4), "S", font=font(int(r * 1.0)), fill=(215, 130, 0), anchor="mm")
+    return im
+
+
+_coins = [dict(x=rng.uniform(40, W - 40), vy=rng.uniform(900, 1500), y0=rng.uniform(-900, -60),
+               sp=rng.uniform(4, 9), ph=rng.uniform(0, 6.28), sc=rng.uniform(0.6, 1.25),
+               vx=rng.uniform(-120, 120)) for _ in range(46)]
+
+
+def punch_zoom(frame, t):
+    x = (t - T20K) / 0.45
+    if not 0 <= x < 1:
+        return frame
+    z = 1 + 0.16 * (1 - x) ** 2
+    sh = int(18 * (1 - x) * np.sin(t * 90))
+    w2, h2 = int(W / z), int(H / z)
+    x0, y0 = (W - w2) // 2 + sh, (H - h2) // 2 - sh // 2
+    return frame.crop((x0, y0, x0 + w2, y0 + h2)).resize((W, H), Image.BILINEAR)
+
+
+def draw_surprise(frame, t):
+    global COIN
+    lt = t - T20K
+    if lt < 0 or lt > 2.0:
+        return
+    if COIN is None:
+        COIN = coin_sprite()
+    for c in _coins:                                  # coin rain
+        y = c["y0"] + c["vy"] * lt + 600 * lt * lt
+        if y > H + 100:
+            continue
+        sx = abs(np.cos(c["ph"] + c["sp"] * lt))
+        w2, h2 = max(4, int(COIN.width * c["sc"] * sx)), int(COIN.height * c["sc"])
+        frame.alpha_composite(COIN.resize((w2, h2)), (int(c["x"] + c["vx"] * lt - w2 / 2), int(y)))
+    if lt < 1.8:                                      # big pop text
+        def mk():
+            f1 = font(120)
+            im = Image.new("RGBA", (1000, 330), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            d.text((500, 95), "UP TO", font=font(64), fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=ORANGE)
+            d.text((500, 215), "20K COINS!", font=f1, fill=YELLOW, anchor="mm", stroke_width=12, stroke_fill=ORANGE)
+            return im
+        im = panel(("20k",), mk)
+        sc = back(lt / 0.35) * (1 + 0.04 * np.sin(lt * 14)) * ease((1.8 - lt) / 0.2)
+        r = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+        r = r.rotate(-6 * (1 - ease(lt / 0.4)), expand=True, resample=Image.BICUBIC)
+        frame.alpha_composite(r, (int(W / 2 - r.width / 2), int(1130 - r.height / 2)))
+    if lt < 0.18:                                     # flash
+        a = int(200 * (1 - lt / 0.18))
+        frame.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
+
+
 def draw_draft(frame):
     d = ImageDraw.Draw(frame)
     d.rounded_rectangle([W - 210, 30, W - 30, 82], 14, fill=(0, 0, 0, 140))
@@ -539,7 +768,7 @@ dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "concat", "-safe",
 enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav_path,
                         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
+                        "-af", "volume=0.8,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
                        stdin=subprocess.PIPE)
 fsz = W * H * 3
 for fi in range(NF):
@@ -555,9 +784,11 @@ for fi in range(NF):
         draw_image_seg(frame, s, lt)
     elif s["v"][0] == "end":
         draw_end(frame, lt)
+    frame = punch_zoom(frame, t)
     for o in OVL:
         if o[0] <= t < o[1]:
             draw_overlay(frame, t, o)
+    draw_surprise(frame, t)
     draw_sub(frame, t)
     draw_draft(frame)
     enc.stdin.write(frame.convert("RGB").tobytes())
