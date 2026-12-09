@@ -94,8 +94,8 @@ BLOCKS = [
          subs=[(0.0, "Korang ingat ShopeePay App untuk payment je?"), (2.2, "Rupanya ShopeePay App ada Money+!")]),
     dict(id="s3b", audio=("own", "IMG_2843.mov", [(0.45, 2.85)]),
          subs=[(0.45, "Comes with up to 5% p.a.")]),
-    dict(id="s3c", audio=("own", "IMG_2844.mov", [(0.0, 3.05)]),
-         subs=[(0.0, "Korang boleh access dan withdraw bila-bila masa je!")]),
+    dict(id="s3c", audio=("own", "IMG_2844.mov", [(0.55, 3.05)]),
+         subs=[(0.55, "Korang boleh access dan withdraw bila-bila masa je!")]),
     dict(id="s3d", audio=("own", "IMG_2845.mov", [(0.0, 2.0)]), vis_file=("moneytopup.mp4", 33.0),
          subs=[(0.0, "More Convenience!")]),
     # SCENE 4
@@ -246,7 +246,7 @@ OVL = [
     (T("s2b_2"), TE("s2b"), "big", ("Lebih Flexible!", "Bayaran lebih fleksibel. Atur ikut cara anda.")),
     (T("s3a_1", 0.0), TE("s3b"), "banner", "banner_money.jpg"),
     (T("s3c"), TE("s3c"), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
-    (T("s5_1", 0.0), TE("s5"), "cta", None),
+    (T("s5_1", 1.73), TE("s5"), "cta", None),
 ]
 
 # ------------------------------------------------------------------ pass 1: base video
@@ -286,6 +286,8 @@ for at, x in PIECES:
 # ------------------------------------------------------------------ music + sound effects
 rng = np.random.default_rng(7)
 T20K = BID["s1b"]["t0"] + remap(BID["s1b"]["wins"], 4.55)   # "...up to 20K coins"
+SHOCK = T("s5_1", 0.3)                                     # "Lebih Berbaloi untuk Semua"
+SHOCK_END = T("s5_1", 1.73)
 DROP = T("s1a")                                              # drums come in on "Berbaloiii!"
 
 
@@ -469,6 +471,13 @@ add(sfx, T("s1b_2", 0.15), sfx_chaching(), 0.6)   # 200 Coins popup
 add(sfx, T("s1c_0", 0.2), sfx_coins(0.6, 8), 0.35)
 add(sfx, T("s2b_3", 0.1), sfx_chaching(), 0.45)   # smile with phone
 add(sfx, T("end"), sfx_sparkle(), 0.6)
+# shock moment on "Lebih Berbaloi untuk Semua"
+add(sfx, SHOCK - 0.3, sfx_whoosh(0.3), 0.4)
+add(sfx, SHOCK, sfx_impact(), 0.6)
+for k, m in enumerate([60, 63, 67]):
+    add(sfx, SHOCK + 0.02, pluck(m + 12, 0.9, 1.2), 0.18)
+    add(sfx, SHOCK + 0.02, pluck(m, 0.9, 1.2), 0.18)
+add(sfx, SHOCK + 0.05, sfx_bell(91, 1.0), 0.2)
 
 env = np.convolve(np.abs(voice), np.ones(4800) / 4800, mode="same")
 duck = 1 - 0.6 * np.clip(env * 10, 0, 1)
@@ -714,11 +723,17 @@ _coins = [dict(x=rng.uniform(40, W - 40), vy=rng.uniform(900, 1500), y0=rng.unif
 
 
 def punch_zoom(frame, t):
+    z, sh = 1.0, 0
     x = (t - T20K) / 0.45
-    if not 0 <= x < 1:
+    if 0 <= x < 1:
+        z = 1 + 0.16 * (1 - x) ** 2
+        sh = int(18 * (1 - x) * np.sin(t * 90))
+    if SHOCK <= t < SHOCK_END:                      # sustained shake on the shock line
+        lt = t - SHOCK
+        z = 1.06 + 0.14 * max(0, 1 - lt / 0.3) ** 2
+        sh = int((22 * max(0, 1 - lt / 0.5) + 7) * np.sin(t * 77))
+    if z == 1.0:
         return frame
-    z = 1 + 0.16 * (1 - x) ** 2
-    sh = int(18 * (1 - x) * np.sin(t * 90))
     w2, h2 = int(W / z), int(H / z)
     x0, y0 = (W - w2) // 2 + sh, (H - h2) // 2 - sh // 2
     return frame.crop((x0, y0, x0 + w2, y0 + h2)).resize((W, H), Image.BILINEAR)
@@ -756,6 +771,56 @@ def draw_surprise(frame, t):
         frame.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
 
 
+def draw_shock(frame, t):
+    lt = t - SHOCK
+    if not 0 <= lt < SHOCK_END - SHOCK:
+        return
+    out_k = ease((SHOCK_END - t) / 0.15)
+    # comic burst rays behind the text
+    rays = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(rays)
+    cx, cy = W / 2, 470
+    rot = lt * 0.8
+    for k in range(18):
+        a0 = rot + k * 2 * np.pi / 18
+        a1 = a0 + np.pi / 30
+        col = (255, 214, 0, int(170 * out_k)) if k % 2 else (255, 255, 255, int(120 * out_k))
+        R = 620
+        d.polygon([(cx, cy), (cx + R * np.cos(a0), cy + R * 0.75 * np.sin(a0)),
+                   (cx + R * np.cos(a1), cy + R * 0.75 * np.sin(a1))], fill=col)
+    # fade the rays out towards the edges so the face below stays clear
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).ellipse([cx - 560, cy - 330, cx + 560, cy + 330], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(70))
+    rays.putalpha(Image.fromarray((np.array(rays.split()[3]).astype(np.float32) * np.array(m) / 255).astype(np.uint8)))
+    frame.alpha_composite(rays)
+
+    def mk():
+        im = Image.new("RGBA", (1060, 420), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(im)
+        dd.text((530, 120), "LEBIH BERBALOI", font=fit_font("LEBIH BERBALOI", 1000, 118), fill=YELLOW,
+                anchor="mm", stroke_width=14, stroke_fill=ORANGE)
+        dd.text((530, 270), "UNTUK SEMUA!", font=fit_font("UNTUK SEMUA!", 960, 124), fill=WHITE,
+                anchor="mm", stroke_width=14, stroke_fill=ORANGE)
+        dd.text((530, 375), "More Value In Every Way", font=font(44), fill=WHITE, anchor="mm",
+                stroke_width=6, stroke_fill=INK)
+        return im
+    im = panel(("shock",), mk)
+    sc = (1 + 1.2 * max(0, 1 - lt / 0.18) ** 2) * out_k
+    jx = int(9 * np.sin(t * 61)) if lt > 0.18 else 0
+    jy = int(7 * np.cos(t * 53)) if lt > 0.18 else 0
+    ang = 4 * np.sin(t * 40) * max(0.3, 1 - lt / 0.6)
+    r = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BILINEAR)
+    r = r.rotate(ang, expand=True, resample=Image.BICUBIC)
+    frame.alpha_composite(r, (int(W / 2 - r.width / 2 + jx), int(470 - r.height / 2 + jy)))
+    # "!!" marks
+    for k, (x, y) in enumerate([(110, 200), (970, 210)]):
+        a = ease((lt - 0.1 - k * 0.06) / 0.15) * out_k
+        if a > 0:
+            ImageDraw.Draw(frame).text((x + jx, y), "!!", font=font(int(110 * a) + 1), fill=YELLOW,
+                                       anchor="mm", stroke_width=8, stroke_fill=ORANGE)
+
+
 def draw_draft(frame):
     d = ImageDraw.Draw(frame)
     d.rounded_rectangle([W - 210, 30, W - 30, 82], 14, fill=(0, 0, 0, 140))
@@ -789,6 +854,7 @@ for fi in range(NF):
         if o[0] <= t < o[1]:
             draw_overlay(frame, t, o)
     draw_surprise(frame, t)
+    draw_shock(frame, t)
     draw_sub(frame, t)
     draw_draft(frame)
     enc.stdin.write(frame.convert("RGB").tobytes())
