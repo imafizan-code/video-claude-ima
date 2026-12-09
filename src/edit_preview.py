@@ -936,6 +936,10 @@ enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", 
                         "-ar", "48000", "-ac", "2",
                         "-af", "volume=0.8,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
                        stdin=subprocess.PIPE)
+BEAUTY = {"s1c_1"}                            # clips that get the face retouch
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from beautify import Beautifier                # noqa: E402
+BEAUTY_FX = Beautifier(os.path.join(M, "models", "face_landmarker.task"))
 fsz = W * H * 3
 for fi in range(NF):
     buf = dec.stdout.read(fsz)
@@ -950,6 +954,8 @@ for fi in range(NF):
         draw_image_seg(frame, s, lt)
     elif s["v"][0] == "end":
         draw_end(frame, lt)
+    if s["id"] in BEAUTY:                       # light skin retouch + sheer lip tint
+        frame = Image.fromarray(BEAUTY_FX(np.array(frame.convert("RGB")))).convert("RGBA")
     frame = punch_zoom(frame, t)
     for o in OVL:
         if o[0] <= t < o[1]:
