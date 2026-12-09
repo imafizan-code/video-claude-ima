@@ -59,57 +59,65 @@ def img(n):
 # video: ("clip", file, ss) | ("image", file) | ("end",)
 # audio: ("own",) uses the clip's sound | ("vo", file, ss) starts a VO piece at this cut | None
 # subs: list of (rel_start, rel_end, text) relative to where the audio piece starts
+# phone-screen box keyframes for IMG_2820 (source time s, x0, y0, x1, y1 in 1080x1920 frame)
+PIN_2820 = [(1.85, 860, 980, 1080, 1420), (2.00, 840, 980, 1080, 1420), (2.25, 700, 1000, 1080, 1620),
+            (2.50, 620, 1020, 1080, 1620), (2.75, 540, 1000, 1060, 1640), (3.00, 500, 1000, 1040, 1620),
+            (3.25, 460, 1000, 980, 1660), (3.50, 460, 1000, 980, 1640), (3.75, 440, 1020, 960, 1660),
+            (4.00, 440, 980, 960, 1620), (4.25, 500, 960, 980, 1600), (4.50, 540, 980, 1000, 1620),
+            (4.60, 540, 980, 1000, 1620)]
+
 SEGS = [
-    # HOOK
-    dict(sc="HOOK", v=("clip", "IMG_2878.mov", 0.0), d=2.8,
+    # HOOK  (includes the part where she looks up, thinking)
+    dict(id="hook", v=("clip", "IMG_2878.mov", 2.0), d=3.3,
          a=("vo", "berbaloi_ke.m4a", 0.0), subs=[(0.0, 2.3, "Berbaloi ke ShopeePay App?")]),
     # SCENE 1  Scan & Pay
-    dict(sc="S1", v=("clip", "IMG_2816.mov", 0.2), d=2.0,
+    dict(id="s1a", v=("clip", "IMG_2816.mov", 0.2), d=2.0,
          a=("vo", "berbaloiii.m4a", 0.5),
          subs=[(0.1, 1.0, "Berbaloiii!"), (1.0, 3.5, "Scan DuitNow QR kat mana-mana dengan ShopeePay.")]),
-    dict(sc="S1", v=("image", "banner_qr.jpg"), d=1.6, a=None),
-    dict(sc="S1", v=("clip", "IMG_2820.mov", 1.5), d=3.0,
-         a=("vo", "tau_tak.m4a", 0.0),
+    dict(id="s1qr", v=("image", "banner_qr.jpg"), d=1.6, a=None),
+    # phone screen blurred while PIN is being entered
+    dict(id="s1scan", v=("clip", "IMG_2820.mov", 1.5), d=3.0,
+         a=("vo", "tau_tak.m4a", 0.0), blur=PIN_2820,
          subs=[(0.0, 1.0, "Tahu tak?"), (1.0, 3.5, "Setiap DuitNow QR payment korang"),
                (3.5, 5.7, "boleh dapat up to 20K coins,"), (5.7, 8.1, "bersamaan sehingga RM200!")]),
-    dict(sc="S1", v=("clip", "screenrec.mp4", 0.3), d=2.0, a=None, fit=True),
-    dict(sc="S1", v=("image", "banner_coins.jpg"), d=3.1, a=None),
-    dict(sc="S1", v=("clip", "IMG_2817.mov", 0.0), d=2.4,
+    dict(id="s1rec", v=("clip", "screenrec.mp4", 0.3), d=2.0, a=None, fit=True),
+    dict(id="s1coins", v=("image", "banner_coins.jpg"), d=3.1, a=None),
+    dict(id="s1show", v=("clip", "IMG_2817.mov", 0.0), d=2.4,
          a=("vo", "coins_kumpul.m4a", 0.0),
          subs=[(0.0, 2.4, "Coins tu boleh kumpul untuk next payment"),
                (2.4, 3.4, "dan redeem rewards."), (3.4, 5.0, "Lebih ganjaran untuk korang!")]),
-    dict(sc="S1", v=("clip", "IMG_2830.mov", 0.3), d=2.6, a=None),
+    dict(id="s1end", v=("clip", "IMG_2830.mov", 0.3), d=2.6, a=None),
     # SCENE 2  SPayLater
-    dict(sc="S2", v=("clip", "IMG_2879.mov", 0.0), d=4.8,
+    dict(id="s2a", v=("clip", "IMG_2821.mov", 3.0), d=5.8,
          a=("vo", "blum_gaji.m4a", 0.0),
          subs=[(0.0, 1.7, "Kalau belum dapat gaji lagi,"), (1.9, 3.7, "korang boleh bayar dengan SPayLater"),
                (3.7, 5.6, "via ShopeePay App dulu!")]),
-    dict(sc="S2", v=("clip", "IMG_2822.mov", 0.0), d=1.0, a=None),
-    dict(sc="S2", v=("image", "banner_spl.jpg"), d=3.6, a=("vo", "split_payment.m4a", 0.0, -0.1),
+    dict(id="s2banner", v=("image", "banner_spl.jpg"), d=3.6, a=("vo", "split_payment.m4a", 0.0, -0.1),
          subs=[(0.0, 3.0, "Split payment kepada 3 bulan dengan 0%,"), (3.0, 4.9, "senang nak manage cash flow,"),
                (4.9, 6.6, "bayaran lebih fleksibel,"), (6.6, 8.3, "atur ikut cara korang.")]),
-    dict(sc="S2", v=("clip", "IMG_2878.mov", 2.8), d=2.4, a=None),
-    dict(sc="S2", v=("clip", "IMG_2820.mov", 5.0), d=2.2, a=None),
+    dict(id="s2flex1", v=("clip", "IMG_2825.mov", 5.0), d=2.0, a=None),
+    dict(id="s2flex2", v=("clip", "IMG_2825.mov", 14.0), d=2.6, a=None),
     # SCENE 3  Money+  (talking head, own audio)
-    dict(sc="S3", v=("clip", "IMG_2839.mov", 0.0), d=4.6, a=("own",),
+    dict(id="s3a", v=("clip", "IMG_2839.mov", 0.0), d=4.6, a=("own",),
          subs=[(0.0, 2.05, "Korang ingat ShopeePay App untuk payment je?"),
                (2.05, 4.6, "Rupanya ShopeePay App ada Money+!")]),
-    dict(sc="S3", v=("clip", "IMG_2843.mov", 0.0), d=3.0, a=("own",),
+    dict(id="s3b", v=("clip", "IMG_2843.mov", 0.0), d=3.0, a=("own",),
          subs=[(0.0, 3.0, "Comes with up to 5% p.a.")]),
-    dict(sc="S3", v=("clip", "IMG_2844.mov", 0.0), d=3.0, a=("own",),
+    dict(id="s3c", v=("clip", "IMG_2844.mov", 0.0), d=3.0, a=("own",),
          subs=[(0.0, 3.0, "Korang boleh access dan withdraw bila-bila masa je!")]),
-    dict(sc="S3", v=("clip", "IMG_2845.mov", 0.0), d=2.1, a=("own",),
+    # her voice from IMG_2845, but showing the Money+ screen instead of the looking-down shot
+    dict(id="s3d", v=("clip", "moneytopup.mp4", 32.0), d=2.1, a=("ext", "IMG_2845.mov", 0.0), fit=True,
          subs=[(0.0, 2.1, "More Convenience!")]),
     # SCENE 4  brand reinforcement
-    dict(sc="S4", v=("clip", "IMG_2855.mov", 0.0), d=4.3, a=("own",),
+    dict(id="s4", v=("clip", "IMG_2855.mov", 0.0), d=4.3, a=("own",),
          subs=[(0.0, 2.2, "Serius, makin banyak I explore ShopeePay App,"),
                (2.2, 4.3, "makin banyak benefits I jumpa!")]),
     # SCENE 5  CTA
-    dict(sc="S5", v=("clip", "IMG_2871.mov", 0.0), d=5.7, a=("own",),
+    dict(id="s5", v=("clip", "IMG_2871.mov", 0.0), d=5.7, a=("own",),
          subs=[(0.0, 2.05, "Jadi, korang jangan tunggu lagi!"),
                (2.05, 4.05, "ShopeePay, Lebih Berbaloi untuk Semua."),
                (4.05, 5.7, "Download ShopeePay App sekarang!")]),
-    dict(sc="END", v=("end",), d=1.8, a=None),
+    dict(id="end", v=("end",), d=1.8, a=None),
 ]
 
 t = 0.0
@@ -121,25 +129,26 @@ NF = int(round(TOTAL * FPS))
 print(f"total {TOTAL:.1f}s")
 
 
-def seg_start(i):
-    return SEGS[i]["t0"]
+SID = {s["id"]: i for i, s in enumerate(SEGS)}
 
 
-# overlays: (start, end, kind, payload)
-def ov_time(i, a=0.0, b=None):
-    s = SEGS[i]
-    return s["t0"] + a, s["t0"] + (s["d"] if b is None else b)
+def T(name, off=0.0):
+    return SEGS[SID[name]]["t0"] + off
+
+
+def TE(name):
+    return T(name) + SEGS[SID[name]]["d"]
 
 
 OVL = [
-    (*ov_time(0), "title", ("Berbaloi ke", "ShopeePay App?")),
-    (*ov_time(1, 0.2), "tag", "Imbas DuitNow QR di mana-mana dengan ShopeePay."),
-    (*ov_time(7, 0.0), "big", ("Lebih Ganjaran!", "Lebih ganjaran untuk anda.")),
-    (*ov_time(8, 0.3), "logo", "spl"),
-    (seg_start(11), seg_start(13), "big", ("Lebih Flexible!", "Bayaran lebih fleksibel. Atur ikut cara anda.")),
-    (seg_start(13) + 2.0, seg_start(15), "banner", "banner_money.jpg"),
-    (seg_start(15), seg_start(17), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
-    (seg_start(18) + 2.0, seg_start(19), "cta", None),
+    (T("hook"), TE("hook"), "title", ("Berbaloi ke", "ShopeePay App?")),
+    (T("s1a", 0.2), TE("s1a"), "tag", "Imbas DuitNow QR di mana-mana dengan ShopeePay."),
+    (T("s1end"), TE("s1end"), "big", ("Lebih Ganjaran!", "Lebih ganjaran untuk anda.")),
+    (T("s2a", 0.3), TE("s2a"), "logo", "spl"),
+    (T("s2flex1"), TE("s2flex2"), "big", ("Lebih Flexible!", "Bayaran lebih fleksibel. Atur ikut cara anda.")),
+    (T("s3a", 2.0), TE("s3b"), "banner", "banner_money.jpg"),
+    (T("s3c"), TE("s3d"), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
+    (T("s5", 2.0), TE("s5"), "cta", None),
 ]
 
 # ------------------------------------------------------------------ pass 1: base video
@@ -193,8 +202,9 @@ for i, s in enumerate(SEGS):
     a = s.get("a")
     if not a:
         continue
-    if a[0] == "own":
-        x = load_audio(clip(s["v"][1]), s["v"][2], s["d"])
+    if a[0] in ("own", "ext"):
+        src, ss = (s["v"][1], s["v"][2]) if a[0] == "own" else (a[1], a[2])
+        x = load_audio(clip(src), ss, s["d"])
         at = s["t0"]
         # 15 ms fades to avoid clicks at cuts
         fl = int(0.015 * SR)
@@ -412,6 +422,22 @@ def draw_image_seg(frame, s, lt):
     frame.paste(r, (int((W - w2) / 2), int((H - h2) / 2)))
 
 
+def blur_box(frame, keys, ct):
+    if ct < keys[0][0] or ct > keys[-1][0]:
+        return
+    for k0, k1 in zip(keys, keys[1:]):
+        if k0[0] <= ct <= k1[0]:
+            f = (ct - k0[0]) / (k1[0] - k0[0])
+            x0, y0, x1, y1 = [int(a + (b - a) * f) for a, b in zip(k0[1:], k1[1:])]
+            break
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(W, x1), min(H, y1)
+    reg = frame.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(28))
+    mask = Image.new("L", reg.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, reg.width - 1, reg.height - 1], 40, fill=255)
+    frame.paste(reg, (x0, y0), mask.filter(ImageFilter.GaussianBlur(8)))
+
+
 def draw_end(frame, lt):
     d = ImageDraw.Draw(frame)
     d.rectangle([0, 0, W, H], fill=WHITE)
@@ -464,6 +490,8 @@ for fi in range(NF):
     si = max(i for i, s in enumerate(SEGS) if s["t0"] <= t + 1e-6)
     s = SEGS[si]
     lt = t - s["t0"]
+    if s.get("blur"):
+        blur_box(frame, s["blur"], s["v"][2] + lt)
     if s["v"][0] == "image":
         draw_image_seg(frame, s, lt)
     elif s["v"][0] == "end":
