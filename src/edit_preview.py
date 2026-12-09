@@ -72,7 +72,7 @@ BLOCKS = [
          subs=[(0.5, "Berbaloiii!"), (1.6, "Scan DuitNow QR kat mana-mana dengan ShopeePay.")]),
     dict(id="s1b", audio=("vo", "tau_tak.m4a"),
          vis=[("clip", "IMG_2816b.mov", 2.0, 2.3), ("image", "banner_coins.jpg", 0, 2.9),
-              ("clip", "IMG_2816b.mov", 16.5, None)],
+              ("clip", "IMG_2825.mov", 12.5, None)],
          subs=[(0.45, "Tahu tak?"), (1.35, "Setiap DuitNow QR payment korang"),
                (3.2, "boleh dapat up to 20K coins,"), (5.6, "bersamaan sehingga RM200!")]),
     dict(id="s1c", audio=("vo", "coins_kumpul.m4a"),
@@ -86,7 +86,7 @@ BLOCKS = [
                (3.9, "via ShopeePay App dulu!")]),
     dict(id="s2b", audio=("vo", "split_payment.m4a"),
          vis=[("clip", "IMG_2821.mov", 13.0, 2.7), ("image", "banner_spl.jpg", 0, 2.0),
-              ("clip", "IMG_2825.mov", 5.0, 0.9), ("clip", "IMG_2825.mov", 15.0, None)],
+              ("clip", "IMG_2825.mov", 5.0, 0.9), ("clip", "IMG_2879.mov", 1.0, None)],
          subs=[(0.3, "Split payment kepada 3 bulan dengan 0%,"), (3.4, "senang nak manage cash flow,"),
                (5.4, "bayaran lebih fleksibel,"), (7.0, "atur ikut cara korang.")]),
     # SCENE 3  Money+  (talking head, own audio, jump cuts)
@@ -96,7 +96,7 @@ BLOCKS = [
          subs=[(0.45, "Comes with up to 5% p.a.")]),
     dict(id="s3c", audio=("own", "IMG_2844.mov", [(0.0, 3.05)]),
          subs=[(0.0, "Korang boleh access dan withdraw bila-bila masa je!")]),
-    dict(id="s3d", audio=("own", "IMG_2845.mov", [(0.0, 2.0)]), vis_file=("moneytopup.mp4", 32.0),
+    dict(id="s3d", audio=("own", "IMG_2845.mov", [(0.0, 2.0)]), vis_file=("moneytopup.mp4", 33.0),
          subs=[(0.0, "More Convenience!")]),
     # SCENE 4
     dict(id="s4", audio=("own", "IMG_2855.mov", [(0.0, 2.45), (2.62, 4.2)]),
@@ -245,7 +245,7 @@ OVL = [
     (T("s2a", 0.2), TE("s2a"), "logo", "spl"),
     (T("s2b_2"), TE("s2b"), "big", ("Lebih Flexible!", "Bayaran lebih fleksibel. Atur ikut cara anda.")),
     (T("s3a_1", 0.0), TE("s3b"), "banner", "banner_money.jpg"),
-    (T("s3c"), TE("s3d"), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
+    (T("s3c"), TE("s3c"), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
     (T("s5_1", 0.0), TE("s5"), "cta", None),
 ]
 
