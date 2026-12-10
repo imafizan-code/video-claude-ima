@@ -179,8 +179,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="note" style="margin:-6px 0 16px">Butiran ini dicetak pada setiap invois. Disimpan automatik.</p>
     <form id="pf" autocomplete="off">
       <fieldset><legend>Anda / bisnes</legend><div class="g">
-        <label>Nama (atau nama bisnes)<input id="p-name" data-p="name"></label>
-        <label>No. SSM / IC (pilihan)<input id="p-reg" data-p="reg"></label>
+        <label class="w">Nama (atau nama bisnes)<input id="p-name" data-p="name"></label>
+        <label>No. IC / SSM<input id="p-reg" data-p="reg"></label>
+        <label>No. TIN (cukai)<input id="p-tin" data-p="tin"></label>
         <label class="w">Alamat<textarea id="p-addr" data-p="addr" rows="2"></textarea></label>
         <label>E-mel<input id="p-email" type="email" data-p="email"></label>
         <label>Telefon<input id="p-phone" data-p="phone" inputmode="tel"></label>
@@ -223,7 +224,7 @@ const today=()=>ymd(new Date());
 const PRESETS=[['Video TikTok','TikTok',1,2500],['Reels Instagram','Instagram',1,1800],['Story Instagram (3 frame)','Instagram',1,600],['Sesi live','TikTok Live',1,1500],['Hak guna kandungan (3 bulan)','Semua',1,800],['Whitelisting / ads boost','Meta',1,1000],['Hadir event / launching','Offline',1,2000]];
 const STAT={draf:'Draf',hantar:'Dihantar',bayar:'Dibayar'};
 const OLD_P={logo:'NZ',sign:'Najwa',name:'Aina Rahman',reg:'',addr:'No. 12, Jalan Melur 3\n47301 Petaling Jaya, Selangor',email:'kerja@ainarahman.my',phone:'012-345 6789',handle:'@ainarahman · TikTok 128K · IG 46K',bank:'Maybank',acc:'1640 2233 4455',accname:'Aina Binti Rahman',prefix:'AR',terms:14,notes:'50% deposit sebelum penggambaran, baki selepas kandungan disiarkan.\nTermasuk 1 kali semakan. Hak guna kandungan organik sahaja melainkan dinyatakan.'};
-const SAMPLE_P={logo:'NZ',sign:'Najwa',name:'Najwa Binti Zulkefly',reg:'',addr:'Season Garden Residence, Blok B, Aras 8, No. 9\nJalan 26/26, Off Jalan 34/26, Seksyen 10\nWangsa Maju, 53300 Kuala Lumpur',email:'',phone:'',handle:'',bank:'',acc:'',accname:'Najwa Binti Zulkefly',prefix:'NZ',terms:14,notes:OLD_P.notes};
+const SAMPLE_P={logo:'NZ',sign:'Najwa',name:'Najwa Binti Zulkefly',reg:'',tin:'',addr:'Season Garden Residence, Blok B, Aras 8, No. 9\nJalan 26/26, Off Jalan 34/26, Seksyen 10\nWangsa Maju, 53300 Kuala Lumpur',email:'',phone:'',handle:'',bank:'',acc:'',accname:'Najwa Binti Zulkefly',prefix:'NZ',terms:14,notes:OLD_P.notes};
 
 const S={p:{},clients:{},inv:{},cur:null,sample:false,ready:false};
 let store=null;
@@ -282,7 +283,7 @@ function paper(){
   const v=S.cur,p=S.p,c=calc(v),cur=v.cur,cl=v.client||{};
   const rows=(v.items||[]).filter(i=>i.desc||num(i.rate)).map((i,n)=>`<tr><td>${n+1}</td><td><b>${esc(i.desc)}</b>${i.plat?`<br><span class="pf">${esc(i.plat)}</span>`:''}</td><td class="n">${esc(num(i.qty))}</td><td class="n">${money(i.rate,cur)}</td><td class="n"><b>${money(num(i.qty)*num(i.rate),cur)}</b></td></tr>`).join('')||'<tr><td colspan="5" style="color:#8a847f">Tambah deliverables di borang.</td></tr>';
   $('#paper').innerHTML=`
-  <div class="top"><div class="brand">${(p.logo??'NZ')?`<div class="logo">${esc(p.logo??'NZ')}</div>`:''}<div><div class="who">${esc(p.name||'Nama anda')}</div><div class="sub">${esc([p.handle,p.reg?'No. daftar: '+p.reg:'',p.addr,[p.email,p.phone].filter(Boolean).join(' · ')].filter(Boolean).join('\n'))}</div></div></div>
+  <div class="top"><div class="brand">${(p.logo??'NZ')?`<div class="logo">${esc(p.logo??'NZ')}</div>`:''}<div><div class="who">${esc(p.name||'Nama anda')}</div><div class="sub">${esc([p.handle,[p.reg?'IC/SSM: '+p.reg:'',p.tin?'TIN: '+p.tin:''].filter(Boolean).join(' · '),p.addr,[p.email,p.phone].filter(Boolean).join(' · ')].filter(Boolean).join('\n'))}</div></div></div>
   <div class="ttl">Invois<i>${esc(v.no)}</i>${v.status==='bayar'?'<div class="stamp">DIBAYAR</div>':''}</div></div>
   <div class="meta"><div class="bill"><div class="k">Dibilkan kepada</div><b>${esc(cl.name||'—')}</b><div class="sub" style="color:#3c3936">${esc([cl.pic?'u.p. '+cl.pic:'',cl.addr,cl.email].filter(Boolean).join('\n'))}</div></div>
   <dl><dt>Tarikh</dt><dd>${dshow(v.date)}</dd><dt>Akhir bayaran</dt><dd>${dshow(v.due)}</dd><dt>Jumlah perlu dibayar</dt><dd>${money(c.due,cur)}</dd></dl></div>
@@ -435,7 +436,7 @@ S.p={...SAMPLE_P};openInv(sampleInv(),true);fillProfile();route();
 (async()=>{
   const [s,data]=await initStore();store=s;
   const hasP=!!data.profile;
-  if(hasP){S.p={...data.profile};if(S.p.name===OLD_P.name){for(const k in SAMPLE_P){if(S.p[k]===undefined||S.p[k]===OLD_P[k])S.p[k]=SAMPLE_P[k]}}}
+  if(hasP){S.p={...data.profile};if(S.p.name===OLD_P.name){for(const k in SAMPLE_P){if(S.p[k]===undefined||S.p[k]===OLD_P[k])S.p[k]=SAMPLE_P[k]}}for(const k of ['name','addr','reg','tin','bank','acc','accname'])if(!S.p[k])S.p[k]=SAMPLE_P[k]}
   Object.entries(data).forEach(([k,v])=>{if(k.startsWith('i_'))S.inv[v.id]=v;else if(k.startsWith('c_'))S.clients[k]=v});
   const recent=Object.values(S.inv).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
   if(recent)openInv(recent);else openInv(sampleInv(),true);
