@@ -233,6 +233,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>ymd(new Date());
 const PRESETS=[['Video TikTok','TikTok',1,2500],['Reels Instagram','Instagram',1,1800],['Story Instagram (3 frame)','Instagram',1,600],['Sesi live','TikTok Live',1,1500],['Hak guna kandungan (3 bulan)','Semua',1,800],['Whitelisting / ads boost','Meta',1,1000],['Hadir event / launching','Offline',1,2000]];
 const PLATS=['TikTok','Instagram','Threads','Facebook','YouTube','X (Twitter)','Lain-lain'];
+const OLDD=['Video TikTok 60 saat + caption','Reels Instagram (cross-post)','Story Instagram dengan link sticker','Hak guna kandungan untuk iklan (3 bulan)','Video kempen 60 saat','Reels + 3 Story','Post teks + gambar'];
+function clean(v){const its=v.items||[];if(its.length<2||!its.some(i=>OLDD.includes(String(i.desc||'').trim())))return false;
+  let keep=its.filter(i=>!OLDD.includes(String(i.desc||'').trim()));if(!keep.length)keep=[its[0]];
+  v.items=keep;if(num(v.disc)===200)v.disc=0;if(num(v.paid)===3300)v.paid=0;return true}
 const STAT={draf:'Draf',hantar:'Dihantar',bayar:'Dibayar'};
 const OLD_P={logo:'NZ',sign:'Najwa',name:'Aina Rahman',reg:'',addr:'No. 12, Jalan Melur 3\n47301 Petaling Jaya, Selangor',email:'kerja@ainarahman.my',phone:'012-345 6789',handle:'@ainarahman · TikTok 128K · IG 46K',bank:'Maybank',acc:'1640 2233 4455',accname:'Aina Binti Rahman',prefix:'AR',terms:14,notes:'50% deposit sebelum penggambaran, baki selepas kandungan disiarkan.\nTermasuk 1 kali semakan. Hak guna kandungan organik sahaja melainkan dinyatakan.'};
 const SAMPLE_P={logo:'NZ',sign:'Najwa',name:'Najwa Binti Zulkefly',reg:'',tin:'',addr:'Season Garden Residence, Blok B, Aras 8, No. 9\nJalan 26/26, Off Jalan 34/26, Seksyen 10\nWangsa Maju, 53300 Kuala Lumpur',email:'',phone:'',handle:'',bank:'',acc:'',accname:'Najwa Binti Zulkefly',prefix:'NZ',terms:14,notes:OLD_P.notes};
@@ -345,7 +349,7 @@ function touch(){
   saveT=setTimeout(saveCur,700);
 }
 function saveCur(){
-  const v=S.cur;v.updated=Date.now();S.inv[v.id]=v;store.put('i_'+v.id,v);
+  const v=S.cur;if(clean(v)){itemsHtml();paper()}v.updated=Date.now();S.inv[v.id]=v;store.put('i_'+v.id,v);
   const nm=(v.client?.name||'').trim();
   if(nm){const id='c_'+nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60);const c={id,...v.client,name:nm};const old=S.clients[id];
     if(!old||JSON.stringify(old)!==JSON.stringify(c)){S.clients[id]=c;store.put(id,c)}}
@@ -370,7 +374,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');
   const it={desc:'',plat:b.dataset.pre,qty:1,rate:0};
   const its=S.cur.items;its.push(it);itemsHtml();paper();touch();
   const n=its.length-1;$('#it-r-'+n)?.focus()});
-function openInv(v,sample){S.cur=v;S.sample=!!sample;fillForm()}
+function openInv(v,sample){if(!sample&&clean(v)&&store){S.inv[v.id]=v;store.put('i_'+v.id,v)}S.cur=v;S.sample=!!sample;fillForm()}
 $('#newInv').addEventListener('click',()=>{openInv(blank());touch();$('#i-camp').focus()});
 $('#dupInv').addEventListener('click',()=>{const v=JSON.parse(JSON.stringify(S.cur));Object.assign(v,{id:uid(),no:nextNo(),status:'draf',date:today(),due:addDays(today(),S.p.terms??14),paid:0,created:Date.now()});openInv(v);touch();toast('Disalin sebagai '+v.no)});
 
@@ -448,11 +452,7 @@ S.p={...SAMPLE_P};openInv(sampleInv(),true);fillProfile();route();
   const hasP=!!data.profile;
   if(hasP){S.p={...data.profile};if(S.p.name===OLD_P.name){for(const k in SAMPLE_P){if(S.p[k]===undefined||S.p[k]===OLD_P[k])S.p[k]=SAMPLE_P[k]}}for(const k of ['name','addr','reg','tin','bank','acc','accname'])if(!S.p[k])S.p[k]=SAMPLE_P[k]}
   Object.entries(data).forEach(([k,v])=>{if(k.startsWith('i_'))S.inv[v.id]=v;else if(k.startsWith('c_'))S.clients[k]=v});
-  const OLDD=['Video TikTok 60 saat + caption','Reels Instagram (cross-post)','Story Instagram dengan link sticker','Hak guna kandungan untuk iklan (3 bulan)','Video kempen 60 saat','Reels + 3 Story','Post teks + gambar'];
-  Object.values(S.inv).forEach(v=>{const its=v.items||[];if(its.length<2||!its.some(i=>OLDD.includes(i.desc)))return;
-    let keep=its.filter(i=>!OLDD.includes(i.desc));
-    if(!keep.length){keep=[its[0]]}
-    v.items=keep;if(num(v.disc)===200)v.disc=0;if(num(v.paid)===3300)v.paid=0;v.updated=Date.now();store.put('i_'+v.id,v)});
+  Object.values(S.inv).forEach(v=>{if(clean(v))store.put('i_'+v.id,v)});
   const recent=Object.values(S.inv).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
   if(recent)openInv(recent);else openInv(sampleInv(),true);
   fillProfile();route();
