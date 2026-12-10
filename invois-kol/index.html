@@ -54,10 +54,13 @@ textarea{min-height:76px;resize:vertical}
 .more[open] summary{margin-bottom:6px}
 .more summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--blush);color:var(--accink)}
 .more[open] summary::before{content:"−"}
-.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .it .d{grid-column:1/-1}
 .it .amt{grid-column:1/3;font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
-.x{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px;line-height:1}
+.x{height:44px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--accink)}
+.x:hover{border-color:var(--acc);background:var(--blush)}
+.add{width:100%;border-style:dashed;border-color:var(--mute)}
+.add:hover{border-style:solid;border-color:var(--acc);color:var(--accink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px dashed var(--mute);background:none;cursor:pointer;font-size:14px}
 .chip:hover{border-style:solid;border-color:var(--acc);color:var(--accink)}
@@ -155,7 +158,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <fieldset><legend>Kerja & amaun</legend>
         <div class="items" id="items"></div>
         <div class="chips" id="chips"></div>
-        <p class="note">Tekan platform untuk tambah satu baris, kemudian isi amaun.</p>
+        <p class="note">Tekan Tambah untuk baris baru, pilih platform dan isi amaun. Tekan Padam untuk buang baris.</p>
       </fieldset>
       <fieldset><details class="more"><summary>Lagi (pilihan): diskaun, SST, deposit & nota</summary><div class="g">
         <label>Mata wang<select id="i-cur" data-f="cur"><option>RM</option><option>SGD</option><option>IDR</option><option>USD</option></select></label>
@@ -322,7 +325,7 @@ function itemsHtml(){
   $('#items').innerHTML=S.cur.items.map((i,n)=>`<div class="it" data-i="${n}">
    <label>Platform<select data-k="plat" id="it-p-${n}">${(PLATS.includes(i.plat)||!i.plat?PLATS:[i.plat,...PLATS]).map(o=>`<option${o===i.plat?' selected':''}>${esc(o)}</option>`).join('')}</select></label>
    <label>Amaun (${esc(S.cur.cur||'RM')})<input data-k="amt" id="it-r-${n}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(num(i.qty)*num(i.rate)||'')}" placeholder="0.00"></label>
-   <button type="button" class="x" data-del="${n}" aria-label="Buang baris">×</button>
+   <button type="button" class="x" data-del="${n}" aria-label="Padam baris ${n+1}">Padam</button>
    <label class="d">Keterangan (pilihan)<input data-k="desc" id="it-d-${n}" value="${esc(i.desc)}" placeholder="cth. 1 video 60 saat"></label></div>`).join('');
 }
 function fillForm(){
@@ -363,10 +366,10 @@ $('#f').addEventListener('change',e=>{
 });
 $('#f').addEventListener('submit',e=>e.preventDefault());
 $('#items').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.cur.items.splice(+b.dataset.del,1);if(!S.cur.items.length)S.cur.items.push({desc:'',plat:'',qty:1,rate:0});itemsHtml();paper();touch()});
-$('#chips').innerHTML=PLATS.map(p=>`<button type="button" class="chip" data-pre="${esc(p)}">+ ${esc(p)}</button>`).join('');
+$('#chips').innerHTML='<button type="button" class="btn add" data-pre="TikTok">+ Tambah</button>';
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;
   const it={desc:'',plat:b.dataset.pre,qty:1,rate:0};
-  const its=S.cur.items;if(its.length===1&&!its[0].desc&&!num(its[0].rate))its.pop();its.push(it);itemsHtml();paper();touch();
+  const its=S.cur.items;its.push(it);itemsHtml();paper();touch();
   const n=its.length-1;$('#it-r-'+n)?.focus()});
 function openInv(v,sample){S.cur=v;S.sample=!!sample;fillForm()}
 $('#newInv').addEventListener('click',()=>{openInv(blank());touch();$('#i-camp').focus()});
