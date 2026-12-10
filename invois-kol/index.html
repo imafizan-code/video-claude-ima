@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invois KOL</title>
-<meta name="claude:search" content="Aplikasi membuat invois untuk kerja KOL, influencer dan content creator. Isi butiran klien, kempen dan deliverables seperti video TikTok atau IG Reels, lihat invois siap di sebelah, dan muat turun sebagai PDF. Ada senarai invois dengan status bayaran, jumlah tertunggak dan profil bank anda. Seperti penjana invois atau billing tool untuk freelancer.">
+<meta name="claude:search" content="Aplikasi membuat invois untuk kerja KOL, influencer dan content creator. Isi butiran klien, kempen dan deliverables seperti video TikTok atau IG Reels, lihat invois siap di sebelah, dan muat turun sebagai PDF. Invois memaparkan logo monogram dan tandatangan. Ada senarai invois dengan status bayaran, jumlah tertunggak dan profil bank anda. Seperti penjana invois atau billing tool untuk freelancer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool for a creator who bills brands: tidy, confident, quick
    IDEA the actual invoice paper on the desk, filling itself in as you type
@@ -62,6 +62,12 @@ textarea{min-height:76px;resize:vertical}
 #scaler{width:794px;transform-origin:0 0}
 #paper{width:794px;min-height:1123px;background:#fff;color:#161616;padding:64px 64px 48px;font:14px/1.5 "Plus Jakarta Sans",sans-serif;box-shadow:0 1px 0 #0001,0 8px 24px -12px #0003;border-radius:4px;display:flex;flex-direction:column}
 #paper .top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+#paper .brand{display:flex;gap:16px;align-items:flex-start}
+#paper .logo{flex:none;width:64px;height:64px;border-radius:14px;background:#161616;color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px;letter-spacing:-.04em;position:relative}
+#paper .logo::after{content:'';position:absolute;right:8px;bottom:8px;width:8px;height:8px;border-radius:50%;background:#ff4d2e}
+#paper .sign{grid-column:2;text-align:center;justify-self:end;min-width:220px}
+#paper .sign .sc{font-family:Allura,cursive;font-size:52px;line-height:1;color:#1c2a5a;padding:0 12px 2px;border-bottom:1px solid #161616}
+#paper .sign small{display:block;margin-top:6px;color:#8a847f;font-size:12px}
 #paper .who{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 #paper .sub{color:#6b6662;font-size:13px;white-space:pre-line;margin-top:6px}
 #paper .ttl{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;text-align:right}
@@ -178,6 +184,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <label class="w">Alamat<textarea id="p-addr" data-p="addr" rows="2"></textarea></label>
         <label>E-mel<input id="p-email" type="email" data-p="email"></label>
         <label>Telefon<input id="p-phone" data-p="phone" inputmode="tel"></label>
+        <label>Logo (huruf)<input id="p-logo" data-p="logo" maxlength="4"></label>
+        <label>Tandatangan<input id="p-sign" data-p="sign"></label>
         <label class="w">Handle sosial<input id="p-handle" data-p="handle" placeholder="@nama · TikTok 120K · IG 45K"></label>
       </div></fieldset>
       <fieldset><legend>Bayaran</legend><div class="g">
@@ -214,7 +222,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>ymd(new Date());
 const PRESETS=[['Video TikTok','TikTok',1,2500],['Reels Instagram','Instagram',1,1800],['Story Instagram (3 frame)','Instagram',1,600],['Sesi live','TikTok Live',1,1500],['Hak guna kandungan (3 bulan)','Semua',1,800],['Whitelisting / ads boost','Meta',1,1000],['Hadir event / launching','Offline',1,2000]];
 const STAT={draf:'Draf',hantar:'Dihantar',bayar:'Dibayar'};
-const SAMPLE_P={name:'Aina Rahman',reg:'',addr:'No. 12, Jalan Melur 3\n47301 Petaling Jaya, Selangor',email:'kerja@ainarahman.my',phone:'012-345 6789',handle:'@ainarahman · TikTok 128K · IG 46K',bank:'Maybank',acc:'1640 2233 4455',accname:'Aina Binti Rahman',prefix:'AR',terms:14,notes:'50% deposit sebelum penggambaran, baki selepas kandungan disiarkan.\nTermasuk 1 kali semakan. Hak guna kandungan organik sahaja melainkan dinyatakan.'};
+const SAMPLE_P={logo:'NZ',sign:'Najwa',name:'Aina Rahman',reg:'',addr:'No. 12, Jalan Melur 3\n47301 Petaling Jaya, Selangor',email:'kerja@ainarahman.my',phone:'012-345 6789',handle:'@ainarahman · TikTok 128K · IG 46K',bank:'Maybank',acc:'1640 2233 4455',accname:'Aina Binti Rahman',prefix:'AR',terms:14,notes:'50% deposit sebelum penggambaran, baki selepas kandungan disiarkan.\nTermasuk 1 kali semakan. Hak guna kandungan organik sahaja melainkan dinyatakan.'};
 
 const S={p:{},clients:{},inv:{},cur:null,sample:false,ready:false};
 let store=null;
@@ -273,7 +281,7 @@ function paper(){
   const v=S.cur,p=S.p,c=calc(v),cur=v.cur,cl=v.client||{};
   const rows=(v.items||[]).filter(i=>i.desc||num(i.rate)).map((i,n)=>`<tr><td>${n+1}</td><td><b>${esc(i.desc)}</b>${i.plat?`<br><span class="pf">${esc(i.plat)}</span>`:''}</td><td class="n">${esc(num(i.qty))}</td><td class="n">${money(i.rate,cur)}</td><td class="n"><b>${money(num(i.qty)*num(i.rate),cur)}</b></td></tr>`).join('')||'<tr><td colspan="5" style="color:#8a847f">Tambah deliverables di borang.</td></tr>';
   $('#paper').innerHTML=`
-  <div class="top"><div><div class="who">${esc(p.name||'Nama anda')}</div><div class="sub">${esc([p.handle,p.reg?'No. daftar: '+p.reg:'',p.addr,[p.email,p.phone].filter(Boolean).join(' · ')].filter(Boolean).join('\n'))}</div></div>
+  <div class="top"><div class="brand">${(p.logo??'NZ')?`<div class="logo">${esc(p.logo??'NZ')}</div>`:''}<div><div class="who">${esc(p.name||'Nama anda')}</div><div class="sub">${esc([p.handle,p.reg?'No. daftar: '+p.reg:'',p.addr,[p.email,p.phone].filter(Boolean).join(' · ')].filter(Boolean).join('\n'))}</div></div></div>
   <div class="ttl">Invois<i>${esc(v.no)}</i>${v.status==='bayar'?'<div class="stamp">DIBAYAR</div>':''}</div></div>
   <div class="meta"><div class="bill"><div class="k">Dibilkan kepada</div><b>${esc(cl.name||'—')}</b><div class="sub" style="color:#3c3936">${esc([cl.pic?'u.p. '+cl.pic:'',cl.addr,cl.email].filter(Boolean).join('\n'))}</div></div>
   <dl><dt>Tarikh</dt><dd>${dshow(v.date)}</dd><dt>Akhir bayaran</dt><dd>${dshow(v.due)}</dd><dt>Jumlah perlu dibayar</dt><dd>${money(c.due,cur)}</dd></dl></div>
@@ -287,6 +295,7 @@ function paper(){
   <div class="due"><span>Baki perlu dibayar</span><span class="n">${money(c.due,cur)}</span></div></div>
   <div class="foot"><div><div class="k">Butiran bayaran</div><p><b>${esc(p.bank||'Bank')}</b>\n${esc(p.acc||'No. akaun')}\n${esc(p.accname||'Nama akaun')}\nRujukan: ${esc(v.no)}</p></div>
   <div><div class="k">Nota & terma</div><p>${esc(v.notes||'—')}</p></div>
+  ${(p.sign??'Najwa')?`<div class="sign"><div class="sc">${esc(p.sign??'Najwa')}</div><small>${esc(p.name||'')} · ${dshow(v.date)}</small></div>`:''}
   <div class="ty"><span>Terima kasih atas kerjasama anda.</span><span>${esc(p.email||'')}</span></div></div>`;
   const t=money(c.due,cur);
   $('#deskTot').innerHTML=`${esc(t)}<small>baki perlu dibayar · jumlah ${esc(money(c.total,cur))}</small>`;
@@ -361,6 +370,7 @@ async function pdf(btn){
   btn.disabled=true;const old=btn.textContent;btn.textContent='Menyediakan…';
   try{
     if(S.ready&&saveT){clearTimeout(saveT);saveCur()}
+    try{await document.fonts.load('52px Allura');await document.fonts.ready}catch(e){}
     const cv=await html2canvas($('#paper'),{scale:2,backgroundColor:'#ffffff',windowWidth:1200,onclone:d=>{d.getElementById('scaler').style.transform='none';const p=d.getElementById('paper');p.style.boxShadow='none';p.style.borderRadius='0'}});
     const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
     const h=cv.height*210/cv.width;let y=0;
@@ -402,7 +412,7 @@ $('#list').addEventListener('click',e=>{
 });
 
 /* ---------- profile ---------- */
-function fillProfile(){$$('[data-p]').forEach(e=>e.value=S.p[e.dataset.p]??'')}
+function fillProfile(){$$('[data-p]').forEach(e=>e.value=S.p[e.dataset.p]??({logo:'NZ',sign:'Najwa'})[e.dataset.p]??'')}
 let pT;
 $('#pf').addEventListener('input',e=>{const k=e.target.dataset.p;if(!k)return;S.p[k]=k==='terms'?num(e.target.value):e.target.value;
   if(S.ready){clearTimeout(pT);setSync('Belum disimpan…');pT=setTimeout(()=>{store.put('profile',S.p);saved()},700)}paper()});
