@@ -449,7 +449,10 @@ S.p={...SAMPLE_P};openInv(sampleInv(),true);fillProfile();route();
   if(hasP){S.p={...data.profile};if(S.p.name===OLD_P.name){for(const k in SAMPLE_P){if(S.p[k]===undefined||S.p[k]===OLD_P[k])S.p[k]=SAMPLE_P[k]}}for(const k of ['name','addr','reg','tin','bank','acc','accname'])if(!S.p[k])S.p[k]=SAMPLE_P[k]}
   Object.entries(data).forEach(([k,v])=>{if(k.startsWith('i_'))S.inv[v.id]=v;else if(k.startsWith('c_'))S.clients[k]=v});
   const OLDD=['Video TikTok 60 saat + caption','Reels Instagram (cross-post)','Story Instagram dengan link sticker','Hak guna kandungan untuk iklan (3 bulan)','Video kempen 60 saat','Reels + 3 Story','Post teks + gambar'];
-  Object.values(S.inv).forEach(v=>{if(v.client?.name==='Glowra Beauty Sdn. Bhd.'&&(v.items||[]).length>1&&v.items.every(i=>OLDD.includes(i.desc))){v.items=[{desc:'Video kempen 60 saat',plat:'TikTok',qty:1,rate:2500}];v.disc=0;v.paid=0;store.put('i_'+v.id,v)}});
+  Object.values(S.inv).forEach(v=>{const its=v.items||[];if(its.length<2||!its.some(i=>OLDD.includes(i.desc)))return;
+    let keep=its.filter(i=>!OLDD.includes(i.desc));
+    if(!keep.length){keep=[its[0]]}
+    v.items=keep;if(num(v.disc)===200)v.disc=0;if(num(v.paid)===3300)v.paid=0;v.updated=Date.now();store.put('i_'+v.id,v)});
   const recent=Object.values(S.inv).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
   if(recent)openInv(recent);else openInv(sampleInv(),true);
   fillProfile();route();
