@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invois KOL</title>
-<meta name="claude:search" content="Aplikasi membuat invois untuk kerja KOL, influencer dan content creator. Isi butiran klien, kempen dan deliverables seperti video TikTok atau IG Reels, lihat invois siap di sebelah, dan muat turun sebagai PDF. Invois memaparkan logo monogram dan tandatangan. Ada senarai invois dengan status bayaran, jumlah tertunggak dan profil bank anda. Seperti penjana invois atau billing tool untuk freelancer.">
+<meta name="claude:search" content="Aplikasi membuat invois untuk kerja KOL, influencer dan content creator. Isi nama syarikat client, nombor telefon, platform seperti TikTok, Instagram atau Threads dan amaun, lihat invois siap di sebelah, dan muat turun sebagai PDF. Invois memaparkan logo monogram dan tandatangan. Ada senarai invois dengan status bayaran, jumlah tertunggak dan profil bank anda. Seperti penjana invois atau billing tool untuk freelancer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,8 +49,13 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mute)}
 input,select,textarea{display:block;width:100%;margin-top:4px;min-height:44px;padding:9px 11px;font-size:16px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
 textarea{min-height:76px;resize:vertical}
 .items{display:grid;gap:10px;clear:both}
-.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 40px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.it .d{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.more{clear:both;margin-top:10px}
+.more summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.more[open] summary{margin-bottom:6px}
+.more summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--blush);color:var(--accink)}
+.more[open] summary::before{content:"−"}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.it .d{grid-column:1/-1}
 .it .amt{grid-column:1/3;font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
 .x{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -139,23 +144,26 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       </div></fieldset>
       <fieldset><legend>Klien</legend><div class="g">
         <label class="w">Pilih klien tersimpan<select id="i-pick"><option value="">— Klien baru —</option></select></label>
-        <label>Syarikat / brand<input id="i-cname" data-c="name"></label>
+        <label>Nama syarikat client<input id="i-cname" data-c="name" placeholder="cth. Glowra Beauty"></label>
+        <label>No. telefon<input id="i-cphone" data-c="phone" inputmode="tel" placeholder="cth. 012-345 6789"></label>
+      </div>
+      <details class="more"><summary>Butiran lain (pilihan): PIC, alamat, e-mel</summary><div class="g">
         <label>Pegawai (PIC)<input id="i-cpic" data-c="pic"></label>
+        <label>E-mel klien<input id="i-cemail" type="email" data-c="email"></label>
         <label class="w">Alamat<textarea id="i-caddr" data-c="addr" rows="2"></textarea></label>
-        <label class="w">E-mel klien<input id="i-cemail" type="email" data-c="email"></label>
-      </div></fieldset>
-      <fieldset><legend>Deliverables</legend>
+      </div></details></fieldset>
+      <fieldset><legend>Kerja & amaun</legend>
         <div class="items" id="items"></div>
         <div class="chips" id="chips"></div>
-        <p class="note">Tekan untuk tambah. Kadar ialah harga seunit.</p>
+        <p class="note">Tekan platform untuk tambah satu baris, kemudian isi amaun.</p>
       </fieldset>
-      <fieldset><legend>Jumlah</legend><div class="g">
+      <fieldset><details class="more"><summary>Lagi (pilihan): diskaun, SST, deposit & nota</summary><div class="g">
         <label>Mata wang<select id="i-cur" data-f="cur"><option>RM</option><option>SGD</option><option>IDR</option><option>USD</option></select></label>
         <label>Diskaun (jumlah)<input type="number" min="0" step="0.01" inputmode="decimal" id="i-disc" data-f="disc" data-num></label>
         <label>Cukai / SST (%)<input type="number" min="0" step="0.1" inputmode="decimal" id="i-tax" data-f="tax" data-num></label>
         <label>Deposit diterima<input type="number" min="0" step="0.01" inputmode="decimal" id="i-paid" data-f="paid" data-num></label>
         <label class="w">Nota & terma<textarea id="i-notes" data-f="notes" rows="3"></textarea></label>
-      </div></fieldset>
+      </div></details></fieldset>
       <div class="bar"><button type="button" class="btn" id="newInv">+ Invois baru</button><button type="button" class="btn" id="dupInv">Salin sebagai baru</button></div>
     </form>
     <div class="desk">
@@ -222,6 +230,7 @@ const money=(n,c)=>{const z=c==='IDR'?0:2;return (c||'RM')+' '+num(n).toLocaleSt
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>ymd(new Date());
 const PRESETS=[['Video TikTok','TikTok',1,2500],['Reels Instagram','Instagram',1,1800],['Story Instagram (3 frame)','Instagram',1,600],['Sesi live','TikTok Live',1,1500],['Hak guna kandungan (3 bulan)','Semua',1,800],['Whitelisting / ads boost','Meta',1,1000],['Hadir event / launching','Offline',1,2000]];
+const PLATS=['TikTok','Instagram','Threads','Facebook','YouTube','X (Twitter)','Lain-lain'];
 const STAT={draf:'Draf',hantar:'Dihantar',bayar:'Dibayar'};
 const OLD_P={logo:'NZ',sign:'Najwa',name:'Aina Rahman',reg:'',addr:'No. 12, Jalan Melur 3\n47301 Petaling Jaya, Selangor',email:'kerja@ainarahman.my',phone:'012-345 6789',handle:'@ainarahman · TikTok 128K · IG 46K',bank:'Maybank',acc:'1640 2233 4455',accname:'Aina Binti Rahman',prefix:'AR',terms:14,notes:'50% deposit sebelum penggambaran, baki selepas kandungan disiarkan.\nTermasuk 1 kali semakan. Hak guna kandungan organik sahaja melainkan dinyatakan.'};
 const SAMPLE_P={logo:'NZ',sign:'Najwa',name:'Najwa Binti Zulkefly',reg:'',tin:'',addr:'Season Garden Residence, Blok B, Aras 8, No. 9\nJalan 26/26, Off Jalan 34/26, Seksyen 10\nWangsa Maju, 53300 Kuala Lumpur',email:'',phone:'',handle:'',bank:'',acc:'',accname:'Najwa Binti Zulkefly',prefix:'NZ',terms:14,notes:OLD_P.notes};
@@ -269,26 +278,26 @@ function nextNo(){
 }
 function blank(){
   const d=today();
-  return {id:uid(),no:nextNo(),status:'draf',date:d,due:addDays(d,S.p.terms??14),campaign:'',client:{name:'',pic:'',addr:'',email:''},items:[{desc:'',plat:'',qty:1,rate:0}],cur:S.p.cur||'RM',disc:0,tax:0,paid:0,notes:S.p.notes||'',created:Date.now()};
+  return {id:uid(),no:nextNo(),status:'draf',date:d,due:addDays(d,S.p.terms??14),campaign:'',client:{name:'',phone:'',pic:'',addr:'',email:''},items:[{desc:'',plat:'TikTok',qty:1,rate:0}],cur:S.p.cur||'RM',disc:0,tax:0,paid:0,notes:S.p.notes||'',created:Date.now()};
 }
 function sampleInv(){
   const d=today(),v=blank();
-  return Object.assign(v,{campaign:'Kempen Raya — Serum Glow',client:{name:'Glowra Beauty Sdn. Bhd.',pic:'Cik Farah (Brand Manager)',addr:'Level 8, Menara Alpha\nJalan Ampang, 50450 Kuala Lumpur',email:'farah@glowra.example'},
-    items:[{desc:'Video TikTok 60 saat + caption',plat:'TikTok',qty:2,rate:2500},{desc:'Reels Instagram (cross-post)',plat:'Instagram',qty:1,rate:1500},{desc:'Story Instagram dengan link sticker',plat:'Instagram',qty:3,rate:300},{desc:'Hak guna kandungan untuk iklan (3 bulan)',plat:'Meta',qty:1,rate:1200}],
-    disc:200,tax:0,paid:3300,status:'hantar',due:addDays(d,14)});
+  return Object.assign(v,{campaign:'Kempen Raya — Serum Glow',client:{name:'Glowra Beauty Sdn. Bhd.',phone:'012-555 0123',pic:'Cik Farah (Brand Manager)',addr:'Level 8, Menara Alpha\nJalan Ampang, 50450 Kuala Lumpur',email:'farah@glowra.example'},
+    items:[{desc:'Video kempen 60 saat',plat:'TikTok',qty:1,rate:2500},{desc:'Reels + 3 Story',plat:'Instagram',qty:1,rate:1800},{desc:'Post teks + gambar',plat:'Threads',qty:1,rate:500}],
+    disc:0,tax:0,paid:0,status:'hantar',due:addDays(d,14)});
 }
 
 /* ---------- invoice paper ---------- */
 function paper(){
   const v=S.cur,p=S.p,c=calc(v),cur=v.cur,cl=v.client||{};
-  const rows=(v.items||[]).filter(i=>i.desc||num(i.rate)).map((i,n)=>`<tr><td>${n+1}</td><td><b>${esc(i.desc)}</b>${i.plat?`<br><span class="pf">${esc(i.plat)}</span>`:''}</td><td class="n">${esc(num(i.qty))}</td><td class="n">${money(i.rate,cur)}</td><td class="n"><b>${money(num(i.qty)*num(i.rate),cur)}</b></td></tr>`).join('')||'<tr><td colspan="5" style="color:#8a847f">Tambah deliverables di borang.</td></tr>';
+  const rows=(v.items||[]).filter(i=>i.desc||num(i.rate)).map((i,n)=>`<tr><td>${n+1}</td><td><span class="pf">${esc(i.plat||'Lain-lain')}</span></td><td>${esc(i.desc||'')}${num(i.qty)>1?` × ${esc(num(i.qty))}`:''}</td><td class="n"><b>${money(num(i.qty)*num(i.rate),cur)}</b></td></tr>`).join('')||'<tr><td colspan="4" style="color:#8a847f">Tambah kerja di borang.</td></tr>';
   $('#paper').innerHTML=`
   <div class="top"><div class="brand">${(p.logo??'NZ')?`<div class="logo">${esc(p.logo??'NZ')}</div>`:''}<div><div class="who">${esc(p.name||'Nama anda')}</div><div class="sub">${esc([p.handle,[p.reg?'IC/SSM: '+p.reg:'',p.tin?'TIN: '+p.tin:''].filter(Boolean).join(' · '),p.addr,[p.email,p.phone].filter(Boolean).join(' · ')].filter(Boolean).join('\n'))}</div></div></div>
   <div class="ttl">Invois<i>${esc(v.no)}</i>${v.status==='bayar'?'<div class="stamp">DIBAYAR</div>':''}</div></div>
-  <div class="meta"><div class="bill"><div class="k">Dibilkan kepada</div><b>${esc(cl.name||'—')}</b><div class="sub" style="color:#3c3936">${esc([cl.pic?'u.p. '+cl.pic:'',cl.addr,cl.email].filter(Boolean).join('\n'))}</div></div>
+  <div class="meta"><div class="bill"><div class="k">Dibilkan kepada</div><b>${esc(cl.name||'—')}</b><div class="sub" style="color:#3c3936">${esc([cl.phone?'Tel: '+cl.phone:'',cl.pic?'u.p. '+cl.pic:'',cl.addr,cl.email].filter(Boolean).join('\n'))}</div></div>
   <dl><dt>Tarikh</dt><dd>${dshow(v.date)}</dd><dt>Akhir bayaran</dt><dd>${dshow(v.due)}</dd><dt>Jumlah perlu dibayar</dt><dd>${money(c.due,cur)}</dd></dl></div>
   ${v.campaign?`<div class="camp">${esc(v.campaign)}</div>`:''}
-  <table><thead><tr><th style="width:28px">#</th><th>Perkara</th><th class="n">Kuantiti</th><th class="n">Kadar</th><th class="n">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>
+  <table><thead><tr><th style="width:28px">#</th><th style="width:130px">Platform</th><th>Perkara</th><th class="n">Amaun</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="sum"><div><span>Subjumlah</span><span class="n">${money(c.sub,cur)}</span></div>
   ${c.disc?`<div><span>Diskaun</span><span class="n">− ${money(c.disc,cur)}</span></div>`:''}
   ${num(v.tax)?`<div><span>Cukai / SST ${esc(num(v.tax))}%</span><span class="n">${money(c.tax,cur)}</span></div>`:''}
@@ -311,11 +320,10 @@ const ro=new ResizeObserver(fit);ro.observe(box);
 /* ---------- form ---------- */
 function itemsHtml(){
   $('#items').innerHTML=S.cur.items.map((i,n)=>`<div class="it" data-i="${n}">
-   <div class="d"><label>Perkara<input data-k="desc" id="it-d-${n}" value="${esc(i.desc)}" placeholder="cth. Video TikTok 60 saat"></label><label>Platform<input data-k="plat" id="it-p-${n}" value="${esc(i.plat)}"></label></div>
-   <label>Kuantiti<input data-k="qty" id="it-q-${n}" type="number" min="0" step="1" inputmode="numeric" value="${esc(i.qty)}"></label>
-   <label>Kadar<input data-k="rate" id="it-r-${n}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(i.rate)}"></label>
+   <label>Platform<select data-k="plat" id="it-p-${n}">${(PLATS.includes(i.plat)||!i.plat?PLATS:[i.plat,...PLATS]).map(o=>`<option${o===i.plat?' selected':''}>${esc(o)}</option>`).join('')}</select></label>
+   <label>Amaun (${esc(S.cur.cur||'RM')})<input data-k="amt" id="it-r-${n}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(num(i.qty)*num(i.rate)||'')}" placeholder="0.00"></label>
    <button type="button" class="x" data-del="${n}" aria-label="Buang baris">×</button>
-   <div class="amt">${money(num(i.qty)*num(i.rate),S.cur.cur)}</div></div>`).join('');
+   <label class="d">Keterangan (pilihan)<input data-k="desc" id="it-d-${n}" value="${esc(i.desc)}" placeholder="cth. 1 video 60 saat"></label></div>`).join('');
 }
 function fillForm(){
   const v=S.cur;
@@ -345,21 +353,21 @@ $('#f').addEventListener('input',e=>{
   const t=e.target,v=S.cur;
   if(t.dataset.f){v[t.dataset.f]=t.dataset.num!==undefined?num(t.value):t.value;if(t.dataset.f==='date'&&S.p.terms!==undefined)v.due=$('#i-due').value=addDays(t.value,S.p.terms);if(t.dataset.f==='cur')itemsHtml()}
   else if(t.dataset.c){v.client={...v.client,[t.dataset.c]:t.value}}
-  else if(t.dataset.k){const r=t.closest('.it'),i=v.items[+r.dataset.i];i[t.dataset.k]=t.dataset.k==='qty'||t.dataset.k==='rate'?num(t.value):t.value;r.querySelector('.amt').textContent=money(num(i.qty)*num(i.rate),v.cur)}
+  else if(t.dataset.k){const r=t.closest('.it'),i=v.items[+r.dataset.i];if(t.dataset.k==='amt'){i.qty=1;i.rate=num(t.value)}else i[t.dataset.k]=t.value}
   else return;
   paper();touch();
 });
 $('#f').addEventListener('change',e=>{
-  if(e.target.id==='i-pick'){const c=S.clients[e.target.value];if(c){S.cur.client={name:c.name,pic:c.pic||'',addr:c.addr||'',email:c.email||''};$$('[data-c]').forEach(x=>x.value=S.cur.client[x.dataset.c]);paper();touch()}}
+  if(e.target.id==='i-pick'){const c=S.clients[e.target.value];if(c){S.cur.client={name:c.name,phone:c.phone||'',pic:c.pic||'',addr:c.addr||'',email:c.email||''};$$('[data-c]').forEach(x=>x.value=S.cur.client[x.dataset.c]);paper();touch()}}
   if(e.target.id==='i-status'){paper()}
 });
 $('#f').addEventListener('submit',e=>e.preventDefault());
 $('#items').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.cur.items.splice(+b.dataset.del,1);if(!S.cur.items.length)S.cur.items.push({desc:'',plat:'',qty:1,rate:0});itemsHtml();paper();touch()});
-$('#chips').innerHTML=PRESETS.map((p,n)=>`<button type="button" class="chip" data-pre="${n}">+ ${esc(p[0])}</button>`).join('')+'<button type="button" class="chip" data-pre="-1">+ Baris kosong</button>';
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRESETS[+b.dataset.pre];
-  const it=p?{desc:p[0],plat:p[1],qty:p[2],rate:p[3]}:{desc:'',plat:'',qty:1,rate:0};
+$('#chips').innerHTML=PLATS.map(p=>`<button type="button" class="chip" data-pre="${esc(p)}">+ ${esc(p)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;
+  const it={desc:'',plat:b.dataset.pre,qty:1,rate:0};
   const its=S.cur.items;if(its.length===1&&!its[0].desc&&!num(its[0].rate))its.pop();its.push(it);itemsHtml();paper();touch();
-  const n=its.length-1;$('#it-'+(p?'r':'d')+'-'+n)?.focus()});
+  const n=its.length-1;$('#it-r-'+n)?.focus()});
 function openInv(v,sample){S.cur=v;S.sample=!!sample;fillForm()}
 $('#newInv').addEventListener('click',()=>{openInv(blank());touch();$('#i-camp').focus()});
 $('#dupInv').addEventListener('click',()=>{const v=JSON.parse(JSON.stringify(S.cur));Object.assign(v,{id:uid(),no:nextNo(),status:'draf',date:today(),due:addDays(today(),S.p.terms??14),paid:0,created:Date.now()});openInv(v);touch();toast('Disalin sebagai '+v.no)});
