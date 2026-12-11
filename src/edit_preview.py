@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 M = sys.argv[1]
 OUT = sys.argv[2]
+FINAL = "--final" in sys.argv[3:]           # no PREVIEW label
 TMP = os.path.join(os.path.dirname(os.path.abspath(OUT)), "_tmp_edit")
 os.makedirs(TMP, exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
@@ -963,7 +964,8 @@ for fi in range(NF):
     draw_surprise(frame, t)
     draw_shock(frame, t)
     draw_sub(frame, t)
-    draw_draft(frame)
+    if not FINAL:
+        draw_draft(frame)
     enc.stdin.write(frame.convert("RGB").tobytes())
     if fi % 300 == 0:
         print(f"{fi}/{NF}", flush=True)
