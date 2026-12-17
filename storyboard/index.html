@@ -51,6 +51,12 @@ section h2{font-size:34px;margin-bottom:6px}
 .fr h3 span{font:600 13px Inter;color:var(--or)}
 .fr p{margin:6px 0 0}.fr .vo{font-style:italic}
 .lbl{font-weight:700}
+.loc{display:inline-block;color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.pbar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-bottom:18px}
+.pbar div{color:#fff;font:700 13px Inter;display:grid;place-items:center;border-right:2px solid var(--bg)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-top:8px solid;border-radius:18px;padding:18px}
+.pc h3{font-size:24px}.pc p{margin:6px 0 0;font-size:15px}.pc .ex{color:var(--mute);margin-top:2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .box h3{font-size:22px;margin-bottom:10px}
@@ -96,6 +102,14 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 
 <section>
 <div class="wrap">
+<h2 id="ptitle">Pelan lokasi</h2>
+<p class="sub">Shoot semua babak satu kedai dulu, baru pindah. Bar bawah ni tunjuk babak mana di kedai mana.</p>
+<div class="pbar" id="pbar"></div>
+<div class="plan" id="plan"></div>
+</div>
+</section>
+<section style="padding-top:0">
+<div class="wrap">
 <h2>Storyboard babak demi babak</h2>
 <p class="sub" id="bsub">Klik mana-mana frame untuk lompat ke babak tu dalam video.</p>
 <div class="board" id="board"></div>
@@ -108,6 +122,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 <h3>Checklist wajib</h3>
 <ul>
 <li>Hook buka video: <b>"Berbaloi ke ShopeePay App?"</b></li>
+<li>Foodie: max 3 kedai (kafe, kedai dessert, mamak)</li>
 <li>Storyline: ragu → explore app → jumpa benefits → "memang berbaloi"</li>
 <li><b>Scan &amp; Pay - MORE Rewards</b>: scan &amp; bayar kat counter + banner 20K Coins Bonanza</li>
 <li><b>SPayLater - MORE Flexible</b>: scan &amp; bayar guna SPayLater kat counter + banner 0%, 3 Months</li>
@@ -140,9 +155,15 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 {
 const OR='#ee4d2d',GOLD='#ffc83d',SKIN='#f1c09a';
 const V={
- food:{name:'Foodie',shop:'Kafe Kopi Kita',item1:'Iced Latte',price1:'RM12.90',item2:'Kek Birthday',price2:'RM89.00',
-  props:['Kedai: cafe / mamak / ZUS / Tealive / kedai dessert yang ada DuitNow QR','Item 1 (Scan & Pay): minuman, cth Iced Latte','Item 2 (SPayLater): kek sebiji / set makan, harga lebih tinggi','Phone dengan ShopeePay App, SPayLater dah aktif, Money+ dah buka','Screenshot / screen record banner 20K Coins Bonanza, 0% 3 Months, 5% p.a.']},
- tech:{name:'Tech & Digital',shop:'Gadget Corner',item1:'Casing phone',price1:'RM29.00',item2:'Earphone wireless',price2:'RM189.00',
+ food:{name:'Foodie',shop:'Kafe Kopi Kita',shop2:'Sweet Corner Dessert',
+  loc:[0,0,0,0,1,1,2,2,2],
+  locs:[{n:'Kafe',ex:'ZUS / Tealive / mana-mana kafe',c:'#8a5a36',what:'Hook, order Iced Latte, scan & bayar guna ShopeePay App, banner 20K Coins Bonanza',bring:'Iced Latte / kopi. Pastikan ada standee DuitNow QR kat counter.'},
+   {n:'Kedai dessert',ex:'bakery / kedai kek',c:'#d9708f',what:'Beli kek, scan & bayar guna SPayLater, banner 0%, 3 Months',bring:'Kek sebiji (harga lebih tinggi, logik untuk split 3 bulan).'},
+   {n:'Mamak',ex:'mamak / kedai makan',c:'#2f8f6b',what:'Lepak minum teh tarik, buka Money+ (banner 5% p.a.), "memang berbaloi", CTA',bring:'Teh tarik atas meja. Bawa kek dari kedai 2 sebagai continuity.'}],item1:'Iced Latte',price1:'RM12.90',item2:'Kek Birthday',price2:'RM89.00',
+  props:['3 kedai sahaja: kafe, kedai dessert, mamak. Semua mesti ada DuitNow QR','Item 1 (Scan & Pay): minuman, cth Iced Latte','Item 2 (SPayLater): kek sebiji / set makan, harga lebih tinggi','Phone dengan ShopeePay App, SPayLater dah aktif, Money+ dah buka','Screenshot / screen record banner 20K Coins Bonanza, 0% 3 Months, 5% p.a.']},
+ tech:{name:'Tech & Digital',shop:'Gadget Corner',shop2:'Gadget Corner',
+  loc:[0,0,0,0,0,0,0,0,0],
+  locs:[{n:'Kedai gadget',ex:'kedai phone / accessories / elektrik',c:'#24344d',what:'Semua babak dalam satu kedai',bring:'Casing + earphone. Pastikan ada standee DuitNow QR kat counter.'}],item1:'Casing phone',price1:'RM29.00',item2:'Earphone wireless',price2:'RM189.00',
   props:['Kedai: kedai gadget / phone / accessories / elektrik yang ada DuitNow QR','Item 1 (Scan & Pay): casing / charger / cable','Item 2 (SPayLater): earphone / powerbank, harga lebih tinggi','Phone dengan ShopeePay App, SPayLater dah aktif, Money+ dah buka','Screenshot / screen record banner 20K Coins Bonanza, 0% 3 Months, 5% p.a.']}
 };
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
@@ -199,7 +220,7 @@ function screen(k,v,p){
   g+=`<g opacity=".85">${QR.map(([i,j])=>`<rect x="${35+j*4}" y="${118+i*4}" width="4" height="4" fill="#ddd"/>`).join('')}</g>`;
   const y=80+(Math.sin(p*14)*.5+.5)*160;g+=`<rect x="27" y="${y}" width="100" height="3" fill="${OR}"/>`;
  }else if(k=='pay'||k=='payL'){
-  const L=k=='payL';g+=hdr('Bayar')+T(12,72,L?v.item2:v.item1,'font:600 11px Inter;fill:#777')+T(12,96,L?v.price2:v.price1,'font:700 24px Inter;fill:#222')+T(12,116,v.shop,'font:400 10px Inter;fill:#777');
+  const L=k=='payL';g+=hdr('Bayar')+T(12,72,L?v.item2:v.item1,'font:600 11px Inter;fill:#777')+T(12,96,L?v.price2:v.price1,'font:700 24px Inter;fill:#222')+T(12,116,L?v.shop2:v.shop,'font:400 10px Inter;fill:#777');
   [['ShopeePay',!L],['SPayLater · 3 bulan 0%',L]].forEach(([n,s],i)=>{const y=134+i*48;g+=`<rect x="10" y="${y}" width="134" height="40" rx="8" fill="${s?'#fff1ec':'#fff'}" stroke="${s?OR:'#ddd'}" stroke-width="${s?2:1}"/><circle cx="26" cy="${y+20}" r="7" fill="none" stroke="${s?OR:'#bbb'}" stroke-width="2"/>${s?`<circle cx="26" cy="${y+20}" r="3.5" fill="${OR}"/>`:''}`+T(40,y+24,n,'font:700 9.5px Inter;fill:#333')});
   g+=`<rect x="10" y="262" width="134" height="38" rx="19" fill="${OR}"/>`+T(77,286,'Bayar Sekarang','font:700 12px Inter;fill:#fff;text-anchor:middle');
  }else if(k=='ok'||k=='okL'){
@@ -226,9 +247,23 @@ function bigPhone(cx,cy,sc,k,v,p,rot=0){
 }
 
 /* backgrounds */
-function shop(v,wide){
+let LOC=0;
+function shop(v){
  let g='';
- if(v===V.food){
+ if(v===V.food&&LOC==1){
+  g+=`<rect width="360" height="640" fill="#fbdbe6"/><rect x="0" y="0" width="360" height="22" fill="#c2577a"/>`;
+  for(let i=0;i<9;i++)g+=`<path d="M${i*42},22 q21,24 42,0" fill="${i%2?'#fff':'#f39bb9'}"/>`;
+  g+=T(180,92,'SWEET CORNER','font:700 26px Fredoka,Inter;fill:#c2577a;text-anchor:middle')+T(180,116,'kek · pastri · dessert','font:600 12px Inter;fill:#a2496a;text-anchor:middle');
+  g+=`<rect x="24" y="140" width="312" height="110" rx="10" fill="#ffffffaa" stroke="#e7a3bb" stroke-width="3"/>`;
+  [['#f7e1ec','#e86a92'],['#7a4a2a','#f4d3a8'],['#fff3c4','#f2b134'],['#d7f0e4','#2f8f6b']].forEach(([a,b],i)=>g+=`<rect x="${44+i*74}" y="196" width="54" height="40" rx="5" fill="${a}"/><rect x="${44+i*74}" y="188" width="54" height="10" rx="5" fill="${b}"/><circle cx="${71+i*74}" cy="184" r="5" fill="#d7263d"/>`);
+ }else if(v===V.food&&LOC==2){
+  g+=`<rect width="360" height="640" fill="#d6efe3"/>`;
+  for(let y=260;y<640;y+=26)g+=`<path d="M0,${y} H360" stroke="#fff" stroke-width="2"/>`;
+  g+=`<rect x="0" y="0" width="360" height="70" fill="#2f8f6b"/>`+T(180,46,'RESTORAN SELERA KITA','font:700 21px Fredoka,Inter;fill:#fff;text-anchor:middle');
+  g+=`<rect x="40" y="96" width="280" height="120" rx="8" fill="#fff" stroke="#2f8f6b" stroke-width="3"/>`;
+  ['Roti Canai ... 2','Teh Tarik .... 3','Nasi Lemak ... 6','Milo Ais ..... 4'].forEach((s,i)=>g+=T(i%2?190:58,140+Math.floor(i/2)*40,s,'font:700 13px Inter;fill:#1f5f47'));
+  g+=`<g transform="translate(300,236)"><circle r="5" fill="#555"/><ellipse cx="-26" rx="24" ry="5" fill="#888"/><ellipse cx="26" rx="24" ry="5" fill="#888"/></g>`;
+ }else if(v===V.food){
   g+=`<rect width="360" height="640" fill="#f4d3a8"/><rect x="0" y="0" width="360" height="22" fill="#7a4a2a"/>`;
   g+=`<rect x="30" y="50" width="300" height="130" rx="10" fill="#2f2a26"/>`+T(180,84,'MENU','font:700 22px Fredoka,Inter;fill:#fff;text-anchor:middle');
   ['Kopi ........ 6','Iced Latte .. 12','Teh Tarik .... 4','Kek ......... 89'].forEach((s,i)=>g+=T(i%2?200:52,118+Math.floor(i/2)*30,s,'font:600 12px Inter;fill:#f4d3a8'));
@@ -241,9 +276,11 @@ function shop(v,wide){
  return g;
 }
 function counter(v,y=470){
+ if(v===V.food&&LOC)return LOC==1?`<rect x="0" y="${y}" width="360" height="${640-y}" fill="#e7a3bb"/><rect x="0" y="${y}" width="360" height="14" fill="#fff"/>`:`<rect x="0" y="${y}" width="360" height="${640-y}" fill="#a9b4b8"/><rect x="0" y="${y}" width="360" height="14" fill="#d5dcdf"/>`;
  return v===V.food?`<rect x="0" y="${y}" width="360" height="${640-y}" fill="#8a5a36"/><rect x="0" y="${y}" width="360" height="14" fill="#a8744a"/>`:`<rect x="0" y="${y}" width="360" height="${640-y}" fill="#b8c7d9"/><rect x="0" y="${y}" width="360" height="14" fill="#e9f0f7"/>`;
 }
 function item(v,which,x,y,s=1){
+ if(v===V.food&&which==1&&LOC==2)return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-16,-56 L16,-56 L13,0 L-13,0Z" fill="#c97b3a"/><path d="M-16,-56 L16,-56 L15.4,-44 L-15.4,-44Z" fill="#f6e3c8"/><ellipse cx="0" cy="0" rx="22" ry="5" fill="#ddd"/></g>`;
  if(v===V.food)return which==1?`<g transform="translate(${x},${y}) scale(${s})"><path d="M-18,-50 L18,-50 L14,0 L-14,0Z" fill="#c8915a" opacity=".9"/><rect x="-20" y="-56" width="40" height="8" rx="3" fill="#fff"/><rect x="4" y="-80" width="4" height="28" fill="${OR}"/></g>`:`<g transform="translate(${x},${y}) scale(${s})"><rect x="-40" y="-36" width="80" height="36" rx="6" fill="#f7e1ec"/><rect x="-40" y="-44" width="80" height="12" rx="6" fill="#fff"/><rect x="-2" y="-60" width="4" height="16" fill="#3a7bd5"/><circle cx="0" cy="-62" r="4" fill="${GOLD}"/></g>`;
  return which==1?`<g transform="translate(${x},${y}) scale(${s})"><rect x="-18" y="-60" width="36" height="60" rx="8" fill="#3a7bd5"/><circle cx="-6" cy="-48" r="5" fill="#222"/></g>`:`<g transform="translate(${x},${y}) scale(${s})"><rect x="-36" y="-44" width="72" height="44" rx="6" fill="#222"/><path d="M-16,-18 Q-16,-36 0,-36 Q16,-36 16,-18" stroke="#fff" stroke-width="4" fill="none"/><circle cx="-16" cy="-16" r="5" fill="#fff"/><circle cx="16" cy="-16" r="5" fill="#fff"/></g>`;
 }
@@ -253,7 +290,7 @@ function coins(p){let g='';for(let i=0;i<12;i++){const x=20+i*29,y=((p*900+i*137
 /* scenes */
 const S=[
  {d:4,name:'Hook',shot:'MCU (medium close-up), depan kedai, selfie / tripod',
-  act:v=>`Berdiri depan ${v===V.food?'kafe':'kedai gadget'}, pegang phone, muka ragu-ragu sambil pandang kamera.`,
+  act:v=>`Berdiri depan ${v===V.food?'kafe (kedai 1)':'kedai gadget'}, pegang phone, muka ragu-ragu sambil pandang kamera.`,
   subs:v=>['Berbaloi ke ShopeePay App?'],ons:'Teks besar: "Berbaloi ke ShopeePay App?"',must:'Hook wajib',
   draw:(p,v,t)=>shop(v)+counter(v,520)+person(180,370,1.25,{face:'hmm',arm:'phone',t})+`<g transform="translate(292,${190+Math.sin(t*6)*5})"><circle r="30" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="-26" cy="34" r="7" fill="#fff" stroke="#222" stroke-width="2"/>${T(0,13,'?','font:700 38px Fredoka,Inter;fill:'+OR+';text-anchor:middle')}</g>`+`<g opacity="${ease(p*4)}"><rect x="20" y="40" width="320" height="86" rx="16" fill="#fff" stroke="${OR}" stroke-width="4"/>${T(180,78,'Berbaloi ke','font:700 26px Fredoka,Inter;fill:#222;text-anchor:middle')}${T(180,110,'ShopeePay App?','font:700 30px Fredoka,Inter;fill:'+OR+';text-anchor:middle')}</g>`},
  {d:4,name:'Masuk kedai',shot:'Wide shot, ikut talent jalan ke counter',
@@ -269,25 +306,25 @@ const S=[
   subs:v=>['Dapat up to 20K Coins, bersamaan RM200!','Coins boleh kumpul & redeem untuk next payment.'],ons:'Banner: 20K Coins Bonanza, = RM200',must:'Banner 20K Coins Bonanza',
   draw:(p,v,t)=>shop(v)+counter(v,540)+coins(p)+person(70,420,.8,{face:'wow',arm:'down'})+bigPhone(215,320,1.15,'b20k',v,p,4)+tag('Scan & Pay - MORE Rewards',1)},
  {d:6,name:'SPayLater',shot:'Close-up scan QR, pilih SPayLater kat skrin bayar',
-  act:v=>`Beli ${v.item2} (${v.price2}). Scan DuitNow QR, pilih SPayLater, bayar.`,
-  subs:v=>[`Nak ${v.item2}? Bayar guna SPayLater dalam ShopeePay App.`],ons:'Tagline: SPayLater - MORE Flexible',must:'Visual wajib: scan & bayar guna SPayLater',
+  act:v=>v===V.food?`Pindah ke kedai dessert. Beli ${v.item2} (${v.price2}). Scan DuitNow QR, pilih SPayLater, bayar.`:`Beli ${v.item2} (${v.price2}). Scan DuitNow QR, pilih SPayLater, bayar.`,
+  subs:v=>v===V.food?[`Singgah kedai dessert pulak, beli ${v.item2}.`,'Bayar guna SPayLater dalam ShopeePay App.']:[`Nak ${v.item2}? Bayar guna SPayLater dalam ShopeePay App.`],ons:'Tagline: SPayLater - MORE Flexible',must:'Visual wajib: scan & bayar guna SPayLater',
   draw:(p,v,t)=>shop(v)+counter(v,330)+qr(40,372,1.05)+item(v,2,290,575,1.4)+bigPhone(245,330,.95,p<.3?'scan':p<.68?'payL':'okL',v,p<.68?p:(p-.68)/.32,-8)+tag('SPayLater - MORE Flexible',p)},
  {d:5,name:'Banner 0%, 3 Months',shot:'Phone ke kamera, banner SPayLater',
   act:v=>'Tunjuk banner 0%, 3 Months. Kira guna jari: 1, 2, 3 bulan.',
   subs:v=>['Split kepada 3 bulan, 0%.','Senang manage cash flow, tak payah bayar semua sekali gus.'],ons:'Banner: 0%, 3 Months',must:'Banner 0%, 3 Months',
   draw:(p,v,t)=>shop(v)+counter(v,540)+person(290,430,.8,{face:'smile',arm:'thumb'})+bigPhone(150,320,1.15,'b0',v,p,-4)+tag('SPayLater - MORE Flexible',1)},
  {d:7,name:'Money+',shot:'Duduk kat meja, B-roll scroll app, close-up banner Money+',
-  act:v=>`Duduk santai dengan ${v===V.food?'air':'barang'} tadi, buka Money+ dalam app, tunjuk banner 5% p.a.`,
-  subs:v=>['Money+ pulak dapat up to 5% p.a. pulangan harian.','Boleh withdraw bila-bila masa, duit tak terkunci.'],ons:'Tagline: Money+ - MORE Convenience. Banner: 5% p.a.',must:'Banner 5% p.a. masa sebut Money+',
-  draw:(p,v,t)=>{let g=shop(v)+`<rect x="0" y="470" width="360" height="170" fill="${v===V.food?'#6b4226':'#5b6b80'}"/>`;
-   g+=person(110,380,.95,{face:p<.35?'smile':'wow',arm:'phone',t})+item(v,1,250,500,1.1);
+  act:v=>`${v===V.food?'Pindah ke mamak. Duduk lepak dengan teh tarik':'Duduk santai dengan barang tadi'}, buka Money+ dalam app, tunjuk banner 5% p.a.`,
+  subs:v=>[v===V.food?'Lepak mamak jap. Money+ pulak dapat up to 5% p.a. pulangan harian.':'Money+ pulak dapat up to 5% p.a. pulangan harian.','Boleh withdraw bila-bila masa, duit tak terkunci.'],ons:'Tagline: Money+ - MORE Convenience. Banner: 5% p.a.',must:'Banner 5% p.a. masa sebut Money+',
+  draw:(p,v,t)=>{let g=shop(v)+`<rect x="0" y="470" width="360" height="170" fill="${v===V.food?'#b9c3c7':'#5b6b80'}"/>`;
+   g+=person(110,380,.95,{face:p<.35?'smile':'wow',arm:'phone',t})+item(v,1,250,500,1.1)+(v===V.food?item(v,2,320,560,.8):'');
    if(p>.3)g+=`<g opacity="${ease((p-.3)*5)}">${bigPhone(215,330,1.1,'b5',v,(p-.3)/.7,3)}</g>`;
    return g+tag('Money+ - MORE Convenience',p)}},
  {d:6,name:'Memang berbaloi',shot:'MCU, cakap terus ke kamera',
   act:v=>'Rumus 3 benefit, senyum, thumbs up: "Memang berbaloi!"',
   subs:v=>['Rewards dapat, flexible dapat, convenience pun dapat.','Memang berbaloi!'],ons:'MORE Rewards · MORE Flexible · MORE Convenience',
   draw:(p,v,t)=>{let g=shop(v)+counter(v,520)+person(180,380,1.2,{face:p<.6?'talk':'smile',arm:p<.6?'down':'thumb',t});
-   ['MORE Rewards','MORE Flexible','MORE Convenience'].forEach((s,i)=>{const a=ease(p*4-i*.7);g+=`<g transform="translate(${64+i*116},60) scale(${a})"><rect x="-56" y="-18" width="112" height="36" rx="18" fill="${[OR,'#ff7a45','#1f9d55'][i]}"/>${T(0,5,s,'font:700 10.5px Inter;fill:#fff;text-anchor:middle')}</g>`});
+   ['MORE Rewards','MORE Flexible','MORE Convenience'].forEach((s,i)=>{const a=ease(p*4-i*.7);g+=`<g transform="translate(${64+i*116},96) scale(${a})"><rect x="-56" y="-18" width="112" height="36" rx="18" fill="${[OR,'#ff7a45','#1f9d55'][i]}"/>${T(0,5,s,'font:700 10.5px Inter;fill:#fff;text-anchor:middle')}</g>`});
    if(p>.6){const a=ease((p-.6)*5);g+=`<g transform="translate(180,150) rotate(-6) scale(${.6+.4*a})" opacity="${a}"><rect x="-130" y="-30" width="260" height="60" rx="12" fill="${GOLD}" stroke="#222" stroke-width="4"/>${T(0,12,'MEMANG BERBALOI!','font:700 28px Fredoka,Inter;fill:#222;text-anchor:middle')}</g>`}
    return g}},
  {d:9,name:'CTA',shot:'MCU pegang phone tunjuk page download, end card',
@@ -302,7 +339,7 @@ let acc=0;S.forEach(s=>{s.t0=acc;acc+=s.d});const DUR=acc;
 function wrap(s,n=27){const w=s.split(' '),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){L.push(c.trim());c=x}else c+=' '+x});if(c.trim())L.push(c.trim());return L}
 function frame(v,t){
  t=cl(t,0,DUR-.001);const i=S.findIndex(s=>t<s.t0+s.d),s=S[i],p=(t-s.t0)/s.d;
- let g=`<clipPath id="fc"><rect width="360" height="640"/></clipPath><g clip-path="url(#fc)">`+s.draw(p,v,t);
+ let g=`<clipPath id="fc"><rect width="360" height="640"/></clipPath><g clip-path="url(#fc)">`+(LOC=v.loc[i],s.draw(p,v,t));
  const subs=s.subs(v),line=subs[Math.min(subs.length-1,Math.floor(p*subs.length))],L=wrap(line);
  const y0=600-(L.length-1)*24;
  g+=L.map((l,k)=>T(180,y0+k*24,l,'font:700 18px Inter;fill:#fff;stroke:#111;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle')).join('');
@@ -315,10 +352,18 @@ const stage=$('stage'),seek=$('seek'),tm=$('tm'),now=$('now');
 let v=V.food,t=0,play=false,last=0,cur=-1;
 try{if(localStorage.getItem('spv')=='tech')v=V.tech}catch(e){}
 const mm=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
-function info(i){const s=S[i];now.innerHTML=`<div class="k">Babak ${i+1} / ${S.length} · ${s.t0}s – ${s.t0+s.d}s · ${esc(v.name)}</div><h2>${esc(s.name)}</h2><dl><dt>Shot</dt><dd>${esc(s.shot)}</dd><dt>Action</dt><dd>${esc(s.act(v))}</dd><dt>VO / Sub</dt><dd>"${esc(s.subs(v).join(' '))}"</dd><dt>On-screen</dt><dd>${esc(s.ons)}</dd>${s.must?`<dt>Wajib</dt><dd><span class="must">${esc(s.must)}</span></dd>`:''}</dl>`}
+function info(i){const s=S[i];now.innerHTML=`<div class="k">Babak ${i+1} / ${S.length} · ${s.t0}s – ${s.t0+s.d}s · ${esc(v.name)}</div><h2>${esc(s.name)}</h2><dl><dt>Lokasi</dt><dd>${esc(locName(i))}</dd><dt>Shot</dt><dd>${esc(s.shot)}</dd><dt>Action</dt><dd>${esc(s.act(v))}</dd><dt>VO / Sub</dt><dd>"${esc(s.subs(v).join(' '))}"</dd><dt>On-screen</dt><dd>${esc(s.ons)}</dd>${s.must?`<dt>Wajib</dt><dd><span class="must">${esc(s.must)}</span></dd>`:''}</dl>`}
 function render(){const f=frame(v,t);stage.innerHTML=f.svg;seek.value=t;tm.textContent=mm(t)+' / '+mm(DUR);if(f.i!==cur){cur=f.i;info(cur)}}
+const locName=i=>{const k=v.loc[i];return (v.locs.length>1?'Kedai '+(k+1)+': ':'')+v.locs[k].n};
+function plan(){
+ $('ptitle').textContent=v.locs.length>1?v.locs.length+' kedai sahaja, shoot ikut kedai':'1 kedai sahaja';
+ $('pbar').innerHTML=S.map((s,i)=>`<div style="width:${s.d/DUR*100}%;background:${v.locs[v.loc[i]].c}" title="Babak ${i+1}">${i+1}</div>`).join('');
+ $('plan').innerHTML=v.locs.map((l,k)=>{const ix=S.map((s,i)=>i).filter(i=>v.loc[i]==k),sec=ix.reduce((a,i)=>a+S[i].d,0);
+  return `<div class="pc" style="border-top-color:${l.c}"><h3>${v.locs.length>1?'Kedai '+(k+1)+': ':''}${esc(l.n)}</h3><p class="ex">${esc(l.ex)}</p><p><b>Babak ${ix.map(i=>i+1).join(', ')}</b> · ${sec} saat dalam video</p><p>${esc(l.what)}</p><p><span class="lbl">Bawa / set:</span> ${esc(l.bring)}</p></div>`}).join('');
+}
 function board(){
- $('board').innerHTML=S.map((s,i)=>{const f=frame(v,s.t0+s.d*(i==8?.4:.7));return `<article class="fr"><button data-i="${i}" aria-label="Lompat ke babak ${i+1}"><svg viewBox="0 60 360 480">${f.svg}</svg></button><div class="b"><h3>${i+1}. ${esc(s.name)} <span>${s.t0}–${s.t0+s.d}s</span></h3><p><span class="lbl">Shot:</span> ${esc(s.shot)}</p><p><span class="lbl">Action:</span> ${esc(s.act(v))}</p><p class="vo"><span class="lbl">VO:</span> "${esc(s.subs(v).join(' '))}"</p>${s.must?`<p><span class="must">${esc(s.must)}</span></p>`:''}</div></article>`}).join('');
+ plan();
+ $('board').innerHTML=S.map((s,i)=>{const f=frame(v,s.t0+s.d*(i==8?.4:.7));return `<article class="fr"><button data-i="${i}" aria-label="Lompat ke babak ${i+1}"><svg viewBox="0 60 360 480">${f.svg}</svg></button><div class="b"><h3>${i+1}. ${esc(s.name)} <span>${s.t0}–${s.t0+s.d}s</span></h3><p><span class="loc" style="background:${v.locs[v.loc[i]].c}">${esc(locName(i))}</span></p><p><span class="lbl">Shot:</span> ${esc(s.shot)}</p><p><span class="lbl">Action:</span> ${esc(s.act(v))}</p><p class="vo"><span class="lbl">VO:</span> "${esc(s.subs(v).join(' '))}"</p>${s.must?`<p><span class="must">${esc(s.must)}</span></p>`:''}</div></article>`}).join('');
  $('props').innerHTML=v.props.map(x=>`<li>${esc(x)}</li>`).join('');
 }
 function setV(n){v=n;try{localStorage.setItem('spv',n===V.tech?'tech':'food')}catch(e){}$('vFood').setAttribute('aria-pressed',n===V.food);$('vTech').setAttribute('aria-pressed',n===V.tech);cur=-1;board();render()}
