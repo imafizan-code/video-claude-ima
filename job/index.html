@@ -89,7 +89,12 @@ header.top .grow{flex:1;min-width:0}
 .tab .c{font-family:var(--f-mono);font-size:12px;background:var(--surface-2);border-radius:999px;padding:1px 7px;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tab[aria-selected="true"] .c{background:rgba(127,127,127,.25);color:inherit}
-.search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.searchbox{position:relative;z-index:2;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 6px 0 12px;margin-bottom:14px;cursor:text}
+.searchbox:focus-within{border-color:var(--accent)}
+.searchbox svg{flex:0 0 auto;color:var(--faint)}
+.search{flex:1;min-width:0;border:0;background:transparent;padding:12px 0;font-size:16px;-webkit-appearance:none;appearance:none;outline:none;touch-action:manipulation;-webkit-user-select:text;user-select:text}
+.search::placeholder{color:var(--faint)}
+.qclear{border:0;background:var(--surface-2);color:var(--muted);border-radius:999px;width:30px;height:30px;font-size:16px;line-height:1;flex:0 0 auto}
 
 .list{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -180,7 +185,11 @@ body.locked{overflow:hidden}
   </section>
 
   <nav class="tabs" role="tablist" id="tabs"></nav>
-  <input class="search" id="q" type="search" placeholder="Cari brand, company, platform…" aria-label="Cari">
+  <label class="searchbox" for="q">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input class="search" id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Cari brand, company, platform…" aria-label="Cari">
+    <button type="button" class="qclear" id="qClear" aria-label="Padam carian" hidden>×</button>
+  </label>
 
   <div class="list" id="list">
     <div class="empty"><h4>Tengah load job…</h4>Kalau kosong, tekan <b>+ Job baru</b> untuk tambah collab pertama.</div>
@@ -327,10 +336,10 @@ function newId(){return "j"+Date.now().toString(36)+Math.random().toString(36).s
 function filtered(){
   const q=query.trim().toLowerCase();
   let r=jobs.filter(j=>{
-    if(tab==="pay"&&(j.paid||!delivered(j)))return false;
-    if(tab==="prod"&&!inProd(j))return false;
-    if(tab==="late"&&payState(j).cls!=="bad")return false;
-    if(tab==="done"&&!j.paid)return false;
+    if(!q&&tab==="pay"&&(j.paid||!delivered(j)))return false;
+    if(!q&&tab==="prod"&&!inProd(j))return false;
+    if(!q&&tab==="late"&&payState(j).cls!=="bad")return false;
+    if(!q&&tab==="done"&&!j.paid)return false;
     if(q){const h=[j.brand,j.company,(j.platforms||[]).join(" "),j.notes].join(" ").toLowerCase();if(!h.includes(q))return false}
     return true;
   });
@@ -414,7 +423,9 @@ function setTab(t,scroll){tab=t;try{localStorage.setItem("kc-tab",tab)}catch(e){
   if(scroll){const y=$("tabs").getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:y,behavior:"smooth"})}}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)setTab(b.dataset.tab)});
 document.querySelector(".tiles").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)setTab(b.dataset.go,true)});
-$("q").addEventListener("input",e=>{query=e.target.value;render()});
+$("q").addEventListener("input",e=>{query=e.target.value;$("qClear").hidden=!query;render()});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("qClear").addEventListener("click",e=>{e.preventDefault();query="";$("q").value="";$("qClear").hidden=true;render();$("q").focus()});
 $("list").addEventListener("click",async e=>{
   const m=e.target.closest("[data-more]");
   if(m){const n=m.closest(".notes");n.classList.toggle("open");m.textContent=n.classList.contains("open")?"Tutup":"Baca semua";return}
