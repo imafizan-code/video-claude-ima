@@ -18,7 +18,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from beautify import Beautifier  # noqa: E402
 
 M, FRAME, OUT = sys.argv[1:4]
-SHIFT = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+ARGS = [a for a in sys.argv[4:] if not a.startswith("--")]
+SHIFT = int(ARGS[0]) if ARGS else 0
+NO_POINTS = "--no-points" in sys.argv            # drop the three benefit pills at the bottom
+GLOW = "--glow" in sys.argv                      # outer glow around the person
+
+
+def person_mask(rgb):
+    """Soft 0..1 mask of the person (hair, face, body, clothes) from MediaPipe's selfie segmenter."""
+    import mediapipe as mp
+    from mediapipe.tasks.python import BaseOptions, vision
+    seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
+        base_options=BaseOptions(model_asset_path=os.path.join(M, "models", "selfie_multiclass.tflite")),
+        output_confidence_masks=True))
+    res = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))
+    bgm = np.squeeze(res.confidence_masks[0].numpy_view())   # class 0 = background
+    m = np.clip(1.0 - bgm, 0, 1)
+    return np.array(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))) / 255.0
 W, H = 1080, 1920
 GRID_Y0 = (H - 1440) // 2          # IG grid crop: y 240..1680
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -83,6 +99,19 @@ bot = np.clip((y - 1180) / 500, 0, 1) * 170
 grad[..., 3] = np.maximum(top, bot).astype(np.uint8)
 img.alpha_composite(Image.fromarray(grad))
 
+if GLOW:
+    pm = person_mask(photo)
+    m8 = Image.fromarray((pm * 255).astype(np.uint8))
+    glow = np.zeros((H, W, 4), np.float32)
+    # wide warm halo + tight bright rim, kept outside the person so the face stays untouched
+    for radius, grow, col, strength in [(60, 31, (255, 170, 60), 0.85), (18, 11, (255, 245, 220), 1.0)]:
+        g = np.array(m8.filter(ImageFilter.MaxFilter(grow)).filter(ImageFilter.GaussianBlur(radius))) / 255.0
+        a = np.clip(g * strength * 1.6, 0, 1) * (1 - pm)
+        glow[..., :3] = glow[..., :3] * (1 - a[..., None]) + np.array(col) * a[..., None]
+        glow[..., 3] = 1 - (1 - glow[..., 3]) * (1 - a)
+    glow[..., 3] *= 0.9
+    img.alpha_composite(Image.fromarray(np.dstack([glow[..., :3], glow[..., 3:] * 255]).astype(np.uint8)))
+
 # ---- logo
 logo = trim_white(Image.open(os.path.join(M, "img", "logo_spay_h.png")))
 lw = 270
@@ -109,7 +138,7 @@ rows = [("Up to 20K Coins", ORANGE, WHITE),
         ("SPayLater 0% 3 Bulan", YELLOW, INK),
         ("Money+ up to 5% p.a.", ORANGE, WHITE)]
 yy = 1330
-for txt, bg, fg in rows:
+for txt, bg, fg in ([] if NO_POINTS else rows):
     paste_c(img, shadowed(pill(txt, f, bg, fg, h=86, outline=WHITE, tick=True), blur=10), W / 2, yy)
     yy += 108
 
@@ -121,8 +150,8 @@ def star(cx, cy, r, col):
 
 
 d = ImageDraw.Draw(img)
-for cx, cy, r in [(95, GRID_Y0 + 200, 30), (995, GRID_Y0 + 230, 24), (130, 1260, 22), (960, 1290, 30),
-                  (240, GRID_Y0 + 70, 18), (850, GRID_Y0 + 60, 20)]:
+for cx, cy, r in [(95, GRID_Y0 + 200, 30), (995, GRID_Y0 + 230, 24)] + \
+        ([] if NO_POINTS else [(130, 1260, 22), (960, 1290, 30)]) + [(240, GRID_Y0 + 70, 18), (850, GRID_Y0 + 60, 20)]:
     star(cx, cy, r, YELLOW + (255,))
 
 os.makedirs(OUT, exist_ok=True)
