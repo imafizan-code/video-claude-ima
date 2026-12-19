@@ -19,12 +19,12 @@ BROW_R = [300, 293, 334, 296, 336, 285, 295, 282, 283, 276]
 
 
 class Beautifier:
-    def __init__(self, model_path, lip_rgb=(214, 92, 112), lip_alpha=0.38, smooth=0.55):
+    def __init__(self, model_path, lip_rgb=(214, 92, 112), lip_alpha=0.38, smooth=0.55, teeth=0.0):
         opts = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=model_path),
                                             running_mode=vision.RunningMode.VIDEO, num_faces=1)
         self.det = vision.FaceLandmarker.create_from_options(opts)
         self.lip = np.array(lip_rgb, np.float32) / 255.0
-        self.lip_alpha, self.smooth = lip_alpha, smooth
+        self.lip_alpha, self.smooth, self.teeth = lip_alpha, smooth, teeth
         self.prev = None
         self.ts = 0
 
@@ -67,13 +67,30 @@ class Beautifier:
         out = crop * (1 - skin * self.smooth) + glow * skin * self.smooth
 
         # ---- lips: outer minus inner (teeth stay white)
-        lips = np.zeros(crop.shape[:2], np.float32)
-        cv2.fillPoly(lips, [P(LIPS_OUTER) - off], 1.0)
-        cv2.fillPoly(lips, [P(LIPS_INNER) - off], 0.0)
-        lips = cv2.GaussianBlur(lips, (0, 0), max(2, fw // 4))[..., None]
-        lum = out.mean(axis=2, keepdims=True) / 255.0
-        tint = np.clip((0.35 + 0.9 * lum) * self.lip * 255, 0, 255)   # keeps lip texture
-        out = out * (1 - lips * self.lip_alpha) + tint * lips * self.lip_alpha
+        if self.lip_alpha > 0:
+            lips = np.zeros(crop.shape[:2], np.float32)
+            cv2.fillPoly(lips, [P(LIPS_OUTER) - off], 1.0)
+            cv2.fillPoly(lips, [P(LIPS_INNER) - off], 0.0)
+            lips = cv2.GaussianBlur(lips, (0, 0), max(2, fw // 4))[..., None]
+            lum = out.mean(axis=2, keepdims=True) / 255.0
+            tint = np.clip((0.35 + 0.9 * lum) * self.lip * 255, 0, 255)   # keeps lip texture
+            out = out * (1 - lips * self.lip_alpha) + tint * lips * self.lip_alpha
+
+        # ---- teeth: inside the mouth, the bright low-saturation pixels -> less yellow, a bit brighter
+        if self.teeth > 0:
+            mouth = np.zeros(crop.shape[:2], np.uint8)
+            cv2.fillPoly(mouth, [P(LIPS_INNER) - off], 1)
+            if mouth.sum() > 30:
+                hsv = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
+                v, sat = hsv[..., 2], hsv[..., 1]
+                inside = mouth > 0
+                vth = np.percentile(v[inside], 45)
+                tm = (inside & (v > vth) & (sat < 150)).astype(np.float32)
+                tm = cv2.GaussianBlur(tm, (0, 0), 1.5) * cv2.GaussianBlur(mouth.astype(np.float32), (0, 0), 1.0)
+                k = (tm * self.teeth)[..., None]
+                gray = out.mean(axis=2, keepdims=True)
+                white = np.clip((out * 0.35 + gray * 0.65) * 1.12 + 8, 0, 255)
+                out = out * (1 - k) + white * k
 
         o = rgb.copy()
         o[y0:y1, x0:x1] = np.clip(out, 0, 255).astype(np.uint8)

@@ -65,12 +65,12 @@ def img(n):
 #   vis: list of (kind, file, ss, dur); dur None = fill the rest of the block.
 #   subs: (source-file time, text); each cue lasts until the next one.
 BLOCKS = [
-    # hook: no VO recorded for this line, so the talent's thinking shot + title carry it
-    dict(id="hook", audio=("own", "IMG_3112.mov", [(1.2, 3.0)]),
-         subs=[(1.2, "Berbaloi ke ShopeePay App?")]),
+    dict(id="hook", audio=("vo", "hook.m4a"), tail=0.3,
+         vis=[("clip", "IMG_3112.mov", 1.0, None)],
+         subs=[(0.0, "Berbaloi ke ShopeePay App?")]),
     # SCENE 1  Scan & Pay / Coins Bonanza  (talent VO "Berbaloii sampai RM200!", split in two)
     dict(id="s1a", audio=("vo", "s1a.m4a"),
-         vis=[("clip", "IMG_3102.mov", 0.3, 1.1), ("clip", "IMG_3104.mov", 2.6, 1.4), ("image", "banner_qr.jpg", 0, None)],
+         vis=[("clip", "IMG_3102.mov", 0.3, 1.0), ("clip", "IMG_3104.mov", 2.6, 1.1), ("image", "banner_qr.jpg", 0, None)],
          subs=[(0.0, "Berbaloiii!"), (0.98, "Scan DuitNow QR di mana-mana dengan ShopeePay.")]),
     dict(id="s1b", audio=("vo", "s1b.m4a"),
          vis=[("clip", "IMG_3105.mov", 9.0, 2.0), ("image", "banner_coins.jpg", 0, 2.6),
@@ -104,7 +104,7 @@ BLOCKS = [
     dict(id="s4b", audio=("own", "IMG_3135.mov", [(0.75, 2.45)]), tail=0.3,
          subs=[(0.75, "Memang Lebih Berbaloi untuk Semua!")]),
     # SCENE 5  CTA
-    dict(id="s5", audio=("own", "IMG_3145.mov", [(0.0, 5.75)]),
+    dict(id="s5", audio=("own", "IMG_3145.mov", [(0.0, 5.75)]), tail=0.5,
          subs=[(0.0, "Jadi, korang jangan tunggu lagi!"), (1.74, "ShopeePay, Lebih Berbaloi untuk Semua."),
                (3.74, "Muat Turun ShopeePay App sekarang!")]),
 ]
@@ -149,6 +149,45 @@ def speech_windows(path, pad=0.06):
     return win
 
 
+def auto_windows(path, a=0.0, b=None, min_pause=0.2, pad=0.07):
+    """Speech windows by energy relative to the clip's own level (works in noisy places).
+    Pauses longer than min_pause inside [a, b] are cut out."""
+    x = load_audio(path, norm=False)
+    b = len(x) / SR if b is None else b
+    seg = x[int(a * SR):int(b * SR)]
+    hop = int(0.01 * SR)
+    n = len(seg) // hop
+    if n < 3:
+        return [(a, b)]
+    rms = np.sqrt(np.mean(seg[:n * hop].reshape(n, hop) ** 2, axis=1) + 1e-10)
+    db = 20 * np.log10(rms)
+    db = np.convolve(db, np.ones(5) / 5, mode="same")
+    floor, peak = np.percentile(db, 15), np.percentile(db, 95)
+    th = max(floor + 6, peak - 30)
+    sp = db > th
+    # fill short gaps, drop short blips
+    idx = np.where(sp)[0]
+    if len(idx) == 0:
+        return [(a, b)]
+    runs, s0, prev = [], idx[0], idx[0]
+    for i in idx[1:]:
+        if i - prev > min_pause / 0.01:
+            runs.append((s0, prev))
+            s0 = i
+        prev = i
+    runs.append((s0, prev))
+    win = []
+    for r0, r1 in runs:
+        if (r1 - r0) * 0.01 < 0.08:
+            continue
+        w0, w1 = max(a, a + r0 * 0.01 - pad), min(b, a + (r1 + 1) * 0.01 + pad)
+        if win and w0 <= win[-1][1] + 0.15:          # a cut shorter than this only clicks
+            win[-1] = (win[-1][0], w1)
+        else:
+            win.append((w0, w1))
+    return win or [(a, b)]
+
+
 def remap(windows, t):
     """source time -> time inside the squeezed piece"""
     acc = 0.0
@@ -176,7 +215,13 @@ t = 0.0
 for B in BLOCKS:
     kind, src = B["audio"][0], B["audio"][1]
     path = vo(src) if kind == "vo" else clip(src)
-    wins = speech_windows(path) if kind == "vo" else B["audio"][2]
+    if kind == "vo":
+        wins = auto_windows(path)
+    else:
+        wins = []
+        for a0, b0 in B["audio"][2]:
+            wins += auto_windows(path, a0, b0)
+    print(f'  {B["id"]:5s} windows', [(round(p, 2), round(q, 2)) for p, q in wins])
     full = load_audio(path)
     parts = [fade(full[int(a * SR):int(b * SR)].copy()) for a, b in wins]
     alen = sum(b - a for a, b in wins)
@@ -244,7 +289,7 @@ OVL = [
     (T("hook"), TE("hook"), "title", ("Berbaloi ke", "ShopeePay App?")),
     (T("s1a_1", 0.1), TE("s1a_1"), "tag", "Imbas DuitNow QR di mana-mana dengan ShopeePay."),
     (T("s1c_1"), TE("s1c_1"), "big", ("Lebih Ganjaran!", "Lebih ganjaran untuk anda.")),
-    (T("s2a", 0.2), TE("s2a"), "logo", "spl"),
+    (T("s2a", 0.1), TE("s2a"), "logo", "spl"),
     (T("s2b_2"), TE("s2b"), "big", ("Lebih Flexible!", "Bayaran lebih fleksibel. Atur ikut cara anda.")),
     (T("s3a", 2.6), T("s3b", 1.85), "banner", "banner_money.jpg"),
     (T("s3c"), TE("s3c"), "big", ("Lebih Senang!", "Nikmati pulangan harian. Lebih senang, diakses bila-bila masa.")),
@@ -288,6 +333,7 @@ for at, x in PIECES:
 
 # ------------------------------------------------------------------ music + sound effects
 rng = np.random.default_rng(7)
+T_SPL = BID["s2a"]["t0"] + remap(BID["s2a"]["wins"], 2.85)  # "...bayar dengan SPayLater"
 T20K = BID["s1b"]["t0"] + remap(BID["s1b"]["wins"], 3.28)   # "...up to 20K coins"
 SHOCK = T("s4b", 0.5)                                      # "Memang Lebih Berbaloi untuk Semua"
 SHOCK_END = TE("s4b")
@@ -487,6 +533,7 @@ for sg in SEGS:                              # whoosh into every full-screen ban
             add(sfx, sg["t0"] - 0.2, sfx_whoosh(0.4), 0.45)
 add(sfx, 0.25, sfx_boing(), 0.3)            # "hmm?" on the hook
 # the 20K surprise
+add(sfx, T_SPL, sfx_pop(), 0.4)                      # SPayLater logo pop
 add(sfx, T20K - 0.6, sfx_riser(0.6), 0.25)
 add(sfx, T20K, sfx_impact(), 0.55)
 add(sfx, T20K, sfx_coins(1.6, 34), 0.6)
@@ -644,7 +691,8 @@ def draw_overlay(frame, t, o):
             pil.alpha_composite(lg, (40, 25))
             return pil
         im = panel(("logo",), mk)
-        paste_scaled(frame, im, W / 2, 300, back(lt / 0.4) * out_k)
+        pulse = 1 + 0.18 * np.exp(-((t - T_SPL) / 0.14) ** 2)          # pop on "SPayLater"
+        paste_scaled(frame, im, W / 2, 300, back(lt / 0.4) * out_k * pulse)
     elif kind == "banner":
         def mk():
             b = Image.open(img(p)).convert("RGBA")
@@ -940,10 +988,10 @@ enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", 
                         "-ar", "48000", "-ac", "2",
                         "-af", "volume=0.8,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
                        stdin=subprocess.PIPE)
-BEAUTY = set()                            # clips that get the face retouch
+BEAUTY = {"hook_0", "s1a_0", "s1c_1", "s2b_3", "s3a", "s3b", "s3c", "s4a", "s4b", "s5"}                            # clips that get the face retouch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from beautify import Beautifier                # noqa: E402
-BEAUTY_FX = Beautifier(os.path.join(M, "models", "face_landmarker.task"))
+BEAUTY_FX = Beautifier(os.path.join(M, "models", "face_landmarker.task"), lip_alpha=0.0, smooth=0.55, teeth=0.75)
 fsz = W * H * 3
 for fi in range(NF):
     buf = dec.stdout.read(fsz)
@@ -958,7 +1006,7 @@ for fi in range(NF):
         draw_image_seg(frame, s, lt)
     elif s["v"][0] == "end":
         draw_end(frame, lt)
-    if s["id"] in BEAUTY:                       # light skin retouch + sheer lip tint
+    if s["id"] in BEAUTY or s["id"].rsplit("_", 1)[0] in BEAUTY:                       # light skin retouch + sheer lip tint
         frame = Image.fromarray(BEAUTY_FX(np.array(frame.convert("RGB")))).convert("RGBA")
     frame = punch_zoom(frame, t)
     for o in OVL:
