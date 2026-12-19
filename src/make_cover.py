@@ -22,6 +22,7 @@ ARGS = [a for a in sys.argv[4:] if not a.startswith("--")]
 SHIFT = int(ARGS[0]) if ARGS else 0
 NO_POINTS = "--no-points" in sys.argv            # drop the three benefit pills at the bottom
 GLOW = "--glow" in sys.argv                      # outer glow around the person
+NO_DARKEN = "--no-darken" in sys.argv            # keep the background at its natural brightness
 
 
 def person_mask(rgb):
@@ -97,7 +98,8 @@ y = np.arange(H)[:, None]
 top = np.clip(1 - (y - GRID_Y0) / 520, 0, 1) * 150
 bot = np.clip((y - 1180) / 500, 0, 1) * 170
 grad[..., 3] = np.maximum(top, bot).astype(np.uint8)
-img.alpha_composite(Image.fromarray(grad))
+if not NO_DARKEN:
+    img.alpha_composite(Image.fromarray(grad))
 
 if GLOW:
     pm = person_mask(photo)
