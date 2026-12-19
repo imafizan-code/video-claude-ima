@@ -1,6 +1,9 @@
 """Cover image for TikTok and IG Reels (1080x1920).
 
-Usage: python3 -I make_cover.py MATERIALS_DIR FRAME_PNG OUT_DIR
+Usage: python3 -I make_cover.py MATERIALS_DIR FRAME_PNG OUT_DIR [SHIFT_DOWN_PX]
+
+SHIFT_DOWN_PX moves the photo down (the top is filled with a soft mirror) to free room
+for the headline above the face.
 
 Key content sits inside the centre 1080x1440 (3:4) band, which is what the
 Instagram profile grid shows; the full 9:16 is what TikTok and the Reels tab show.
@@ -15,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from beautify import Beautifier  # noqa: E402
 
 M, FRAME, OUT = sys.argv[1:4]
+SHIFT = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 W, H = 1080, 1920
 GRID_Y0 = (H - 1440) // 2          # IG grid crop: y 240..1680
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -67,6 +71,9 @@ def pill(text, f, bg, fg, padx=44, h=None, outline=None, tick=False):
 
 # ---- photo: retouched frame, gentle top/bottom gradients for legibility
 photo = np.array(Image.open(FRAME).convert("RGB").resize((W, H)))
+if SHIFT:
+    top_fill = np.array(Image.fromarray(photo[:SHIFT][::-1]).filter(ImageFilter.GaussianBlur(6)))
+    photo = np.concatenate([top_fill, photo[:H - SHIFT]])
 photo = Beautifier(os.path.join(M, "models", "face_landmarker.task"))(photo)
 img = Image.fromarray(photo).convert("RGBA")
 grad = np.zeros((H, W, 4), np.uint8)
