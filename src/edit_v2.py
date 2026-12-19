@@ -393,55 +393,36 @@ def bass(m, d):
     return x * env
 
 
-# ---- music: feel-good tropical house, 120 BPM, F major, F - Am - Dm - Bb (original, generated here)
-def marimba(m, d=0.5):
-    tt = tvec(d)
-    f = mtof(m)
-    x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 7) + 0.35 * np.sin(2 * np.pi * 3.93 * f * tt) * np.exp(-tt * 22)
-    return x * np.minimum(1, tt * 500)
-
-
-def steelpan(m, d=0.6):
-    tt = tvec(d)
-    f = mtof(m)
-    x = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * 2.01 * f * tt) * np.exp(-tt * 3)
-         + 0.25 * np.sin(2 * np.pi * 3.02 * f * tt) * np.exp(-tt * 6))
-    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt)
-    return x * vib * np.exp(-tt * 3.2) * np.minimum(1, tt * 300)
-
-
-def stab(ms, d=0.16):
+# ---- music: chill synth pop, 96 BPM, C major, Am - F - C - G (original, generated here)
+#      same pluck/arp palette as video 1's track, slower and softer
+def epiano(ms, d=1.6):
     tt = tvec(d)
     x = 0
     for m in ms:
         f = mtof(m)
-        x = x + sum(np.sin(2 * np.pi * f * k * tt) / k for k in (1, 2, 3, 4)) * 0.4
-    return x * np.minimum(1, tt * 400) * np.minimum(1, (d - tt) * 80) * np.exp(-tt * 6)
+        x = x + (np.sin(2 * np.pi * f * tt + 0.6 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3))
+                 * np.exp(-tt * 1.4))
+    trem = 1 + 0.08 * np.sin(2 * np.pi * 4 * tt)
+    return x * trem * np.minimum(1, tt * 200) * np.minimum(1, (d - tt) * 20) / len(ms)
 
 
-def shaker(acc=1.0):
-    tt = tvec(0.06)
-    n = np.diff(np.diff(rng.standard_normal(len(tt)), prepend=0), prepend=0)
-    return n * np.exp(-((tt - 0.012) / 0.012) ** 2) * 0.25 * acc
+def snap():
+    tt = tvec(0.09)
+    n = np.diff(rng.standard_normal(len(tt)), prepend=0)
+    tone = np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 60)
+    return (n * 0.6 + tone * 0.4) * np.exp(-tt * 45) * 0.5
 
 
-def subbass(m, d):
-    tt = tvec(d)
-    f = mtof(m)
-    x = np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(4 * np.pi * f * tt) + 0.1 * np.sin(6 * np.pi * f * tt)
-    return x * np.minimum(1, tt * 250) * np.minimum(1, (d - tt) * 50)
+def softkick():
+    tt = tvec(0.35)
+    f = 42 + 70 * np.exp(-tt * 22)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 8) * np.minimum(1, tt * 600)
 
 
-BPM = 120
+BPM = 96
 beat = 60 / BPM
 bar = beat * 4
-#       bass root, chord voicing (smooth voice leading)
-prog = [(41, [65, 69, 72]), (45, [64, 69, 72]), (38, [65, 69, 74]), (46, [65, 70, 74])]
-# lead motif per chord, (beat position, scale note) — simple and sing-along, sits above the voice
-motif = [[(0, 77), (0.75, 76), (1.5, 72), (2.5, 74), (3, 72)],
-         [(0, 76), (0.75, 72), (1.5, 69), (3, 72)],
-         [(0, 74), (0.75, 72), (1.5, 69), (2.5, 72), (3, 74)],
-         [(0, 74), (1, 77), (2, 74), (2.5, 72)]]
+prog = [(45, [57, 60, 64, 67]), (41, [57, 60, 65, 69]), (48, [55, 60, 64, 67]), (43, [55, 59, 62, 67])]
 music = np.zeros(N, np.float32)
 nbars = int(TOTAL / bar) + 1
 TALK = T("s3a")                               # talent's own voice from here: lighter arrangement
@@ -450,31 +431,24 @@ for b in range(nbars):
     b0 = b * bar
     full = b0 >= DROP - 0.01
     light = b0 >= TALK
-    # marimba broken chord in 8ths (always on, soft)
-    for k in range(8):
-        add(music, b0 + k * beat / 2, marimba(ch[[0, 1, 2, 1, 0, 2, 1, 2][k]], 0.4), 0.045 if full else 0.06)
-    # lead steel pan: hook bars + scene 1-2, every other pass once the talking heads start
-    if full and (not light or b % 2 == 0):
-        for pos, m in motif[b % 4]:
-            add(music, b0 + pos * beat, steelpan(m, 0.55), 0.028 if light else 0.04)
+    add(music, b0, epiano(ch, bar * 0.98), 0.07)                      # warm pad-like chord, every bar
+    for k in range(8):                       # 8th-note pluck arpeggio, like the first video's track
+        add(music, b0 + k * beat / 2, pluck(ch[[0, 2, 1, 3, 2, 1, 3, 2][k]] + 12, 0.4, 0.55),
+            0.035 if light else 0.045)
     for k in range(4):
         tb = b0 + k * beat
         stop = T20K - 0.55 <= tb < T20K       # break right before the 20K surprise
         if stop:
             continue
-        for sx in range(4):                    # 16th shaker
-            add(music, tb + sx * beat / 4, shaker(1.0 if sx == 2 else 0.55), 0.22 if full else 0.12)
+        add(music, tb + beat / 2, hat(), 0.07 if full else 0.05)
         if full:
-            add(music, tb, kick(), 0.5)
-            add(music, tb + beat / 2, stab(ch, 0.15), 0.03)             # offbeat house stab
+            if k in (0, 2):
+                add(music, tb, softkick(), 0.42)
+            if k == 2 and b % 2 == 1:
+                add(music, tb + beat * 0.75, softkick(), 0.25)
             if k in (1, 3):
-                add(music, tb, clap(), 0.26)
-            # syncopated bass: 1, and-of-2, 3, and-of-4
-            for pos, off, dur in ((0, 0, 0.45), (1.5, 12, 0.3), (2, 0, 0.45), (3.5, 7, 0.3)):
-                if int(pos) == k:
-                    add(music, b0 + pos * beat, subbass(root + off, beat * dur * 2), 0.2)
-            if k == 3 and b % 2 == 1:
-                add(music, tb + beat / 2, hat(True), 0.12)               # little lift every 2 bars
+                add(music, tb, snap(), 0.22)
+            add(music, tb, bass(root, beat * 0.85), 0.13)
 
 # ---- sound effects
 sfx = np.zeros(N, np.float32)
@@ -1040,7 +1014,7 @@ enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", 
                         "-profile:v", "high", "-level", "4.1", "-r", str(FPS), "-g", str(FPS * 2),
                         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                         "-ar", "48000", "-ac", "2",
-                        "-af", "volume=0.8,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
+                        "-af", "volume=0.95,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT],
                        stdin=subprocess.PIPE)
 BEAUTY = {"hook_0", "s1a_0", "s1c_1", "s2b_3", "s3a", "s3b", "s3c", "s4a", "s4b", "s5"}                            # clips that get the face retouch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
