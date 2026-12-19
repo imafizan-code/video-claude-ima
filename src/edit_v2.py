@@ -65,32 +65,32 @@ def img(n):
 #   vis: list of (kind, file, ss, dur); dur None = fill the rest of the block.
 #   subs: (source-file time, text); each cue lasts until the next one.
 BLOCKS = [
-    dict(id="hook", audio=("vo", "hook.m4a"), tail=0.4,
-         vis=[("clip", "IMG_3112.mov", 1.2, None)],
-         subs=[(0.0, "Berbaloi ke ShopeePay App?")]),
-    # SCENE 1  Scan & Pay / Coins Bonanza
+    # hook: no VO recorded for this line, so the talent's thinking shot + title carry it
+    dict(id="hook", audio=("own", "IMG_3112.mov", [(1.2, 3.0)]),
+         subs=[(1.2, "Berbaloi ke ShopeePay App?")]),
+    # SCENE 1  Scan & Pay / Coins Bonanza  (talent VO "Berbaloii sampai RM200!", split in two)
     dict(id="s1a", audio=("vo", "s1a.m4a"),
-         vis=[("clip", "IMG_3102.mov", 0.3, 1.1), ("clip", "IMG_3104.mov", 2.6, 1.5), ("image", "banner_qr.jpg", 0, None)],
-         subs=[(0.0, "Berbaloiii!"), (1.03, "Korang boleh Scan DuitNow QR anywhere with ShopeePay.")]),
+         vis=[("clip", "IMG_3102.mov", 0.3, 1.1), ("clip", "IMG_3104.mov", 2.6, 1.4), ("image", "banner_qr.jpg", 0, None)],
+         subs=[(0.0, "Berbaloiii!"), (0.98, "Scan DuitNow QR di mana-mana dengan ShopeePay.")]),
     dict(id="s1b", audio=("vo", "s1b.m4a"),
-         vis=[("clip", "IMG_3105.mov", 9.0, 2.5), ("image", "banner_coins.jpg", 0, 2.9),
+         vis=[("clip", "IMG_3105.mov", 9.0, 2.0), ("image", "banner_coins.jpg", 0, 2.6),
               ("clip", "IMG_3105.mov", 23.0, None)],
-         subs=[(0.0, "Tapi tahu tak,"), (0.89, "setiap DuitNow QR payment korang"),
-               (3.19, "boleh dapat up to 20K coins,"), (5.37, "bersamaan sehingga RM200!")]),
+         subs=[(0.05, "Tahu tak,"), (0.48, "setiap DuitNow QR payment korang"),
+               (2.12, "boleh dapat up to 20K coins,"), (4.36, "bersamaan sehingga RM200!")]),
     dict(id="s1c", audio=("vo", "s1c.m4a"),
-         vis=[("clip", "IMG_3105.mov", 26.9, 2.2), ("clip", "IMG_3106.mov", 0.3, None)],
-         subs=[(0.0, "Coins yang korang kumpul boleh guna untuk next payment"), (3.02, "dan redeem rewards."),
-               (4.33, "MORE rewards your way!")]),
+         vis=[("clip", "IMG_3105.mov", 26.9, 2.0), ("clip", "IMG_3106.mov", 0.3, None)],
+         subs=[(0.0, "Coins tu boleh kumpul untuk next payment"), (2.04, "dan redeem rewards,"),
+               (3.1, "Lebih ganjaran untuk korang!")]),
     # SCENE 2  SPayLater
     dict(id="s2a", audio=("vo", "s2a.m4a"),
          vis=[("clip", "IMG_3107.mov", 0.0, 1.9), ("clip", "IMG_3108.mov", 0.2, None)],
-         subs=[(0.0, "Kalau belum dapat gaji lagi,"), (1.65, "korang boleh bayar dengan SPayLater"),
-               (3.93, "via ShopeePay App dulu!")]),
+         subs=[(0.0, "Kalau belum dapat gaji lagi,"), (1.86, "korang boleh bayar dengan SPayLater"),
+               (3.4, "via ShopeePay App dulu!")]),
     dict(id="s2b", audio=("vo", "s2b.m4a"),
-         vis=[("clip", "IMG_3110.mov", 10.5, 3.2), ("image", "banner_spl.jpg", 0, 2.0),
-              ("clip", "IMG_3110.mov", 21.7, 1.3), ("clip", "IMG_3140.mov", 0.2, None)],
-         subs=[(0.0, "Bestnya, split payment kepada 3 bulan dengan 0%."), (3.73, "Senang nak manage cash flow."),
-               (5.49, "Bayaran lebih fleksibel."), (7.14, "Atur ikut cara anda!")]),
+         vis=[("clip", "IMG_3110.mov", 10.5, 2.5), ("image", "banner_spl.jpg", 0, 1.8),
+              ("clip", "IMG_3110.mov", 21.8, 1.2), ("clip", "IMG_3140.mov", 0.2, None)],
+         subs=[(0.0, "Split payment kepada 3 bulan dengan 0%."), (3.6, "Senang nak manage cash flow."),
+               (5.2, "Bayaran lebih fleksibel,"), (6.72, "atur ikut cara korang!")]),
     # SCENE 3  Money+  (talking head, own audio)
     dict(id="s3a", audio=("own", "IMG_3119.mov", [(0.0, 4.75)]),
          subs=[(0.0, "Korang ingat ShopeePay App untuk payment je?"), (2.6, "Rupanya ShopeePay App pun ada Money+!")]),
@@ -288,7 +288,7 @@ for at, x in PIECES:
 
 # ------------------------------------------------------------------ music + sound effects
 rng = np.random.default_rng(7)
-T20K = BID["s1b"]["t0"] + remap(BID["s1b"]["wins"], 4.05)   # "...up to 20K coins"
+T20K = BID["s1b"]["t0"] + remap(BID["s1b"]["wins"], 3.28)   # "...up to 20K coins"
 SHOCK = T("s4b", 0.5)                                      # "Memang Lebih Berbaloi untuk Semua"
 SHOCK_END = TE("s4b")
 DROP = T("s1a")                                              # drums come in on "Berbaloiii!"
@@ -924,9 +924,7 @@ def draw_shock(frame, t):
 
 def draw_draft(frame, t=0.0):
     d = ImageDraw.Draw(frame)
-    if t < T("s3a"):                                   # placeholder TTS until the talent records VO
-        d.rounded_rectangle([30, 30, 330, 82], 14, fill=(200, 0, 0, 200))
-        d.text((180, 56), "VO SEMENTARA", font=font(28), fill=WHITE, anchor="mm")
+
     d.rounded_rectangle([W - 210, 30, W - 30, 82], 14, fill=(0, 0, 0, 140))
     d.text((W - 120, 56), "PREVIEW", font=font(28), fill=YELLOW, anchor="mm")
 
