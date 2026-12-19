@@ -40,6 +40,10 @@ def font(sz):
 
 ORANGE = (238, 77, 45)
 WHITE = (255, 255, 255)
+# TikTok + IG Reels shared safe zone (1080x1920): keep text below the top bar (y>=220),
+# above the caption/music area (y<=1500) and left of the like/comment/share column (x<=940)
+SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 220, 1500, 60, 940
+SAFE_CX = (SAFE_L + SAFE_R) / 2                 # 500: centre for text in the lower half
 INK = (25, 25, 35)
 YELLOW = (255, 214, 0)
 GREEN = (0, 176, 128)
@@ -698,14 +702,14 @@ def draw_overlay(frame, t, o):
     elif kind == "tag":
         f = font(40)
         d0 = ImageDraw.Draw(frame)
-        im = panel(("tag", p), lambda: text_panel(wrap(d0, p, f, 860), f, WHITE, ORANGE + (235,)))
+        im = panel(("tag", p), lambda: text_panel(wrap(d0, p, f, 820), f, WHITE, ORANGE + (235,)))
         a = ease(lt / 0.35) * out_k
         paste_scaled(frame, im, W / 2 - (1 - a) * 1100, 300, 1.0)
     elif kind == "big":
         f1, f2 = font(96), font(38)
         d0 = ImageDraw.Draw(frame)
         big = panel(("big1", p[0]), lambda: text_panel([p[0]], f1, WHITE, ORANGE, radius=40, outline=YELLOW))
-        small = panel(("big2", p[1]), lambda: text_panel(wrap(d0, p[1], f2, 900), f2, INK, WHITE + (240,)))
+        small = panel(("big2", p[1]), lambda: text_panel(wrap(d0, p[1], f2, 820), f2, INK, WHITE + (240,)))
         paste_scaled(frame, big, W / 2, 330, back(lt / 0.45) * out_k)
         a = ease((lt - 0.25) / 0.35) * out_k
         if a > 0:
@@ -724,7 +728,7 @@ def draw_overlay(frame, t, o):
     elif kind == "banner":
         def mk():
             b = Image.open(img(p)).convert("RGBA")
-            bw = 760
+            bw = 620
             b = b.resize((bw, int(bw * b.height / b.width)), Image.LANCZOS)
             card = Image.new("RGBA", (bw + 40, b.height + 40), (0, 0, 0, 0))
             ImageDraw.Draw(card).rounded_rectangle([6, 14, bw + 34, b.height + 38], 36, fill=(0, 0, 0, 110))
@@ -733,7 +737,7 @@ def draw_overlay(frame, t, o):
             card.paste(b, (20, 14), mask)
             return card
         im = panel(("banner", p), mk)
-        paste_scaled(frame, im, W / 2, 140 + im.height / 2, back(lt / 0.45) * out_k)
+        paste_scaled(frame, im, W / 2, SAFE_TOP + 10 + im.height / 2, back(lt / 0.45) * out_k)
     elif kind == "benefits":
         draw_benefits(frame, t, t1, lt, p)
     elif kind == "spaylogo":
@@ -804,32 +808,40 @@ def draw_benefits(frame, t, t1, lt, t_chips):
     if cl < 0:
         return
     cols = [(ORANGE, WHITE), (YELLOW, INK), (ORANGE, WHITE)]
-    pos = [(W / 2 - 250, 415), (W / 2 + 250, 415), (W / 2, 510)]
+    pos = [(W / 2 - 235, 415), (W / 2 + 235, 415), (W / 2, 510)]
     for k, (txt, (bg, fg), (x, y)) in enumerate(zip(BENEFITS, cols, pos)):
         a = back((cl - k * 0.2) / 0.4) * out_k
         if a <= 0:
             continue
         im = panel(("chip", txt), lambda: chip(txt, bg, fg))
-        if k < 2 and im.width > 480:            # keep the top row inside the frame
-            a *= 480 / im.width
+        if k < 2 and im.width > 440:            # keep the top row inside the frame
+            a *= 440 / im.width
         paste_scaled(frame, im, x, y + 5 * np.sin(lt * 5 + k * 2), a)
     # twinkling sparkles around the chips
     d = ImageDraw.Draw(frame)
-    for k, (x, y, ph) in enumerate([(60, 360, 0), (1020, 350, 1.3), (190, 520, 2.1), (890, 520, 0.7),
-                                     (360, 220, 1.7), (720, 215, 2.6)]):
+    for k, (x, y, ph) in enumerate([(80, 360, 0), (1000, 350, 1.3), (190, 520, 2.1), (890, 520, 0.7),
+                                     (360, 240, 1.7), (720, 235, 2.6)]):
         tw = max(0.0, np.sin(cl * 6 + ph))
         if tw > 0.05:
             star(d, x, y, 10 + 18 * tw, (255, 230, 90, int(255 * tw * out_k)))
 
 
 def draw_image_seg(frame, s, lt):
+    # full-screen brand posters: fit the whole poster inside the TikTok/IG safe zone so the logo at
+    # its top is not hidden by the top bar and its right edge stays clear of the icon column
     im, bg = fit_image(s["v"][1])
     frame.paste(bg, (0, 0))
-    z = 1.0 + 0.05 * (lt / s["d"])
-    w2 = int(W * z)
-    h2 = int(w2 * im.height / im.width)
-    r = im.resize((w2, h2), Image.BILINEAR)
-    frame.paste(r, (int((W - w2) / 2), int((H - h2) / 2)))
+    z = 1.0 + 0.03 * (lt / s["d"])
+    h2 = int((SAFE_BOT - SAFE_TOP - 20) * z)
+    w2 = int(h2 * im.width / im.height)
+    r = im.resize((w2, h2), Image.BILINEAR).convert("RGBA")
+    x0, y0 = int(SAFE_CX - w2 / 2), int((SAFE_TOP + SAFE_BOT) / 2 - h2 / 2)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0 + 6, y0 + 16, x0 + w2 + 6, y0 + h2 + 16], 40, fill=(0, 0, 0, 120))
+    frame.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    mask = Image.new("L", (w2, h2), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w2 - 1, h2 - 1], 34, fill=255)
+    frame.paste(r, (x0, y0), mask)
 
 
 def blur_box(frame, keys, ct):
@@ -853,13 +865,15 @@ def draw_end(frame, lt):
     d.rectangle([0, 0, W, H], fill=WHITE)
     a = back(lt / 0.5)
     lg = LOGO_SPAY_V
-    paste_scaled(frame, lg, W / 2, 720, a * 600 / lg.width)
-    d.text((W / 2, 1010), "Lebih Berbaloi untuk Semua", font=font(62), fill=ORANGE, anchor="mm")
-    d.text((W / 2, 1090), "More Value In Every Way", font=font(44), fill=INK, anchor="mm")
-    d.rounded_rectangle([60, 1170, W - 60, 1290], 60, fill=ORANGE)
-    d.text((W / 2, 1230), "Muat Turun ShopeePay App sekarang!",
-           font=fit_font("Muat Turun ShopeePay App sekarang!", W - 200, 46), fill=WHITE, anchor="mm")
-    d.text((W / 2, 1380), "@shopeepay.my  |  Link in bio", font=font(36), fill=(90, 90, 90), anchor="mm")
+    cx = SAFE_CX                                # whole card sits in the TikTok/IG safe zone
+    paste_scaled(frame, lg, cx, 700, a * 560 / lg.width)
+    d.text((cx, 990), "Lebih Berbaloi untuk Semua", font=fit_font("Lebih Berbaloi untuk Semua", 820, 62),
+           fill=ORANGE, anchor="mm")
+    d.text((cx, 1070), "More Value In Every Way", font=font(44), fill=INK, anchor="mm")
+    d.rounded_rectangle([SAFE_L + 30, 1150, SAFE_R - 30, 1266], 58, fill=ORANGE)
+    d.text((cx, 1208), "Muat Turun ShopeePay App sekarang!",
+           font=fit_font("Muat Turun ShopeePay App sekarang!", SAFE_R - SAFE_L - 140, 46), fill=WHITE, anchor="mm")
+    d.text((cx, 1350), "@shopeepay.my  |  Link in bio", font=font(36), fill=(90, 90, 90), anchor="mm")
 
 
 SUB_TOP = ["s1b_0", "s1b_2", "s2b_0"]                          # clips where the phone fills the lower frame
@@ -872,12 +886,12 @@ def draw_sub(frame, t):
     txt = cur[-1][2]
     d = ImageDraw.Draw(frame)
     f = font(56)
-    lines = wrap(d, txt, f, 840)                # clear of the right-hand like/comment icons
-    y = 1420 - (len(lines) - 1) * 34            # above the caption area at the bottom
+    lines = wrap(d, txt, f, 800)                # x 100-900: clear of the right-hand like/comment icons
+    y = 1400 - (len(lines) - 1) * 70            # last line ends ~y1435, above the caption area
     if any(T(sid) <= t < TE(sid) for sid in SUB_TOP):
         y = 300                                  # phone screen below: move subs up, under the top UI bar
     for ln in lines:
-        d.text((W / 2, y), ln, font=f, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0))
+        d.text((SAFE_CX, y), ln, font=f, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0))
         y += 70
 
 
@@ -936,13 +950,13 @@ def draw_surprise(frame, t):
             im = Image.new("RGBA", (1000, 330), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
             d.text((500, 95), "UP TO", font=font(64), fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=ORANGE)
-            d.text((500, 215), "20K COINS!", font=f1, fill=YELLOW, anchor="mm", stroke_width=12, stroke_fill=ORANGE)
+            d.text((500, 215), "20K COINS!", font=fit_font("20K COINS!", 820, 120), fill=YELLOW, anchor="mm", stroke_width=12, stroke_fill=ORANGE)
             return im
         im = panel(("20k",), mk)
         sc = back(lt / 0.35) * (1 + 0.04 * np.sin(lt * 14)) * ease((1.8 - lt) / 0.2)
         r = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
         r = r.rotate(-6 * (1 - ease(lt / 0.4)), expand=True, resample=Image.BICUBIC)
-        frame.alpha_composite(r, (int(W / 2 - r.width / 2), int(1130 - r.height / 2)))
+        frame.alpha_composite(r, (int(SAFE_CX - r.width / 2), int(1130 - r.height / 2)))
     if lt < 0.18:                                     # flash
         a = int(200 * (1 - lt / 0.18))
         frame.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
@@ -975,9 +989,9 @@ def draw_shock(frame, t):
     def mk():
         im = Image.new("RGBA", (1060, 420), (0, 0, 0, 0))
         dd = ImageDraw.Draw(im)
-        dd.text((530, 120), "LEBIH BERBALOI", font=fit_font("LEBIH BERBALOI", 1000, 118), fill=YELLOW,
+        dd.text((530, 120), "LEBIH BERBALOI", font=fit_font("LEBIH BERBALOI", 900, 118), fill=YELLOW,
                 anchor="mm", stroke_width=14, stroke_fill=ORANGE)
-        dd.text((530, 270), "UNTUK SEMUA!", font=fit_font("UNTUK SEMUA!", 960, 124), fill=WHITE,
+        dd.text((530, 270), "UNTUK SEMUA!", font=fit_font("UNTUK SEMUA!", 860, 124), fill=WHITE,
                 anchor="mm", stroke_width=14, stroke_fill=ORANGE)
         dd.text((530, 375), "More Value In Every Way", font=font(44), fill=WHITE, anchor="mm",
                 stroke_width=6, stroke_fill=INK)
@@ -991,7 +1005,7 @@ def draw_shock(frame, t):
     r = r.rotate(ang, expand=True, resample=Image.BICUBIC)
     frame.alpha_composite(r, (int(W / 2 - r.width / 2 + jx), int(470 - r.height / 2 + jy)))
     # "!!" marks
-    for k, (x, y) in enumerate([(110, 200), (970, 210)]):
+    for k, (x, y) in enumerate([(120, 290), (920, 300)]):
         a = ease((lt - 0.1 - k * 0.06) / 0.15) * out_k
         if a > 0:
             ImageDraw.Draw(frame).text((x + jx, y), "!!", font=font(int(110 * a) + 1), fill=YELLOW,
