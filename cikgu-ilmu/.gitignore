@@ -1,0 +1,9 @@
+# Repo is public: footage, photos of the student and renders stay out of git
+assets/base.mp4
+assets/voice.wav
+assets/music.wav
+assets/app.mp4
+assets/murid.jpg
+renders/
+.hyperframes/
+assets/sfx/

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920"><title>Cikgu ILMU</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:700;src:url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:"PJS";font-weight:800;src:url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:"NTamil";font-weight:700;src:url(assets/fonts/noto-sans-tamil-tamil-700-normal.woff2)}
+@font-face{font-family:"NSCa";font-weight:700;src:url(assets/fonts/noto-sans-sc-118-700-normal.woff2)}
+@font-face{font-family:"NSCb";font-weight:700;src:url(assets/fonts/noto-sans-sc-119-700-normal.woff2)}
+*{box-sizing:border-box;margin:0} body{background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;font-weight:800;color:#14231A}
+#base{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.clip.g{position:absolute;left:90px;top:196px;width:900px;height:420px;z-index:5}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.card{background:#fff;border-radius:38px;padding:34px 46px;font-size:68px;line-height:1.12;letter-spacing:-.02em;box-shadow:0 16px 40px rgba(40,30,5,.26)}
+.row{display:flex;align-items:center;gap:28px} .chips{gap:22px;justify-content:center} .col{display:flex;flex-direction:column;align-items:center;gap:18px;font-size:42px;width:390px;text-align:center;padding:32px 24px}
+.sm{font-size:58px;padding:26px 38px} .ta{font-family:"NTamil";font-weight:700;letter-spacing:0} .zh{font-family:"NSCa","NSCb";font-weight:700}
+.grid{display:grid;grid-template-columns:auto auto;gap:16px;text-align:center} .grid .card{font-size:48px;padding:20px 32px}
+.chip{background:#fff;border-radius:99px;padding:18px 38px;font-size:44px;letter-spacing:-.01em;box-shadow:0 10px 28px rgba(40,30,5,.22)} .dark{background:#0B7A3D;color:#fff}
+em{font-style:normal;color:#0B7A3D} .ic{width:92px;height:92px;flex:none} .big{width:130px;height:130px;flex:none}
+.eq{font-size:104px;font-weight:800;white-space:nowrap} .eq b{display:inline-block;width:130px;text-align:center;border:7px solid #12A454;border-radius:24px;color:#0B7A3D;line-height:1.15}
+.photo{padding:16px 16px 16px} .photo img{display:block;width:390px;height:390px;object-fit:cover;border-radius:26px}
+.qm{position:absolute;font-size:150px;color:#FFC83D;-webkit-text-stroke:14px #14231A;paint-order:stroke fill;line-height:1} #q1{left:130px;top:60px} #q2{right:130px;top:170px}
+.logo{display:block;width:620px} #cta .logo{background:#fff;box-sizing:content-box;width:430px;padding:22px 34px;border-radius:30px;box-shadow:0 10px 28px rgba(40,30,5,.22)}
+.bubble{width:800px;font-size:62px;border-bottom-right-radius:8px}
+.app{padding:14px} #appslot{width:590px;height:302px} #appv{position:absolute;left:0;top:0;width:590px;height:340px}
+.num{width:84px;height:84px;border-radius:50%;background:#0B7A3D;color:#fff;font-size:48px;display:grid;place-items:center}
+.url{display:flex;align-items:center;gap:26px;font-size:92px;width:800px;padding:30px 44px;white-space:nowrap} .lock{width:68px;height:68px;flex:none}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-width="1080" data-height="1920" data-duration="59.033">
+<video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="59.033" data-track-index="0" muted playsinline></video>
+<div id="soal" class="clip g" data-start="0" data-duration="2.66" data-track-index="1" data-track-kind="graphics"><div class="in" id="soal-in"><div class="card row"><div class="eq">7 × <b id="q">?</b> = 28</div><div id="w"><svg class="big" viewBox="0 0 64 64"><path d="M26 5h12M32 5v8M50 15l4 4" stroke="#14231A" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="37" r="22" fill="#fff" stroke="#14231A" stroke-width="5"/><g id="hand"><path d="M32 37V22" stroke="#12A454" stroke-width="5" stroke-linecap="round"/></g></svg></div></div></div></div>
+<div id="pening" class="clip g" data-start="3.25" data-duration="1.71" data-track-index="1" data-track-kind="graphics"><div class="in" id="pening-in"><div class="card photo"><img id="murid" src="assets/murid.jpg" alt=""></div><div class="qm" id="q1">?</div><div class="qm" id="q2">?</div></div></div>
+<div id="risau" class="clip g" data-start="5.5" data-duration="1.0" data-track-index="1" data-track-kind="graphics"><div class="in" id="risau-in"><div class="card row"><svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#12A454"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jangan risau</span></div></div></div>
+<div id="cara" class="clip g" data-start="8.15" data-duration="2.8" data-track-index="1" data-track-kind="graphics"><div class="in" id="cara-in"><div class="card row"><svg class="big" viewBox="0 0 64 64"><path d="M32 6a19 19 0 0 0-11 34c2 2 3 4 3 7h16c0-3 1-5 3-7A19 19 0 0 0 32 6z" fill="#FFC83D"/><path d="M25 52h14M27 58h10" stroke="#14231A" stroke-width="4" stroke-linecap="round"/><path d="M26 28l6 6 6-6M32 34v12" fill="none" stroke="#14231A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 cara<br><em>lebih menarik</em></span></div></div></div>
+<div id="jenama" class="clip g" data-start="11.25" data-duration="5.37" data-track-index="1" data-track-kind="graphics"><div class="in" id="jenama-in"><div class="card"><img id="logo1" class="logo" src="assets/logo.png" alt=""></div><div class="row chips"><div class="chip dark" id="j1">AI Tutor</div><div class="chip" id="j2">YTL AI Labs</div></div></div></div>
+<div id="tanya" class="clip g" data-start="17.5" data-duration="3.75" data-track-index="1" data-track-kind="graphics"><div class="in" id="tanya-in"><div class="card bubble"><span class="tw">Bagaimana</span> <span class="tw">cara</span> <span class="tw">mudah</span> <span class="tw">untuk</span> <span class="tw">ingat</span> <span class="tw">sifir</span> <span class="tw">darab?</span></div></div></div>
+<div id="langkah" class="clip g"><div class="in" id="langkah-in" style="opacity:0"><div class="card app"><div id="appslot" style="position:relative;overflow:hidden;border-radius:26px"><video id="appv" class="clip" src="assets/app.mp4" data-start="21.55" data-duration="2.61" data-media-start="1.9" data-track-index="2" muted playsinline></video></div></div><div class="row chips"><div class="num" id="n1">1</div><div class="num" id="n2">2</div><div class="num" id="n3">3</div></div></div></div>
+<div id="mudah" class="clip g" data-start="24.2" data-duration="1.78" data-track-index="1" data-track-kind="graphics"><div class="in" id="mudah-in"><div class="card row"><svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#12A454"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lebih mudah</span></div></div></div>
+<div id="silibus" class="clip g" data-start="28.6" data-duration="3.86" data-track-index="1" data-track-kind="graphics"><div class="in" id="silibus-in"><div class="chip dark">Selari dengan silibus</div><div class="row chips"><div class="card row sm" id="s1"><svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#12A454"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>KSSR</span></div><div class="card row sm" id="s2"><svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#12A454"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>KSSM</span></div></div></div></div>
+<div id="bahasa" class="clip g" data-start="33.4" data-duration="5.04" data-track-index="1" data-track-kind="graphics"><div class="in" id="bahasa-in"><div class="chip dark">4 bahasa</div><div class="grid"><div class="card sm" id="b1">Bahasa Melayu</div><div class="card sm" id="b2">English</div><div class="card sm ta" id="b3">தமிழ்</div><div class="card sm zh" id="b4">中文</div></div></div></div>
+<div id="partner" class="clip g" data-start="41.45" data-duration="2.75" data-track-index="1" data-track-kind="graphics"><div class="in" id="partner-in"><div class="card row"><svg class="big" style="width:150px" viewBox="0 0 96 64"><circle cx="30" cy="20" r="12" fill="#14231A"/><path d="M8 58c0-14 9-22 22-22s22 8 22 22z" fill="#14231A"/><rect x="54" y="14" width="34" height="28" rx="9" fill="#12A454"/><path d="M71 14V7" stroke="#12A454" stroke-width="4" stroke-linecap="round"/><circle cx="71" cy="6" r="4" fill="#FFC83D"/><circle cx="64" cy="27" r="3.5" fill="#fff"/><circle cx="78" cy="27" r="3.5" fill="#fff"/><path d="M65 34c4 3 8 3 12 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M56 58c0-8 6-12 15-12s15 4 15 12z" fill="#12A454"/></svg><span>Study<br><em>partner</em></span></div></div></div>
+<div id="ulang" class="clip g" data-start="45.1" data-duration="3.16" data-track-index="1" data-track-kind="graphics"><div class="in" id="ulang-in"><div class="row chips"><div class="card col" id="u1"><svg class="big" viewBox="0 0 64 64"><path d="M32 16C26 11 16 10 7 12v38c9-2 19-1 25 4 6-5 16-6 25-4V12c-9-2-19-1-25 4z" fill="#DDF6E6" stroke="#12A454" stroke-width="4" stroke-linejoin="round"/><path d="M32 16v38M14 22c4 0 8 0 12 2M14 31c4 0 8 0 12 2M50 22c-4 0-8 0-12 2M50 31c-4 0-8 0-12 2" fill="none" stroke="#12A454" stroke-width="4" stroke-linecap="round"/></svg><span>Faham<br>pelajaran</span></div><div class="card col" id="u2"><svg class="big" viewBox="0 0 64 64"><path d="M8 32L32 10l24 22" fill="none" stroke="#14231A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 30v24h34V30L32 15z" fill="#FFC83D"/><path d="M27 54V40h10v14z" fill="#14231A"/></svg><span>Ulang kaji<br>di rumah</span></div></div></div></div>
+<div id="cta" class="clip g" data-start="48.5" data-duration="10.533" data-track-index="1" data-track-kind="graphics"><div class="in" id="cta-in"><img id="logo2" class="logo" src="assets/logo.png" alt=""><div class="card url"><svg class="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="#12A454"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#12A454" stroke-width="2.6"/></svg><span><span class="ch">c</span><span class="ch">i</span><span class="ch">k</span><span class="ch">g</span><span class="ch">u</span><span class="ch">i</span><span class="ch">l</span><span class="ch">m</span><span class="ch">u</span><span class="ch">.</span><span class="ch">a</span><span class="ch">i</span></span></div><div class="chip dark" id="jom">Jom belajar dengan mudah</div></div></div>
+<audio id="voice" src="assets/voice.wav" data-start="0" data-duration="59.033" data-track-index="10" data-volume="1"></audio>
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="59.033" data-track-index="11" data-volume="0.14"></audio>
+<audio id="sfx0" src="assets/sfx/pop.mp3" data-start="0.02" data-duration="0.72" data-track-index="12" data-volume="0.16"></audio>
+<audio id="sfx1" src="assets/sfx/click-soft.mp3" data-start="1.95" data-duration="0.36" data-track-index="13" data-volume="0.3"></audio>
+<audio id="sfx2" src="assets/sfx/whoosh-short.mp3" data-start="3.2" data-duration="0.57" data-track-index="14" data-volume="0.12"></audio>
+<audio id="sfx3" src="assets/sfx/pop.mp3" data-start="5.5" data-duration="0.72" data-track-index="12" data-volume="0.14"></audio>
+<audio id="sfx4" src="assets/sfx/sparkle.mp3" data-start="8.15" data-duration="1.8" data-track-index="13" data-volume="0.1"></audio>
+<audio id="sfx5" src="assets/sfx/chime.mp3" data-start="11.25" data-duration="2.54" data-track-index="14" data-volume="0.22"></audio>
+<audio id="sfx6" src="assets/sfx/pop.mp3" data-start="13.1" data-duration="0.72" data-track-index="12" data-volume="0.12"></audio>
+<audio id="sfx7" src="assets/sfx/pop.mp3" data-start="14.85" data-duration="0.72" data-track-index="13" data-volume="0.12"></audio>
+<audio id="sfx8" src="assets/sfx/typing.mp3" data-start="17.9" data-duration="1.5" data-track-index="14" data-volume="0.16"></audio>
+<audio id="sfx9" src="assets/sfx/whoosh-short.mp3" data-start="21.5" data-duration="0.57" data-track-index="12" data-volume="0.12"></audio>
+<audio id="sfx10" src="assets/sfx/click-soft.mp3" data-start="22.66" data-duration="0.36" data-track-index="13" data-volume="0.3"></audio>
+<audio id="sfx11" src="assets/sfx/click-soft.mp3" data-start="23.02" data-duration="0.36" data-track-index="14" data-volume="0.3"></audio>
+<audio id="sfx12" src="assets/sfx/click-soft.mp3" data-start="23.32" data-duration="0.36" data-track-index="12" data-volume="0.3"></audio>
+<audio id="sfx13" src="assets/sfx/ping.mp3" data-start="24.2" data-duration="1.3" data-track-index="13" data-volume="0.12"></audio>
+<audio id="sfx14" src="assets/sfx/pop.mp3" data-start="28.6" data-duration="0.72" data-track-index="14" data-volume="0.12"></audio>
+<audio id="sfx15" src="assets/sfx/ping.mp3" data-start="29.98" data-duration="1.3" data-track-index="12" data-volume="0.12"></audio>
+<audio id="sfx16" src="assets/sfx/ping.mp3" data-start="31.4" data-duration="1.3" data-track-index="13" data-volume="0.12"></audio>
+<audio id="sfx17" src="assets/sfx/pop.mp3" data-start="33.4" data-duration="0.72" data-track-index="14" data-volume="0.13"></audio>
+<audio id="sfx18" src="assets/sfx/pop.mp3" data-start="34.7" data-duration="0.72" data-track-index="12" data-volume="0.13"></audio>
+<audio id="sfx19" src="assets/sfx/pop.mp3" data-start="35.8" data-duration="0.72" data-track-index="13" data-volume="0.13"></audio>
+<audio id="sfx20" src="assets/sfx/pop.mp3" data-start="37.1" data-duration="0.72" data-track-index="14" data-volume="0.13"></audio>
+<audio id="sfx21" src="assets/sfx/pop.mp3" data-start="37.88" data-duration="0.72" data-track-index="12" data-volume="0.13"></audio>
+<audio id="sfx22" src="assets/sfx/sparkle.mp3" data-start="41.45" data-duration="1.8" data-track-index="13" data-volume="0.09"></audio>
+<audio id="sfx23" src="assets/sfx/pop.mp3" data-start="45.1" data-duration="0.72" data-track-index="14" data-volume="0.13"></audio>
+<audio id="sfx24" src="assets/sfx/pop.mp3" data-start="46.75" data-duration="0.72" data-track-index="12" data-volume="0.13"></audio>
+<audio id="sfx25" src="assets/sfx/whoosh-short.mp3" data-start="48.45" data-duration="0.57" data-track-index="13" data-volume="0.12"></audio>
+<audio id="sfx26" src="assets/sfx/typing.mp3" data-start="50.7" data-duration="1.5" data-track-index="14" data-volume="0.16"></audio>
+<audio id="sfx27" src="assets/sfx/typing.mp3" data-start="52.2" data-duration="1.5" data-track-index="12" data-volume="0.12"></audio>
+<audio id="sfx28" src="assets/sfx/chime.mp3" data-start="54.0" data-duration="2.54" data-track-index="13" data-volume="0.2"></audio>
+<audio id="sfx29" src="assets/sfx/pop.mp3" data-start="55.8" data-duration="0.72" data-track-index="14" data-volume="0.13"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#soal-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(1.5)"},0);
+tl.to("#soal-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},2.44);
+tl.fromTo("#w",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},1.95);
+tl.fromTo("#pening-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},3.25);
+tl.to("#pening-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},4.74);
+tl.fromTo("#q1",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},3.55);
+tl.fromTo("#q2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},3.8);
+tl.fromTo("#risau-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},5.5);
+tl.to("#risau-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},6.28);
+tl.fromTo("#cara-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},8.15);
+tl.to("#cara-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},10.73);
+tl.fromTo("#jenama-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},11.25);
+tl.to("#jenama-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},16.4);
+tl.fromTo("#j1",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},13.1);
+tl.fromTo("#j2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},14.85);
+tl.fromTo("#tanya-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},17.5);
+tl.to("#tanya-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},21.03);
+tl.fromTo("#langkah-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},21.55);
+tl.to("#langkah-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},23.94);
+tl.fromTo("#n1",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},22.66);
+tl.fromTo("#n2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},23.02);
+tl.fromTo("#n3",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},23.32);
+tl.fromTo("#mudah-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},24.2);
+tl.to("#mudah-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},25.76);
+tl.fromTo("#silibus-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},28.6);
+tl.to("#silibus-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},32.24);
+tl.fromTo("#s1",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},29.98);
+tl.fromTo("#s2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},31.4);
+tl.fromTo("#bahasa-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},33.4);
+tl.to("#bahasa-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},38.22);
+tl.fromTo("#b1",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},34.7);
+tl.fromTo("#b2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},35.8);
+tl.fromTo("#b3",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},37.1);
+tl.fromTo("#b4",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},37.88);
+tl.fromTo("#partner-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},41.45);
+tl.to("#partner-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},43.98);
+tl.fromTo("#ulang-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},45.1);
+tl.to("#ulang-in",{opacity:0,y:-24,duration:.2,ease:"power2.in"},48.04);
+tl.fromTo("#u2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},46.75);
+tl.fromTo("#cta-in",{opacity:0,y:46,scale:.8},{opacity:1,y:0,scale:1,duration:0.42,ease:"back.out(1.5)"},48.5);
+tl.fromTo("#logo2",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},54.0);
+tl.fromTo("#jom",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.38,ease:"back.out(2)"},55.8);
+tl.fromTo("#hand",{rotation:0,svgOrigin:"32 37"},{rotation:360,duration:.7,ease:"power1.inOut"},1.95);
+tl.fromTo("#q",{scale:1},{scale:1.12,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut"},.75);
+tl.fromTo("#pening .photo",{rotation:-7},{rotation:-3,duration:1.6,ease:"sine.out"},3.25);
+tl.fromTo("#tanya .tw",{opacity:0,y:12},{opacity:1,y:0,duration:.2,stagger:.24,ease:"power2.out"},17.95);
+tl.fromTo("#cta .ch",{opacity:0},{opacity:1,duration:.01,stagger:.2},50.8);
+tl.fromTo("#cta .url",{scale:1},{scale:1.04,duration:.3,yoyo:true,repeat:1,ease:"sine.inOut"},57.4);
+window.__timelines=window.__timelines||{};window.__timelines["root"]=tl;
+</script></body></html>
