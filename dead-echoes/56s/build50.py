@@ -39,6 +39,8 @@ a=T('2390',16.6);tc=T('2390',19.54)
 ns=lambda *x:''.join(f'<div class="nm" style="font-size:80px;line-height:1.2">{t}</div>' for t in x)
 g(a,T('2390',20.1)+.1,col(big('PELAKON <b>2 NEGARA</b>',116),row(col(my.replace('flag','flag s'),ns('SABRI YUNUS','BULAN TERRY','JOYCE HARN'),gap=10,st='width:400px'),col(th.replace('flag','flag s'),ns('NOW TISANART','TOKTAK PIZZAMOVIE','PRAEWA NICHAPAT'),gap=10,st='width:570px').replace('class="col"','class="col late"',1),gap=30),gap=14),f'tl.from("#ID .late",{{opacity:0,y:30,duration:.4,ease:"power3.out"}},{a+.6});')
 s(a+.6,'tick',.25)
+a=T('2390',23.3);b=T('2390',24.98);g(a,T('2390',26.6)+.1,row(pic('bomoh.jpg',460,540,'it',pos='50% 20%'),col(big('SABRI<br>YUNUS',136),big('<b>BULAN<br>TERRY</b>',136,'late'),gap=10,st='align-items:flex-start')),f'tl.from("#ID .late",{{opacity:0,x:40,duration:.4,ease:"power3.out"}},{b});')
+s(b,'tick',.25)
 a=T('2382',1.6);g(a,T('2382',4.6),row(big('<b>4</b>',360),col(big('KISAH<br>SERAM',150)),gap=36),'tl.from("#ID .big",{opacity:0,scale:1.12,duration:.4,stagger:.12,ease:"power3.out"},A);','thud',.36)
 # 11 titles
 ts=[T('2382',x) for x in(5.05,6.95,7.98,8.54)]
