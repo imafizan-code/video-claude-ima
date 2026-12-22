@@ -41,6 +41,10 @@ s(c,'tick',.25)
 # 8
 a=T('2390',14.68);g(a,T('2390',16.05)+.25,col(sm('Pengarah Malaysia',52),big('ANWARDI <b>JAMIL</b>',130),L,gap=6),'tl.from("#ID .big",{opacity:0,x:-40,duration:.45,ease:"power3.out"},A+.05);','thud',.3)
 # 9 cast
+a=T('2390',16.6);tc=T('2390',19.54)
+ns=lambda *x:''.join(f'<div class="nm" style="font-size:41px;line-height:1.24">{t}</div>' for t in x)
+g(a,T('2390',20.1)+.75,col(big('PELAKON <b>2 NEGARA</b>',88),row(col(my.replace('flag','flag s'),ns('SABRI YUNUS','BULAN TERRY','JOYCE HARN','KEE THUAN CHYE'),gap=10,st='width:440px'),col(th.replace('flag','flag s'),ns('NOW TISANART','TOKTAK PIZZAMOVIE','PRAEWA NICHAPAT','NATTHANAN ROJANACHARUNAN'),gap=10,st='width:460px').replace('class="col"','class="col late"',1),gap=30),gap=14),f'tl.from("#ID .late",{{opacity:0,y:30,duration:.4,ease:"power3.out"}},{a+.6});')
+s(a+.6,'tick',.25)
 a=T('2390',23.3);b=T('2390',24.98);g(a,T('2390',26.6)+.1,row(pic('bomoh.jpg',380,400,'it',pos='50% 20%'),col(sm('Pelakon',50),big('SABRI YUNUS',100),big('<b>BULAN TERRY</b>',100,'late'),gap=10,st='align-items:flex-start')),f'tl.from("#ID .late",{{opacity:0,x:40,duration:.4,ease:"power3.out"}},{b});')
 s(b,'tick',.25)
 # 10
@@ -64,7 +68,7 @@ s(b,'stitch',.3)
 a=T('2382',37.1);b=T('2382',41.1)
 clip=lambda v,a,d,k:f'<div class="pic" style="width:900px;height:366px"><video id="{k}" src="assets/{v}" muted playsinline data-start="{a}" data-duration="{d}" data-track-index="{6}"></video></div>'
 V1=round(b-.05-a,2);g(a,b,col(clip('c1.mp4',round(a,2),V1,'v1'),big('PALING SUKA: <b>RECLAIMED</b>',82),gap=16),f'tl.from("#ID .big",{{opacity:0,y:20,duration:.4}},{T("2382",38.9)});')
-e2=T('2382',46.3);g(b,e2+.2,col(clip('c3.mp4',round(b,2),round(e2+.2-b,2),'v2'),big('TAK EXPECT <b>APA YANG BERLAKU</b>',82,'late'),gap=16),f'tl.from("#ID .late",{{opacity:0,y:20,duration:.4}},{T("2382",44.5)});')
+e2=T('2382',46.3);g(b,e2+.2,col(clip('c3.mp4',round(b,2),round(e2+.2-b,2),'v2'),'<div style="position:relative;width:960px;height:92px">'+big('PESAKIT BARU, <b>ROH PENDENDAM</b>',82,'sy')+big('TAK EXPECT <b>APA YANG BERLAKU</b>',82,'late')+'</div>',gap=16),f'tl.from("#ID .late",{{opacity:0,y:20,duration:.35}},{T("2382",44.5)});tl.to("#ID .sy",{{opacity:0,duration:.2}},{round(T("2382",44.5)-.2,2)});')
 # 17 again
 tk='<svg class="tk" viewBox="0 0 300 170"><path d="M8 8H292V62A23 23 0 0 0 292 108V162H8V108A23 23 0 0 0 8 62Z" fill="#e9dfcf"/><path d="M210 14V156" stroke="#0b0a0a" stroke-width="5" stroke-dasharray="10 10"/><path d="M75 55L135 115M135 55L75 115" stroke="#d3141c" stroke-width="14" stroke-linecap="round"/></svg>'
 a=T('2383',7.9);b=T('2383',8.86);g(a,T('2383',10.8),col(row(tk,tk.replace('class="tk"','class="tk late"'),gap=40),big('TENGOK <b>SEKALI LAGI</b>',105),gap=26),f'tl.from("#ID .late",{{opacity:0,x:-120,rotation:-8,duration:.45,ease:"back.out(1.4)"}},{b});')
@@ -75,9 +79,10 @@ a=T('2383',11.2);g(a,T('2383',12.6)+.15,col(row(dot,dot,X,dot,dot,gap=34),big('M
 # 19 tak bosan
 a=T('2383',24.0);g(a,T('2383',25.8),col('<svg width="520" height="210" viewBox="0 0 520 210"><path class="th" pathLength="1" d="M260 105C200 20 40 10 40 105S200 190 260 105 480 10 480 105 320 190 260 105" fill="none" stroke="#d3141c" stroke-width="14" stroke-linecap="round"/></svg>',big('TAK <b>BOSAN</b>',130),gap=14))
 # 20 watchlist
+a=T('2382',48.6);g(a,T('2382',52.1),col(big('SUKA FEELING <b>HORROR?</b>',112),row(*[X]*3,gap=36),gap=30),'tl.from("#ID .btn",{scale:0,duration:.35,stagger:.12,ease:"back.out(1.6)"},A+.35);','whoosh',.18)
 a=T('2382',52.7);b=T('2382',54.5)
 bx=lambda t,c:f'<div class="ck {c}"><svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" fill="none" stroke="#e9dfcf" stroke-width="5"/><path class="late" pathLength="1" d="M14 32L27 45L50 14" fill="none" stroke="#d3141c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</div>'
-g(a,T('2382',55.2)+.1,row(pic('poster.jpg',310,390,'it',pos='50% 50%'),col(sm('Watchlist',64),bx('DEAD ECHOES',''),gap=20,st='align-items:flex-start')),f'tl.fromTo("#ID .late",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:.35}},{b});')
+g(a,T('2382',55.2)+.1,row(pic('poster.jpg',310,390,'it',pos='50% 50%'),col(sm('Watchlist',64),bx('DE4D ECHOES',''),gap=20,st='align-items:flex-start')),f'tl.fromTo("#ID .late",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:.35}},{b});')
 s(b,'tick',.32)
 # 21 rating
 a=T('2382',56.4);b=T('2382',59.93);O=X.replace('stroke-width="9"','stroke-width="9" style="display:none"').replace('class="btn"','class="btn off"')
@@ -113,7 +118,7 @@ open('proj/index.html','w').write(f'''<!doctype html><html lang="ms"><head><meta
 .big{{font-family:Anton;line-height:1.08;letter-spacing:.01em;white-space:nowrap;text-shadow:0 4px 22px rgba(0,0,0,.7)}}.big b{{font-weight:400;color:#e3222a}}
 .sm{{font-family:"Cormorant SC";font-weight:700;line-height:1.1;white-space:nowrap;text-shadow:0 2px 12px #000}}
 .pic{{position:relative;overflow:hidden;flex:none;outline:4px dashed #d3141c;outline-offset:7px}}.pic img,.pic video{{width:100%;height:100%;object-fit:cover;display:block}}
-.it{{transform:rotate(-2deg)}}.btn{{width:120px;height:120px;flex:none}}.rr .btn{{width:80px;height:80px}}.off{{opacity:.38}}
+.sy,.sy+.late{{position:absolute;inset:0;text-align:center}}.it{{transform:rotate(-2deg)}}.btn{{width:120px;height:120px;flex:none}}.rr .btn{{width:80px;height:80px}}.off{{opacity:.38}}
 .logo{{width:620px;mix-blend-mode:screen;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}.flag{{width:320px;height:183px;display:block}}.flag.s{{width:190px;height:109px}}
 .nm{{font-family:Anton;font-size:46px;line-height:1.3;white-space:nowrap}}
 .card{{display:flex;flex-direction:column;align-items:center;gap:24px}}.cap{{font-family:Anton;font-size:46px;line-height:1.1;white-space:nowrap}}
