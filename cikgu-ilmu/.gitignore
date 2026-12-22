@@ -1,5 +1,5 @@
 # Repo is public: footage, photos of the student and renders stay out of git
-assets/base.mp4
+assets/base*.mp4
 assets/voice.wav
 assets/music.wav
 assets/app.mp4
