@@ -1,0 +1,7 @@
+i=$1; read n a f z < <(python3 -c "
+import json;e=json.load(open('work/edl.json'))[$i];print(e['n'],round(e['a'],4),e['f'],e['z'])")
+d=$(python3 -c "print($f/30)")
+TM="zscale=t=linear:npl=230,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+Z=$(python3 -c "w=int(1080*$z)//2*2;h=int(1920*$z)//2*2;print(f'scale={w}:{h}:flags=lanczos,crop=1080:1920:(iw-1080)/2:ih-1920')")
+ffmpeg -v error -y -threads 2 -ss $a -i src/IMG_$n.MOV -t $d -vf "fps=30,$TM,$Z,eq=saturation=0.88:contrast=1.04:gamma=0.93" -frames:v $f -an -c:v libx264 -preset veryfast -crf 16 -g 15 seg/$(printf %02d $i).mp4
+ffmpeg -v error -y -ss $a -i src/IMG_$n.MOV -t $d -vn -ac 1 -ar 48000 -af "afade=t=in:d=0.012,afade=t=out:st=$(python3 -c "print($d-.02)"):d=0.02,apad=whole_dur=$d" seg/$(printf %02d $i).wav
