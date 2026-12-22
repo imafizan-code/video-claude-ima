@@ -23,7 +23,7 @@ s(h,'stitch',.25)
 a=T('2380',1.1);g(a,T('2380',3.6)+.3,col(big('KAKI <b>HORROR?</b>',140),row(*[X]*4,gap=36),gap=30),'tl.from("#ID .btn",{scale:0,duration:.35,stagger:.12,ease:"back.out(1.6)"},A+.35);')
 for k in range(4): s(a+.35+k*.12,'tick',.22)
 # 3 title
-a=T('2380',7.45);g(a,T('2380',9.15),row(pic('poster.jpg',330,414,'it',pos='50% 50%'),'<img class="logo" style="width:590px" src="assets/logo.png">',gap=34),'tl.from("#ID .logo",{opacity:0,scale:1.1,duration:.6,ease:"power2.out"},A+.15);','thud',.38)
+a=T('2380',7.45);g(a,T('2380',9.15),col('<img class="logo" style="width:980px" src="assets/logo.png">',pic('poster.jpg',250,314,'it',pos='50% 50%'),gap=18),'tl.from("#ID .logo",{opacity:0,scale:1.12,duration:.35,ease:"power2.out"},A+.02);','thud',.38)
 # 4
 a=T('2380',9.6);g(a,T('2380',12.3),col(big('<b>UN</b>PREDICTABLE',140),thread('M10 60H250C330 60 330 8 390 8S440 112 500 112 560 8 610 30 640 60 720 60H950',960,120,7),gap=20),'','riser',.16)
 # 5 anthology
@@ -89,10 +89,10 @@ a=T('2382',56.4);b=T('2382',59.93);O=X.replace('stroke-width="9"','stroke-width=
 g(a,T('2382',60.9),col(big('RATING',90,'rt'),big('<b>8</b>/10',230,'late'),'<div class="row rr" style="gap:14px">'+X*8+O*2+'</div>',gap=6),f'tl.from("#ID .btn",{{scale:0,duration:.3,stagger:.09,ease:"back.out(1.5)"}},A+.3);tl.from("#ID .late",{{opacity:0,scale:1.25,duration:.35,ease:"power3.out"}},{T("2382",59.1)});')
 s(T('2382',59.1),'chime',.3)
 # 22 date
-a=T('2382',63.0);b=T('2382',65.66);g(a,b,col('<img class="logo" style="width:860px" src="assets/logo.png">',sm('menghantui pawagam seluruh Malaysia',50),gap=0),'','thud',.36)
+a=T('2382',61.6);b=T('2382',65.66);g(a,b,col('<img class="logo" style="width:980px" src="assets/logo.png">',sm('menghantui pawagam seluruh Malaysia',50),gap=0),'','thud',.36)
 g(b,T('2382',68.9),row('<div class="cal"><div class="ct">DISEMBER</div><div class="cd">24</div></div>',col(big('DI<br><b>PAWAGAM</b>',140),st='align-items:flex-start'),gap=48),'tl.from("#ID .cd",{opacity:0,y:-40,duration:.35,ease:"power3.out"},A+.1);','thud',.45)
 # 23 end
-a=T('2382',69.3);g(a,END-.02,row(pic('poster.jpg',350,440,'it',pos='50% 50%'),col(big('JANGAN<br><b>LUPA!</b>',140),sm('24 Disember',60),gap=14,st='align-items:flex-start')),'','chime',.3)
+a=T('2382',68.6);g(a,END-.02,row(pic('poster.jpg',330,415,'it',pos='50% 50%'),col('<img class="logo" style="width:600px" src="assets/logo.png">',big('JANGAN <b>LUPA!</b>',104),sm('Di pawagam 24 Disember',50),gap=12),gap=30),'','chime',.3)
 divs='';js=''
 for x in G:
     if "<video" in x["h"]: divs+=f'<div id="{x["i"]}" class="g">{x["h"]}</div>\n'
