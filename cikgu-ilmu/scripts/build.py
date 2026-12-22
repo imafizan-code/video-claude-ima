@@ -55,6 +55,8 @@ em{{font-style:normal;color:#0B7A3D}} .ic{{width:92px;height:92px;flex:none}} .b
 .app{{padding:14px}} #appslot{{width:590px;height:302px}} #appv{{position:absolute;left:0;top:0;width:590px;height:340px}}
 .num{{width:84px;height:84px;border-radius:50%;background:#0B7A3D;color:#fff;font-size:48px;display:grid;place-items:center}}
 .url{{display:flex;align-items:center;gap:26px;font-size:92px;width:800px;padding:30px 44px;white-space:nowrap}} .lock{{width:68px;height:68px;flex:none}}
+.cap{{position:absolute;left:60px;width:960px;top:1428px;height:110px;display:flex;align-items:center;justify-content:center;gap:.32em;font-size:66px;letter-spacing:-.015em;white-space:nowrap;color:#fff;-webkit-text-stroke:14px #10231A;paint-order:stroke fill;opacity:0}}
+#captions{{position:absolute;inset:0;z-index:6}}
 </style></head><body>
 <div id="root" data-composition-id="root" data-start="0" data-width="1080" data-height="1920" data-duration="{D}">
 <video id="base" class="clip" src="assets/base_white.mp4" data-start="0" data-duration="{D}" data-track-index="0" muted playsinline></video>''']
@@ -73,6 +75,15 @@ js+=['tl.fromTo("#hand",{rotation:0,svgOrigin:"32 37"},{rotation:360,duration:.7
 'tl.fromTo("#tanya .tw",{opacity:0,y:12},{opacity:1,y:0,duration:.2,stagger:.24,ease:"power2.out"},17.95);',
 'tl.fromTo("#cta .ch",{opacity:0},{opacity:1,duration:.01,stagger:.2},50.8);',
 'tl.fromTo("#cta .url",{scale:1},{scale:1.04,duration:.3,yoyo:true,repeat:1,ease:"sine.inOut"},57.4);']
+CAP=json.load(open(P+'/captions.json'))
+h.append(f'<div id="captions" class="clip" data-start="0" data-duration="{D}" data-track-index="3" data-track-kind="captions">')
+for i,g in enumerate(CAP):
+    h.append(f'<div class="cap" id="c{i}">'+''.join(f'<span id="c{i}w{k}">{w[0]}</span>' for k,w in enumerate(g['words']))+'</div>')
+    js.append(f'tl.set("#c{i}",{{opacity:1}},{g["start"]});tl.set("#c{i}",{{opacity:0}},{g["end"]});')
+    for k,w in enumerate(g['words']):
+        js.append(f'tl.set("#c{i}w{k}",{{color:"#FFD54A"}},{round(max(w[1]-.03,g["start"]),2)});')
+        if k+1<len(g['words']): js.append(f'tl.set("#c{i}w{k}",{{color:"#FFFFFF"}},{round(g["words"][k+1][1]-.03,2)});')
+h.append('</div>')
 h.append(f'<audio id="voice" src="assets/voice.wav" data-start="0" data-duration="{D}" data-track-index="10" data-volume="1"></audio>')
 h.append(f'<audio id="music" src="assets/music.wav" data-start="0" data-duration="{D}" data-track-index="11" data-volume="0.14"></audio>')
 for i,(f,t,v) in enumerate(SFX): h.append(f'<audio id="sfx{i}" src="assets/sfx/{f}.mp3" data-start="{t}" data-duration="{dur[f]}" data-track-index="{12+i%3}" data-volume="{v}"></audio>')
