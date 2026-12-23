@@ -55,7 +55,7 @@ b=T('2522',21.9)
 g(T('2522',20.35),T('2522',22.8),'<div style="position:relative">'+big('HORROR<br>BIASA',270)+'<svg class="strike" viewBox="0 0 960 600" preserveAspectRatio="none"><path class="late" pathLength="1" d="M10 500C250 400 600 260 950 80" stroke="#d3141c" stroke-width="26" stroke-linecap="round" fill="none"/></svg></div>',f'tl.fromTo("#ID .late",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:.35,ease:"power2.inOut"}},{b});')
 s(b,'stitch',.3)
 # rating
-a=T('2523',.2);b=T('2523',2.25);O=X.replace('stroke-width="9"','stroke-width="9" style="display:none"').replace('class="btn"','class="btn off"')
+a=T('2523',.42);b=T('2523',2.25);O=X.replace('stroke-width="9"','stroke-width="9" style="display:none"').replace('class="btn"','class="btn off"')
 g(a,T('2526',3.5),col(big('RATING',110,'rt'),big('<b>8</b>/10',330,'late'),'<div class="row rr" style="gap:14px">'+X*8+O*2+'</div>',gap=6),f'tl.from("#ID .btn",{{scale:0,duration:.3,stagger:.09,ease:"back.out(1.5)"}},A+.3);tl.from("#ID .late",{{opacity:0,scale:1.25,duration:.35,ease:"power3.out"}},{b});')
 s(b,'chime',.3)
 # date + end
