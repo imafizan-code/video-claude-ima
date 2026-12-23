@@ -47,7 +47,7 @@ for x in W[1:]: s(T('2520',x[1]),'tick',.2)
 # cast
 g(T('2533',2.1),T('2533',5.55),col(big('PELAKON',190),row(my.replace('flag','flag L'),th.replace('flag','flag L'),gap=50),L,gap=22),'tl.from("#ID .flag",{opacity:0,y:40,duration:.4,stagger:.5,ease:"power3.out"},A+.5);')
 g(T('2533',7.95),T('2533',9.05),row(pic('p1.jpg',400,500,'it',pos='50% 10%'),col(big('SABRI<br><b>YUNUS</b>',170)),gap=54),'','whoosh',.24)
-g(T('2533',12.02),T('2533',12.7)+.95,row(pic('p2.jpg',400,500,'it',pos='50% 10%'),col(big('BULAN<br><b>TERRY</b>',170)),gap=54),'','whoosh',.24)
+g(T('2533',12.28),T('2533',13.2)+.75,row(pic('p2.jpg',400,500,'it',pos='50% 10%'),col(big('BULAN<br><b>TERRY</b>',170)),gap=54),'','whoosh',.24)
 # favourite
 a=T('2522',.8);a=max(a,G[-1]['b']+.06);b=T('2522',3.3)
 g(a,b,col(f'<div class="pic" style="width:990px;height:460px"><video id="v1" src="assets/c1.mp4" muted playsinline data-start="{round(a,2)}" data-duration="{round(b-a,2)}" data-track-index="6"></video></div>',big('PALING MELEKAT: <b>RECLAIMED</b>',112),gap=16),f'tl.from("#ID .big",{{opacity:0,y:20,duration:.35}},{T("2522",2.2)});')
