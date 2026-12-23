@@ -27,7 +27,7 @@ g(T('2522',10.5),T('2522',11.98),big('TAK SENANG<br><b>DUDUK</b>',230),'tl.from(
 g(T('2508',.35),T('2508',3.3),row(pic('scream.jpg',360,480,'it',pos='50% 30%'),col(big('KAKI<br><b>HORROR?</b>',170))),'','thud',.34)
 # title
 g(T('2508',4.35),T('2508',5.6)+.35,col('<img class="logo" style="width:980px" src="assets/logo.png">',pic('poster.jpg',370,465,'it',pos='50% 50%'),gap=20),'tl.from("#ID .logo",{opacity:0,scale:1.12,duration:.35,ease:"power2.out"},A+.02);','thud',.38)
-g(T('2508',7.4),T('2508',9.1),col(big('<b>UN</b>PREDICTABLE',140),thread('M10 60H250C330 60 330 8 390 8S440 112 500 112 560 8 610 30 640 60 720 60H950',960,120,7),gap=20),'','riser',.16)
+g(T('2508',7.4),T('2508',9.8),col(big('<b>UN</b>PREDICTABLE',140),thread('M10 60H250C330 60 330 8 390 8S440 112 500 112 560 8 610 30 640 60 720 60H950',960,120,7),gap=20),'','riser',.16)
 # anthology / collab / directors / 4
 g(T('2516',1.55),T('2516',3.6),col(row(*[pic(p,235,330,'fr') for p in('reclaimed.jpg','line.jpg','bomoh.jpg','threesome.jpg')],gap=20),L,big('FILEM <b>ANTOLOGI</b>',140),gap=8),'tl.from("#ID .fr",{y:50,opacity:0,duration:.4,stagger:.1,ease:"power3.out"},A);')
 g(T('2516',3.65),T('2516',5.8),col(row(col(my.replace('flag','flag L'),big('MALAYSIA',104),gap=16),big('<b>X</b>',110),col(th.replace('flag','flag L'),big('THAILAND',104),gap=16),gap=36),L,gap=14),'tl.from("#ID .flag",{opacity:0,y:40,duration:.4,stagger:.45,ease:"power3.out"},A);')

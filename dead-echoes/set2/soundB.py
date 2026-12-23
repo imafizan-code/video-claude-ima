@@ -15,7 +15,7 @@ def rev(x,sec=2.5,wet=.35):
     return np.stack(o,1)
 st=lambda x:np.stack([x,x],1)
 # ---- music: 104s slow mystery bed, D minor with tritone colour
-D=104;N=D*SR;t=np.arange(N)/SR;m=np.zeros((N,2))
+D=105;N=D*SR;t=np.arange(N)/SR;m=np.zeros((N,2))
 f=lambda n:440*2**((n-69)/12)
 dr=sum(np.sin(2*np.pi*f(k)*(1+d)*t+p)*a for k,d,p,a in[(38,0,0,.5),(38,.003,1,.4),(45,-.002,2,.22),(26,0,0,.45)])
 m+=st(dr*(.75+.25*np.sin(2*np.pi*t/13))*.32)
