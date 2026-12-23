@@ -25,7 +25,7 @@ b=T('2522',10.75)
 g(.10,T('2522',9.9),row(pic('doll.jpg',360,480,'it',pos='50% 40%'),col(big('ELEMEN<br><b>SERAM</b>',150))),'tl.fromTo("#ID .pic img",{scale:1.35},{scale:1.08,duration:3,ease:"none"},A);','thud',.4)
 g(T('2522',10.5),T('2522',11.98),big('TAK SENANG<br><b>DUDUK</b>',230),'tl.from("#ID .big",{scale:1.12,duration:.35,ease:"power3.out"},A);','stitch',.32)
 # title
-g(T('2508',4.35),T('2508',5.6)+.35,col('<img class="logo" style="width:980px" src="assets/logo.png">',pic('poster.jpg',370,465,'it',pos='50% 50%'),gap=20),'tl.from("#ID .logo",{opacity:0,scale:1.12,duration:.35,ease:"power2.out"},A+.02);','thud',.38)
+g(T('2508',4.35),T('2508',5.6)+.35,col('<img class="logo" style="width:980px" src="assets/logo2.png">',pic('poster.jpg',370,465,'it',pos='50% 50%'),gap=20),'tl.from("#ID .logo",{opacity:0,scale:1.12,duration:.35,ease:"power2.out"},A+.02);','thud',.38)
 g(T('2508',7.4),T('2508',9.8),col(big('<b>UN</b>PREDICTABLE',140),thread('M10 60H250C330 60 330 8 390 8S440 112 500 112 560 8 610 30 640 60 720 60H950',960,120,7),gap=20),'','riser',.16)
 # anthology / collab / directors / 4
 g(T('2516',1.55),T('2516',3.6),col(row(*[pic(p,235,330,'fr') for p in('reclaimed.jpg','line.jpg','bomoh.jpg','threesome.jpg')],gap=20),L,big('FILEM <b>ANTOLOGI</b>',140),gap=8),'tl.from("#ID .fr",{y:50,opacity:0,duration:.4,stagger:.1,ease:"power3.out"},A);')
@@ -60,10 +60,10 @@ g(a,T('2526',3.5),col(big('RATING',110,'rt'),big('<b>8</b>/10',330,'late'),'<div
 s(b,'chime',.3)
 # date + end
 b=T('2526',6.3)
-g(T('2526',3.6),b,col('<img class="logo" style="width:980px" src="assets/logo.png">',big('MENGHANTUI<br><b>PAWAGAM</b>',180),gap=16),'','thud',.36)
+g(T('2526',3.6),b,col('<img class="logo" style="width:980px" src="assets/logo2.png">',big('MENGHANTUI<br><b>PAWAGAM</b>',180),gap=16),'','thud',.36)
 a=T('2526',13.45)
 g(b,a,row('<div class="cal"><div class="ct">DISEMBER</div><div class="cd">24</div></div>',col(big('DI<br><b>PAWAGAM</b>',140),st='align-items:flex-start'),gap=48),'tl.from("#ID .cd",{opacity:0,y:-40,duration:.35,ease:"power3.out"},A+.1);','thud',.45)
-g(a,END-.02,col('<img class="logo" style="width:980px" src="assets/logo.png">',row(pic('poster.jpg',350,440,'it',pos='50% 50%'),col(big('JANGAN<br><b>LEPASKAN!</b>',150),sm('24 Disember',76),gap=8)),gap=22),'','chime',.3)
+g(a,END-.02,col('<img class="logo" style="width:980px" src="assets/logo2.png">',row(pic('poster.jpg',350,440,'it',pos='50% 50%'),col(big('JANGAN<br><b>LEPASKAN!</b>',150),sm('24 Disember',76),gap=8)),gap=22),'','chime',.3)
 import os,json
 SC=json.load(open('w2/scale.json')) if os.path.exists('w2/scale.json') else {}
 def slot(x):
@@ -93,25 +93,25 @@ open('projB/index.html','w').write(f'''<!doctype html><html lang="ms"><head><met
 *{{box-sizing:border-box;margin:0}}body{{background:#000}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}}
 #base{{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}}
-#scrim{{position:absolute;left:0;top:0;width:1080px;height:620px;z-index:1;background:linear-gradient(#050404 0,rgba(5,4,4,.9) 60%,rgba(5,4,4,.55) 78%,transparent)}}
+#scrim{{position:absolute;left:0;top:0;width:1080px;height:620px;z-index:1;background:linear-gradient(rgba(3,5,6,.62),rgba(3,5,6,.5) 65%,transparent)}}
 .fit{{flex:none;width:max-content}}#scrim2{{position:absolute;left:0;top:480px;width:1080px;height:380px;z-index:1;background:linear-gradient(transparent,rgba(5,4,4,.62) 30%,rgba(5,4,4,.62) 62%,transparent)}}.g{{position:absolute;left:20px;top:130px;width:1040px;z-index:3;display:flex;align-items:center;justify-content:center;color:#e9dfcf}}
 .row{{display:flex;align-items:center;justify-content:center}}.col{{display:flex;flex-direction:column;align-items:center;justify-content:center}}
 .big{{font-family:Anton;line-height:1.08;letter-spacing:.01em;white-space:nowrap;text-shadow:0 4px 22px rgba(0,0,0,.7)}}.big b{{font-weight:400;color:#e3222a}}
 .sm{{font-family:"Cormorant SC";font-weight:700;line-height:1.1;white-space:nowrap;text-shadow:0 2px 12px #000}}
 .pic{{position:relative;overflow:hidden;flex:none;outline:4px dashed #d3141c;outline-offset:7px}}.pic img,.pic video{{width:100%;height:100%;object-fit:cover;display:block}}
 .sy,.sy+.late{{position:absolute;inset:0;text-align:center}}.it{{transform:rotate(-2deg)}}.btn{{width:120px;height:120px;flex:none}}.rr .btn{{width:80px;height:80px}}.off{{opacity:.38}}
-.logo{{width:570px;mix-blend-mode:screen;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}.flag{{width:320px;height:183px;display:block}}.flag.L{{width:430px;height:246px}}.flag{{flex:none}}.flag.M{{width:215px;height:123px}}.col>.big{{text-align:center}}.nm.n2{{font-size:74px;line-height:1.2}}.flag.s{{width:190px;height:109px}}
+.logo{{width:570px;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}.flag{{width:320px;height:183px;display:block}}.flag.L{{width:430px;height:246px}}.flag{{flex:none}}.flag.M{{width:215px;height:123px}}.col>.big{{text-align:center}}.nm.n2{{font-size:74px;line-height:1.2}}.flag.s{{width:190px;height:109px}}
 .nm{{font-family:Anton;font-size:46px;line-height:1.3;white-space:nowrap}}
 .card{{display:flex;flex-direction:column;align-items:center;gap:24px}}.cap{{font-family:Anton;font-size:57px;line-height:1.1;white-space:nowrap}}
 .tk{{width:340px}}.strike{{position:absolute;left:-10px;top:0;height:100%;width:calc(100% + 20px);overflow:visible}}
 .ck{{display:flex;align-items:center;gap:22px;font-family:Anton;font-size:150px;line-height:1.08;white-space:nowrap}}.ck svg{{width:120px;height:120px;flex:none}}
 .cal{{width:330px;background:#e9dfcf;color:#0b0a0a;text-align:center;font-family:Anton;transform:rotate(-2deg)}}.ct{{background:#c8141b;color:#fff;font-size:64px;line-height:1.35}}.cd{{font-size:250px;line-height:1.18}}
 </style></head><body><div id="root" data-composition-id="root" data-start="0" data-width="1080" data-height="1920" data-duration="{END}" data-fps="30">
-<video id="base" src="assets/base.mp4" muted playsinline data-start="0" data-duration="{END}" data-track-index="0"></video>
+<video id="base" src="assets/base_seram.mp4" muted playsinline data-start="0" data-duration="{END}" data-track-index="0"></video>
 <div id="scrim"></div><div id="scrim2"></div>
 {divs}
 <audio id="vo" src="assets/voice.wav" data-start="0" data-duration="{round(TOT,2)}" data-volume="1" data-track-index="8"></audio>
-<audio id="mus" src="assets/music.wav" data-start="0" data-duration="{END}" data-volume="0.16" data-track-index="9"></audio>
+<audio id="mus" src="assets/music.wav" data-start="0" data-duration="{END}" data-volume="0.21" data-track-index="9"></audio>
 {au}</div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});
 {js}{sj}window.__timelines["root"]=tl;</script></body></html>''')
 for x in G:print(x['i'],x['a'],x['b'],round(x['b']-x['a'],2))

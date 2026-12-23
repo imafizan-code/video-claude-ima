@@ -11,3 +11,5 @@ Footage, poster and audio are not committed; they live in the Drive folder.
 ## set2
 
 Second talking-head shoot (23 Dec 2026, 8 clips), 59 seconds; `long/` holds the 103-second variant. Scripts carry a `B` suffix; same pipeline as above.
+
+Background replacement: `matte.py` (RobustVideoMatting), `bg.py` (procedural forest and figure), `comp.sh` (composite).

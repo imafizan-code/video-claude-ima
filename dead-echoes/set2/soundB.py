@@ -42,6 +42,21 @@ for i in range(D//8+1):   # distant heartbeat
         s=int((i*8+4+o)*SR);n=min(SR,N-s)
         if n>0:
             u=np.arange(n)/SR;m[s:s+n]+=st(np.sin(2*np.pi*(46*u+6*(1-np.exp(-18*u))))*np.exp(-7*u)*.3)
+# ---- horror layers: sub rumble, beating cluster, breath-like whispers, reverse swells, metal scrapes
+m+=st(lp(rng.normal(size=N),70)*(.6+.4*np.sin(2*np.pi*t/9))*1.5)
+for k,d in[(62,0),(63,.3),(68,-.2),(69,.35),(74,.1),(75,-.3)]:
+    e=(.5+.5*np.sin(2*np.pi*t/(15+k%5)+k))**3;v=np.sin(2*np.pi*f(k)*t+3*np.sin(2*np.pi*(.11+d*.05)*t)+1.2*np.sin(2*np.pi*5.7*t+k))
+    p=(k%7)/6;m[:,0]+=v*e*.05*(1-p*.7);m[:,1]+=v*e*.05*(.3+p*.7)
+for s0 in np.arange(5,D-3,6.5):
+    s=int(s0*SR);u=np.arange(int(1.7*SR))/SR;b=bp(rng.normal(size=len(u)),1500,4200)*np.sin(np.pi*u/1.7)**2*(.55+.45*np.sin(2*np.pi*6.5*u+2*np.sin(9*u)))*.16
+    p=rng.choice([.12,.88]);b=b[:N-s];m[s:s+len(b),0]+=b*(1-p);m[s:s+len(b),1]+=b*p
+for s0 in(0.0,14.6,27.6,43.9,55.5):
+    s=int(s0*SR);n=int(1.8*SR);u=np.arange(n)/SR;x=sum(np.sin(2*np.pi*w*u*(1+.02*u)) for w in(147,155.6,220,233,311))*(u/1.8)**3*np.clip((1.8-u)/.04,0,1)*.07
+    x=x[:N-s];m[s:s+len(x)]+=st(x)
+    s+=n
+    if s<N: u=np.arange(min(3*SR,N-s))/SR;m[s:s+len(u)]+=st(np.sin(2*np.pi*(34*u+5*(1-np.exp(-14*u))))*np.exp(-1.8*u)*.7)
+for s0 in(9.5,22.5,37.5,50.5):
+    s=int(s0*SR);u=np.arange(int(2.4*SR))/SR;x=np.sin(2*np.pi*(830*u-70*u**2)+4*np.sin(2*np.pi*31*u))*np.sin(np.pi*u/2.4)**2*.035;m[s:s+len(x)]+=st(x)
 m=rev(m,3.5,.4);m*=(np.clip(t/1.5,0,1)*np.clip((D-1.0-t)/3,0,1))[:,None];save('projB/assets/music.wav',m,.8)
 # ---- soft sfx
 def T(d):return np.arange(int(d*SR))/SR
