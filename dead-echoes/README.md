@@ -7,3 +7,7 @@ Footage, poster and audio are not committed; they live in the Drive folder.
 3. `base.sh <n>` – render each cut, HLG to SDR; then `mux.sh` joins video and voice
 4. `sound.py` – synthesised music bed and SFX
 5. `build.py` – writes `index.html`; render with `npx hyperframes render . --sdr`
+
+## set2
+
+Second talking-head shoot (23 Dec 2026, 8 clips), 61 seconds. Scripts carry a `B` suffix; same pipeline as above.
