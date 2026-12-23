@@ -10,4 +10,4 @@ Footage, poster and audio are not committed; they live in the Drive folder.
 
 ## set2
 
-Second talking-head shoot (23 Dec 2026, 8 clips), 61 seconds. Scripts carry a `B` suffix; same pipeline as above.
+Second talking-head shoot (23 Dec 2026, 8 clips), 102 seconds, uncut takes. Scripts carry a `B` suffix; same pipeline as above.

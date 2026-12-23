@@ -24,6 +24,7 @@ late=lambda t,x='y:30':f'tl.from("#ID .late",{{opacity:0,{x},duration:.4,ease:"p
 b=T('2522',10.75)
 g(.10,T('2522',9.9),row(pic('doll.jpg',360,480,'it',pos='50% 40%'),col(big('ELEMEN<br><b>SERAM</b>',150))),'tl.fromTo("#ID .pic img",{scale:1.35},{scale:1.08,duration:3,ease:"none"},A);','thud',.4)
 g(T('2522',10.5),T('2522',11.98),big('TAK SENANG<br><b>DUDUK</b>',230),'tl.from("#ID .big",{scale:1.12,duration:.35,ease:"power3.out"},A);','stitch',.32)
+g(T('2508',.35),T('2508',3.3),row(pic('scream.jpg',360,480,'it',pos='50% 30%'),col(big('KAKI<br><b>HORROR?</b>',170))),'','thud',.34)
 # title
 g(T('2508',4.35),T('2508',5.6)+.35,col('<img class="logo" style="width:980px" src="assets/logo.png">',pic('poster.jpg',370,465,'it',pos='50% 50%'),gap=20),'tl.from("#ID .logo",{opacity:0,scale:1.12,duration:.35,ease:"power2.out"},A+.02);','thud',.38)
 g(T('2508',7.4),T('2508',9.1),col(big('<b>UN</b>PREDICTABLE',140),thread('M10 60H250C330 60 330 8 390 8S440 112 500 112 560 8 610 30 640 60 720 60H950',960,120,7),gap=20),'','riser',.16)
@@ -39,6 +40,7 @@ ts=[T('2520',x) for x in(1.75,2.7,3.6,5.05)]
 cards=''.join(f'<div class="card c{k}">'+pic(p,236,410)+f'<div class="cap">{l}</div></div>' for k,(p,l) in enumerate([('reclaimed.jpg','RECLAIMED'),('line.jpg','THE LI(N)E'),('bomoh.jpg','BOMOH'),('threesome.jpg','THREESOME')]))
 g(ts[0],T('2520',5.9),col(f'<div class="row" style="gap:20px">{cards}</div>',L,gap=10),''.join(f'tl.from("#ID .c{k}",{{opacity:0,y:60,rotation:{(-4,3,-3,4)[k]},duration:.4,ease:"power3.out"}},{t});' for k,t in enumerate(ts)))
 for t in ts[1:]: s(t-.03,'whoosh',.17)
+g(T('2520',6.9),T('2520',10.3),col(big('JALAN CERITA',150),big('<b>TERSENDIRI</b>',210),L,gap=8),'','whoosh',.2)
 # themes
 a=T('2520',10.95);W=[('DENDAM',11.42),('TRAUMA',12.28),('KEHILANGAN',13.2),('MISTIK',14.12),('KARMA',15.26)];b=T('2520',16.28)
 w=lambda k:f'<span class="w{k}"{" style=color:#e3222a" if k in(0,4) else ""}>{W[k][0]}</span>'
@@ -48,22 +50,33 @@ for x in W[1:]: s(T('2520',x[1]),'tick',.2)
 g(T('2533',2.1),T('2533',5.55),col(big('PELAKON',190),row(my.replace('flag','flag L'),th.replace('flag','flag L'),gap=50),L,gap=22),'tl.from("#ID .flag",{opacity:0,y:40,duration:.4,stagger:.5,ease:"power3.out"},A+.5);')
 g(T('2533',7.95),T('2533',9.05),row(pic('p1.jpg',400,500,'it',pos='50% 10%'),col(big('SABRI<br><b>YUNUS</b>',170)),gap=54),'','whoosh',.24)
 g(T('2533',12.28),T('2533',13.2)+.75,row(pic('p2.jpg',400,500,'it',pos='50% 10%'),col(big('BULAN<br><b>TERRY</b>',170)),gap=54),'','whoosh',.24)
+g(T('2533',13.95),T('2533',15.7),col(big('LAKONAN',170),big('<b>HEBAT</b>',250),gap=4),'','thud',.32)
 # favourite
-a=T('2522',.8);a=max(a,G[-1]['b']+.06);b=T('2522',3.3)
+a=T('2522',.8);a=max(a,G[-1]['b']+.06);b=T('2522',5.72)
 g(a,b,col(f'<div class="pic" style="width:990px;height:460px"><video id="v1" src="assets/c1.mp4" muted playsinline data-start="{round(a,2)}" data-duration="{round(b-a,2)}" data-track-index="6"></video></div>',big('PALING MELEKAT: <b>RECLAIMED</b>',112),gap=16),f'tl.from("#ID .big",{{opacity:0,y:20,duration:.35}},{T("2522",2.2)});')
+g(T('2522',13.3),T('2522',15.8),col(big('SUKA GILA',200),big('<b>KONSEP</b> FILEM NI',130),L,gap=6),'','whoosh',.22)
+g(T('2522',17.7),T('2522',19.6),row(pic('threesome.jpg',340,450,'it',pos='50% 30%'),col(big('ADA<br><b>KEJUTAN</b>',165))),'tl.fromTo("#ID .pic img",{scale:1.35},{scale:1.05,duration:2,ease:"none"},A);','thud',.36)
 b=T('2522',21.9)
 g(T('2522',20.35),T('2522',22.8),'<div style="position:relative">'+big('HORROR<br>BIASA',270)+'<svg class="strike" viewBox="0 0 960 600" preserveAspectRatio="none"><path class="late" pathLength="1" d="M10 500C250 400 600 260 950 80" stroke="#d3141c" stroke-width="26" stroke-linecap="round" fill="none"/></svg></div>',f'tl.fromTo("#ID .late",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:.35,ease:"power2.inOut"}},{b});')
 s(b,'stitch',.3)
 # rating
 a=T('2523',.42);b=T('2523',2.25);O=X.replace('stroke-width="9"','stroke-width="9" style="display:none"').replace('class="btn"','class="btn off"')
-g(a,T('2526',3.5),col(big('RATING',110,'rt'),big('<b>8</b>/10',330,'late'),'<div class="row rr" style="gap:14px">'+X*8+O*2+'</div>',gap=6),f'tl.from("#ID .btn",{{scale:0,duration:.3,stagger:.09,ease:"back.out(1.5)"}},A+.3);tl.from("#ID .late",{{opacity:0,scale:1.25,duration:.35,ease:"power3.out"}},{b});')
+g(a,T('2523',4.4),col(big('RATING',110,'rt'),big('<b>8</b>/10',330,'late'),'<div class="row rr" style="gap:14px">'+X*8+O*2+'</div>',gap=6),f'tl.from("#ID .btn",{{scale:0,duration:.3,stagger:.09,ease:"back.out(1.5)"}},A+.3);tl.from("#ID .late",{{opacity:0,scale:1.25,duration:.35,ease:"power3.out"}},{b});')
 s(b,'chime',.3)
+g(T('2523',5.7),T('2523',7.65),col(big('PEMINAT<br><b>HORROR</b>',210)),'','whoosh',.2)
+g(T('2523',7.9),T('2523',9.6),col(big('<b>UN</b>PREDICTABLE',140),thread('M10 60H250C330 60 330 8 390 8S440 112 500 112 560 8 610 30 640 60 720 60H950',960,120,7),gap=20),'','riser',.14)
+ck='<svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" fill="none" stroke="#e9dfcf" stroke-width="7"/><path class="th" pathLength="1" d="M22 52L43 74L82 24" stroke="#d3141c" stroke-width="13" fill="none" stroke-linecap="round"/></svg>'
+g(T('2523',10.3),T('2523',13.6),col(big('MASUKKAN DALAM',110),f'<div class="ck">{ck}WATCHLIST</div>',L,gap=14),'','stitch',.28)
 # date + end
 b=T('2526',6.3)
 g(T('2526',3.6),b,col('<img class="logo" style="width:980px" src="assets/logo.png">',big('MENGHANTUI<br><b>PAWAGAM</b>',180),gap=16),'','thud',.36)
-a=T('2526',13.45)
-g(b,a,row('<div class="cal"><div class="ct">DISEMBER</div><div class="cd">24</div></div>',col(big('DI<br><b>PAWAGAM</b>',140),st='align-items:flex-start'),gap=48),'tl.from("#ID .cd",{opacity:0,y:-40,duration:.35,ease:"power3.out"},A+.1);','thud',.45)
-g(a,END-.02,col('<img class="logo" style="width:980px" src="assets/logo.png">',row(pic('poster.jpg',350,440,'it',pos='50% 50%'),col(big('JANGAN<br><b>LEPASKAN!</b>',150),sm('24 Disember',76),gap=8)),gap=22),'','chime',.3)
+a=T('2526',10.1)
+cal='<div class="cal"><div class="ct">DISEMBER</div><div class="cd">24</div></div>'
+g(b,a,row(cal,col(big('DI<br><b>PAWAGAM</b>',140),st='align-items:flex-start'),gap=48),'tl.from("#ID .cd",{opacity:0,y:-40,duration:.35,ease:"power3.out"},A+.1);','thud',.45)
+g(a,T('2526',13.1),col(big('SET <b>TARIKH</b>',190),big('SET <b>MASA</b>',190),gap=6),'tl.from("#ID .big",{opacity:0,x:-40,duration:.35,stagger:.45,ease:"power3.out"},A);','tick',.3)
+g(T('2526',13.45),T('2526',14.82),big('RUGI KALAU<br><b>TAK TENGOK</b>',210),'','thud',.34)
+a=T('2526',14.9)
+g(a,END-.02,col('<img class="logo" style="width:980px" src="assets/logo.png">',row(pic('poster.jpg',350,440,'it',pos='50% 50%'),col(big('REPEAT<br><b>2 KALI!</b>',165),sm('24 Disember',76),gap=8)),gap=22),'','chime',.3)
 import os,json
 SC=json.load(open('w2/scale.json')) if os.path.exists('w2/scale.json') else {}
 def slot(x):
